@@ -1,38 +1,151 @@
 {
   "name": "Bagas Setya Nugraha",
   "shortName": "Bagas Setya",
-  "role": { "en": "Full-Stack Web Developer", "id": "Full-Stack Web Developer" },
+  "role": {
+    "en": "Full-Stack Web Developer",
+    "id": "Full-Stack Web Developer"
+  },
   "location": "South Tangerang, Indonesia",
-  "status": { "en": "Open to full-stack roles", "id": "Terbuka untuk posisi full-stack" },
-  "photo": "",
+  "status": {
+    "en": "Open to full-stack roles",
+    "id": "Terbuka untuk posisi full-stack"
+  },
+  "photo": "/uploads/Potret Profesional Pria Berjas Hitam (1).webp",
   "headline": {
-    "en": { "before": "Building web systems businesses actually ", "highlight": "run on", "after": " — from database to pixel." },
-    "id": { "before": "Membangun sistem web yang benar-benar ", "highlight": "dipakai bisnis", "after": " — dari database hingga piksel." }
+    "en": {
+      "before": "Building web systems businesses actually ",
+      "highlight": "run on",
+      "after": " — from database to pixel."
+    },
+    "id": {
+      "before": "Membangun sistem web yang benar-benar ",
+      "highlight": "dipakai bisnis",
+      "after": " — dari database hingga piksel."
+    }
   },
   "intro": {
     "en": "I'm Bagas, a full-stack web developer. I lead IT & digital at a Ford and Baic dealer group, where I build the company websites, a test-drive booking CRM and the data dashboards management relies on.",
     "id": "Saya Bagas, full-stack web developer. Saya memimpin IT & digital di grup dealer Ford dan Baic, membangun website perusahaan, CRM booking test drive, dan dashboard data yang diandalkan manajemen."
   },
   "metrics": [
-    { "value": "3", "accent": "amber", "label": { "en": "Production websites shipped — TOM Dealers Group, Ford and Baic", "id": "Website produksi yang dirilis — TOM Dealers Group, Ford, dan Baic" } },
-    { "value": "2 → 1", "accent": "tangerine", "label": { "en": "Database servers merged by my engine, adopted by a Telkom-group team", "id": "Server database yang digabung oleh engine buatan saya, dipakai tim grup Telkom" } },
-    { "value": "22.3K", "accent": "coral", "label": { "en": "Organic followers grown across the dealer group's social accounts", "id": "Pengikut organik di seluruh akun media sosial grup dealer" } }
+    {
+      "value": "3",
+      "accent": "amber",
+      "label": {
+        "en": "Production websites shipped — TOM Dealers Group, Ford and Baic",
+        "id": "Website produksi yang dirilis — TOM Dealers Group, Ford, dan Baic"
+      }
+    },
+    {
+      "value": "2 → 1",
+      "accent": "tangerine",
+      "label": {
+        "en": "Database servers merged by my engine, adopted by a Telkom-group team",
+        "id": "Server database yang digabung oleh engine buatan saya, dipakai tim grup Telkom"
+      }
+    },
+    {
+      "value": "22.3K",
+      "accent": "coral",
+      "label": {
+        "en": "Organic followers grown across the dealer group's social accounts",
+        "id": "Pengikut organik di seluruh akun media sosial grup dealer"
+      }
+    }
   ],
-  "aboutTitle": { "en": "Engineer by degree, generalist by necessity.", "id": "Insinyur secara gelar, generalis karena kebutuhan." },
+  "aboutTitle": {
+    "en": "Engineer by degree, generalist by necessity.",
+    "id": "Insinyur secara gelar, generalis karena kebutuhan."
+  },
   "about": [
-    { "en": "I hold a Bachelor's in Informatics Engineering from Universitas Trilogi and an international Software Engineering certification from CCIT FTUI.", "id": "Saya lulusan S1 Teknik Informatika Universitas Trilogi dan memegang sertifikasi internasional Software Engineering dari CCIT FTUI." },
-    { "en": "On a two-person IT team, I own everything software and digital: web development, the dealer management system, data reporting and the company's online presence. Before that I built database tooling at a Telkom subsidiary and designed UI for a crypto startup.", "id": "Di tim IT yang hanya beranggotakan dua orang, saya memegang seluruh urusan software dan digital: pengembangan web, dealer management system, pelaporan data, dan kehadiran online perusahaan. Sebelumnya saya membangun tool database di anak perusahaan Telkom dan mendesain UI untuk startup crypto." },
-    { "en": "I'm comfortable across the full lifecycle — frontend, backend, database design and deployment — and I want to bring that to a team building products at scale.", "id": "Saya terbiasa bekerja di seluruh siklus pengembangan, dari frontend, backend, desain database, hingga deployment, dan ingin membawa pengalaman itu ke tim yang membangun produk berskala besar." }
+    {
+      "en": "I hold a Bachelor's in Informatics Engineering from Universitas Trilogi and an international Software Engineering certification from CCIT FTUI.",
+      "id": "Saya lulusan S1 Teknik Informatika Universitas Trilogi dan memegang sertifikasi internasional Software Engineering dari CCIT FTUI."
+    },
+    {
+      "en": "On a two-person IT team, I own everything software and digital: web development, the dealer management system, data reporting and the company's online presence. Before that I built database tooling at a Telkom subsidiary and designed UI for a crypto startup.",
+      "id": "Di tim IT yang hanya beranggotakan dua orang, saya memegang seluruh urusan software dan digital: pengembangan web, dealer management system, pelaporan data, dan kehadiran online perusahaan. Sebelumnya saya membangun tool database di anak perusahaan Telkom dan mendesain UI untuk startup crypto."
+    },
+    {
+      "en": "I'm comfortable across the full lifecycle — frontend, backend, database design and deployment — and I want to bring that to a team building products at scale.",
+      "id": "Saya terbiasa bekerja di seluruh siklus pengembangan, dari frontend, backend, desain database, hingga deployment, dan ingin membawa pengalaman itu ke tim yang membangun produk berskala besar."
+    }
   ],
   "facts": [
-    { "key": "now", "accent": "amber", "label": { "en": "NOW", "id": "SAAT INI" }, "title": { "en": "Head IT & Digital", "id": "Head IT & Digital" }, "sub": { "en": "TOM Dealers Group", "id": "TOM Dealers Group" } },
-    { "key": "location", "accent": "sky", "label": { "en": "BASED IN", "id": "DOMISILI" }, "title": { "en": "South Tangerang", "id": "South Tangerang" }, "sub": { "en": "Indonesia · UTC+7", "id": "Indonesia · UTC+7" } },
-    { "key": "education", "accent": "tangerine", "label": { "en": "EDUCATION", "id": "PENDIDIKAN" }, "title": { "en": "S.Kom, 2026", "id": "S.Kom, 2026" }, "sub": { "en": "Universitas Trilogi", "id": "Universitas Trilogi" } },
-    { "key": "languages", "accent": "mint", "label": { "en": "LANGUAGES", "id": "BAHASA" }, "title": { "en": "Indonesian, English", "id": "Indonesia, Inggris" }, "sub": { "en": "Work-ready in both", "id": "Siap kerja di keduanya" } }
+    {
+      "key": "now",
+      "accent": "amber",
+      "label": {
+        "en": "NOW",
+        "id": "SAAT INI"
+      },
+      "title": {
+        "en": "Head IT & Digital",
+        "id": "Head IT & Digital"
+      },
+      "sub": {
+        "en": "TOM Dealers Group",
+        "id": "TOM Dealers Group"
+      }
+    },
+    {
+      "key": "location",
+      "accent": "sky",
+      "label": {
+        "en": "BASED IN",
+        "id": "DOMISILI"
+      },
+      "title": {
+        "en": "South Tangerang",
+        "id": "South Tangerang"
+      },
+      "sub": {
+        "en": "Indonesia · UTC+7",
+        "id": "Indonesia · UTC+7"
+      }
+    },
+    {
+      "key": "education",
+      "accent": "tangerine",
+      "label": {
+        "en": "EDUCATION",
+        "id": "PENDIDIKAN"
+      },
+      "title": {
+        "en": "S.Kom, 2026",
+        "id": "S.Kom, 2026"
+      },
+      "sub": {
+        "en": "Universitas Trilogi",
+        "id": "Universitas Trilogi"
+      }
+    },
+    {
+      "key": "languages",
+      "accent": "mint",
+      "label": {
+        "en": "LANGUAGES",
+        "id": "BAHASA"
+      },
+      "title": {
+        "en": "Indonesian, English",
+        "id": "Indonesia, Inggris"
+      },
+      "sub": {
+        "en": "Work-ready in both",
+        "id": "Siap kerja di keduanya"
+      }
+    }
   ],
   "contact": {
-    "title": { "en": "Let's build something people actually use.", "id": "Mari membangun sesuatu yang benar-benar dipakai orang." },
-    "text": { "en": "Open to full-stack and web developer roles. The fastest way to reach me is email.", "id": "Terbuka untuk posisi full-stack dan web developer. Cara tercepat menghubungi saya adalah lewat email." },
+    "title": {
+      "en": "Let's build something people actually use.",
+      "id": "Mari membangun sesuatu yang benar-benar dipakai orang."
+    },
+    "text": {
+      "en": "Open to full-stack and web developer roles. The fastest way to reach me is email.",
+      "id": "Terbuka untuk posisi full-stack dan web developer. Cara tercepat menghubungi saya adalah lewat email."
+    },
     "email": "bagassnugraha20@gmail.com",
     "github": "https://github.com/bagasee",
     "linkedin": "[LINKEDIN URL]",
