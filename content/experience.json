@@ -1,0 +1,37 @@
+[
+  {
+    "company": "TOM Dealers Group",
+    "companyNote": { "en": "Ford & Baic authorized dealer", "id": "Dealer resmi Ford & Baic" },
+    "role": "Head IT & Digital",
+    "period": { "en": "NOV 2024 — PRESENT", "id": "NOV 2024 — SEKARANG" },
+    "current": true,
+    "points": [
+      { "en": "Built and maintain three company websites (TOM, Ford, Baic) in PHP Native, WordPress and TypeScript, including a CRM for test-drive bookings and inquiries.", "id": "Membangun dan merawat tiga website perusahaan (TOM, Ford, Baic) dengan PHP Native, WordPress, dan TypeScript, termasuk CRM untuk booking test drive dan inquiry." },
+      { "en": "Super administrator of the Dealer Management System across the full sales and service transaction lifecycle.", "id": "Super administrator Dealer Management System untuk seluruh siklus transaksi penjualan dan servis." },
+      { "en": "Validate DMS data against team submissions and build dashboards for sales and service decisions.", "id": "Memvalidasi data DMS terhadap laporan tim dan membangun dashboard untuk keputusan penjualan dan servis." },
+      { "en": "Lead social media strategy across all company accounts, growing an organic following to 22.3K.", "id": "Memimpin strategi media sosial di seluruh akun perusahaan hingga mencapai 22,3K pengikut organik." }
+    ]
+  },
+  {
+    "company": "Infomedia Nusantara",
+    "companyNote": { "en": "Telkom subsidiary", "id": "Anak perusahaan Telkom" },
+    "role": "IT Infrastructure & Core Development Intern",
+    "period": { "en": "MAY — NOV 2024", "id": "MEI — NOV 2024" },
+    "current": false,
+    "points": [
+      { "en": "Built a prototype engine merging two database servers into one, later adopted by the internal team, and extended it to TiDB.", "id": "Membangun prototipe engine yang menggabungkan dua server database menjadi satu, kemudian dipakai tim internal, lalu dikembangkan untuk TiDB." },
+      { "en": "Developed a PHP web app to back up and restore selected databases and tables across all Issabel servers.", "id": "Mengembangkan aplikasi web PHP untuk backup dan restore database serta tabel pilihan di seluruh server Issabel." },
+      { "en": "Set up and managed Linux VMs for testing and production; researched Issabel 5, Asterisk and TiDB for IP PBX and VoIP systems.", "id": "Menyiapkan dan mengelola VM Linux untuk testing dan produksi; meriset Issabel 5, Asterisk, dan TiDB untuk sistem IP PBX dan VoIP." }
+    ]
+  },
+  {
+    "company": "Panento (Panen Crypto)",
+    "companyNote": { "en": "Crypto aggregator startup", "id": "Startup crypto aggregator" },
+    "role": "UI/UX Designer",
+    "period": { "en": "JAN — APR 2023", "id": "JAN — APR 2023" },
+    "current": false,
+    "points": [
+      { "en": "Designed the company website UI in Figma, translating the startup's branding into wireframes and a functional layout.", "id": "Mendesain UI website perusahaan di Figma, menerjemahkan branding startup menjadi wireframe dan layout yang fungsional." }
+    ]
+  }
+]

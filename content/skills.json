@@ -1,0 +1,17 @@
+{
+  "marquee": ["PHP", "TypeScript", "JavaScript", "Java", "MySQL", "TiDB", "REST API", "WordPress", "Linux", "Android Studio", "Figma"],
+  "groups": [
+    { "icon": "monitor", "accent": "sky", "title": { "en": "Frontend", "id": "Frontend" }, "items": { "en": "HTML, CSS, JavaScript, TypeScript", "id": "HTML, CSS, JavaScript, TypeScript" } },
+    { "icon": "code-xml", "accent": "amber", "title": { "en": "Backend", "id": "Backend" }, "items": { "en": "PHP Native, Java (JSP/Servlet, Hibernate, JSF), RESTful API integration", "id": "PHP Native, Java (JSP/Servlet, Hibernate, JSF), RESTful API integration" } },
+    { "icon": "database", "accent": "mint", "title": { "en": "Database", "id": "Database" }, "items": { "en": "MySQL, TiDB, migration and integration", "id": "MySQL, TiDB, migrasi dan integrasi" } },
+    { "icon": "server", "accent": "tangerine", "title": { "en": "Infrastructure", "id": "Infrastruktur" }, "items": { "en": "Linux administration, VM setup, VoIP / IP PBX (Issabel, Asterisk)", "id": "Administrasi Linux, setup VM, VoIP / IP PBX (Issabel, Asterisk)" } },
+    { "icon": "smartphone", "accent": "coral", "title": { "en": "Mobile & CMS", "id": "Mobile & CMS" }, "items": { "en": "Android Studio (Java), WordPress", "id": "Android Studio (Java), WordPress" } },
+    { "icon": "pen-tool", "accent": "amber", "title": { "en": "Design", "id": "Design" }, "items": { "en": "Figma, UI/UX, wireframing", "id": "Figma, UI/UX, wireframing" } }
+  ],
+  "beyondCode": [
+    { "en": "PIC digital — Ford & Baic grand opening", "id": "PIC digital — grand opening Ford & Baic" },
+    { "en": "CCTV & NVR across two dealer sites", "id": "CCTV & NVR di dua lokasi dealer" },
+    { "en": "Print & digital design assets", "id": "Aset desain cetak & digital" },
+    { "en": "Social media strategy", "id": "Strategi media sosial" }
+  ]
+}

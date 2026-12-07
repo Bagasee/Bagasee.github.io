@@ -1,0 +1,189 @@
+# Pages CMS configuration — https://pagescms.org/docs/configuration/
+# Every save in the dashboard is a commit to `master`, which triggers the
+# GitHub Pages deploy workflow automatically.
+#
+# Translatable text is stored as { en, id }. Leave `id` empty to fall back to English.
+# Values written as [PLACEHOLDER] are treated as empty by the site (no link is rendered).
+
+settings:
+  content:
+    # keep JSON keys that are not described below (never drop data on save)
+    merge: true
+
+media:
+  input: public/uploads
+  output: /uploads
+
+components:
+  i18nString:
+    type: object
+    fields:
+      - { name: en, label: English, type: string }
+      - { name: id, label: Bahasa Indonesia, type: string }
+  i18nText:
+    type: object
+    fields:
+      - { name: en, label: English, type: text }
+      - { name: id, label: Bahasa Indonesia, type: text }
+
+content:
+  # ------------------------------------------------------------------ profile
+  - name: profile
+    label: Profile
+    type: file
+    path: content/profile.json
+    fields:
+      - { name: name, label: Full name, type: string, required: true }
+      - { name: shortName, label: Short name (navbar), type: string }
+      - { name: role, label: Role, component: i18nString }
+      - { name: location, label: Location, type: string }
+      - { name: status, label: Status chip, component: i18nString }
+      - name: photo
+        label: Profile photo
+        type: image
+        description: Square image, at least 112×112. Leave empty to show the placeholder.
+      - name: headline
+        label: Hero headline
+        description: The highlight is the gradient phrase between before and after.
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: object
+            fields:
+              - { name: before, type: string }
+              - { name: highlight, type: string }
+              - { name: after, type: string }
+          - name: id
+            label: Bahasa Indonesia
+            type: object
+            fields:
+              - { name: before, type: string }
+              - { name: highlight, type: string }
+              - { name: after, type: string }
+      - { name: intro, label: Intro paragraph, component: i18nText }
+      - name: metrics
+        label: Hero metrics
+        type: object
+        list: { max: 3 }
+        fields:
+          - { name: value, label: Value, type: string, description: 'Numbers count up on load, e.g. "22.3K" or "2 → 1".' }
+          - { name: accent, label: Accent, type: select, options: { values: [amber, tangerine, coral, sky, mint] } }
+          - { name: label, label: Label, component: i18nString }
+      - { name: aboutTitle, label: About heading, component: i18nString }
+      - name: about
+        label: About paragraphs
+        component: i18nText
+        list: true
+      - name: facts
+        label: About fact cards
+        type: object
+        list: true
+        fields:
+          - { name: key, label: Key, type: string }
+          - { name: accent, label: Accent, type: select, options: { values: [amber, tangerine, coral, sky, mint] } }
+          - { name: label, label: Label, component: i18nString }
+          - { name: title, label: Title, component: i18nString }
+          - { name: sub, label: Subtitle, component: i18nString }
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: title, label: Heading, component: i18nString }
+          - { name: text, label: Text, component: i18nText }
+          - { name: email, label: Email, type: string }
+          - { name: github, label: GitHub URL, type: string }
+          - { name: linkedin, label: LinkedIn URL, type: string }
+          - { name: cv, label: Resume path, type: string, description: 'Path of the PDF in /public, e.g. /cv/CV-Bagas-Setya-Nugraha.pdf' }
+
+  # --------------------------------------------------------------- experience
+  - name: experience
+    label: Experience
+    type: file
+    path: content/experience.json
+    list: true
+    fields:
+      - { name: company, label: Company, type: string, required: true }
+      - { name: companyNote, label: Company note, component: i18nString }
+      - { name: role, label: Role, type: string }
+      - { name: period, label: Period, component: i18nString }
+      - { name: current, label: Current position, type: boolean }
+      - { name: points, label: Bullet points, component: i18nText, list: true }
+
+  # ----------------------------------------------------------------- projects
+  - name: projects
+    label: Projects
+    type: file
+    path: content/projects.json
+    list: true
+    fields:
+      - { name: slug, label: Slug, type: string, required: true }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: context, label: Context line (featured only), type: string }
+      - { name: featured, label: Featured (large sticky card), type: boolean }
+      - { name: order, label: Order, type: number }
+      - { name: accent, label: Accent, type: select, options: { values: [amber, tangerine, coral, sky, mint] } }
+      - { name: summary, label: Summary, component: i18nText }
+      - { name: role, label: Role (featured only), component: i18nString }
+      - { name: tech, label: Tech stack, type: string, list: true }
+      - { name: demoUrl, label: Live site URL, type: string }
+      - { name: repoUrl, label: Source code URL, type: string }
+      - { name: image, label: Screenshot, type: image, description: Replaces the visual panel when set. }
+      - name: panel
+        label: Visual panel (used when there is no screenshot)
+        type: object
+        fields:
+          - name: type
+            label: Panel type
+            type: select
+            options:
+              values: [flow, pipeline, placeholder]
+          - { name: title, label: Title (flow / pipeline), type: string }
+          - { name: badge, label: Badge (flow / pipeline), type: string }
+          - { name: steps, label: Steps (flow), component: i18nString, list: true }
+          - { name: sources, label: Sources (pipeline), type: string, list: true }
+          - { name: via, label: Via (pipeline), type: string }
+          - { name: target, label: Target (pipeline), type: string }
+          - { name: label, label: Label (placeholder), type: string }
+          - { name: device, label: Device frame (placeholder), type: string, description: 'Type phone to show a phone frame; leave empty otherwise.' }
+
+  # ------------------------------------------------------------------- skills
+  - name: skills
+    label: Skills & toolkit
+    type: file
+    path: content/skills.json
+    fields:
+      - { name: marquee, label: Marquee items, type: string, list: true }
+      - name: groups
+        label: Toolkit groups
+        type: object
+        list: true
+        fields:
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values: [monitor, code-xml, database, server, smartphone, pen-tool]
+          - { name: accent, label: Accent, type: select, options: { values: [amber, tangerine, coral, sky, mint] } }
+          - { name: title, label: Title, component: i18nString }
+          - { name: items, label: Items, component: i18nString }
+      - { name: beyondCode, label: Beyond code chips, component: i18nString, list: true }
+
+  # ---------------------------------------------------------------- education
+  - name: education
+    label: Education & certifications
+    type: file
+    path: content/education.json
+    list: true
+    fields:
+      - { name: period, label: Period, component: i18nString }
+      - { name: accent, label: Accent, type: select, options: { values: [amber, tangerine, coral, sky, mint] } }
+      - { name: title, label: Institution, type: string }
+      - { name: desc, label: Description, component: i18nString }
+
+  # ----------------------------------------------------------------------- ui
+  - name: ui
+    label: Interface text (advanced)
+    type: file
+    path: content/ui.json
+    # no fields: opens in the code editor (menu labels, buttons, section headings)

@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "skip": { "en": "Skip to content", "id": "Lewati ke konten" }
+  },
+  "nav": {
+    "label": { "en": "Primary", "id": "Navigasi utama" },
+    "work": { "en": "Work", "id": "Karya" },
+    "experience": { "en": "Experience", "id": "Pengalaman" },
+    "toolkit": { "en": "Toolkit", "id": "Toolkit" },
+    "contact": { "en": "Contact", "id": "Kontak" },
+    "resume": { "en": "Resume", "id": "CV" },
+    "home": { "en": "Bagas Setya, back to top", "id": "Bagas Setya, kembali ke atas" },
+    "language": { "en": "Language", "id": "Bahasa" },
+    "themeToLight": { "en": "Switch to light mode", "id": "Ganti ke mode terang" },
+    "themeToDark": { "en": "Switch to dark mode", "id": "Ganti ke mode gelap" },
+    "menuOpen": { "en": "Open menu", "id": "Buka menu" },
+    "menuClose": { "en": "Close menu", "id": "Tutup menu" }
+  },
+  "buttons": {
+    "viewWork": { "en": "View selected work", "id": "Lihat karya pilihan" },
+    "getInTouch": { "en": "Get in touch", "id": "Hubungi saya" },
+    "github": { "en": "GitHub", "id": "GitHub" },
+    "linkedin": { "en": "LinkedIn", "id": "LinkedIn" },
+    "caseStudy": { "en": "Read case study", "id": "Baca studi kasus" },
+    "visitSite": { "en": "Visit site", "id": "Kunjungi situs" },
+    "source": { "en": "Source", "id": "Kode sumber" },
+    "copy": { "en": "Copy", "id": "Salin" },
+    "copied": { "en": "Copied ✓", "id": "Tersalin ✓" },
+    "copyEmail": { "en": "Copy email address", "id": "Salin alamat email" },
+    "backToTop": { "en": "Back to top", "id": "Kembali ke atas" },
+    "backHome": { "en": "Back to home", "id": "Kembali ke beranda" }
+  },
+  "hero": {
+    "photoPlaceholder": { "en": "PHOTO", "id": "FOTO" },
+    "photoAlt": { "en": "Portrait of Bagas Setya Nugraha", "id": "Foto Bagas Setya Nugraha" },
+    "metricsLabel": { "en": "Highlights", "id": "Sorotan" }
+  },
+  "marquee": {
+    "label": { "en": "Technologies I work with", "id": "Teknologi yang saya pakai" }
+  },
+  "sections": {
+    "about": { "eyebrow": { "en": "01 — ABOUT", "id": "01 — TENTANG" } },
+    "work": {
+      "eyebrow": { "en": "02 — SELECTED WORK", "id": "02 — KARYA PILIHAN" },
+      "title": { "en": "Systems in real use", "id": "Sistem yang benar-benar dipakai" },
+      "description": { "en": "Four projects, from a dealer CRM in daily use to an internal data tool adopted by a Telkom-group team.", "id": "Empat proyek, dari CRM dealer yang dipakai setiap hari hingga tool data internal yang diadopsi tim grup Telkom." }
+    },
+    "more": {
+      "title": { "en": "More projects", "id": "Proyek lainnya" },
+      "count": { "en": "{n} MORE", "id": "{n} LAINNYA" }
+    },
+    "experience": {
+      "eyebrow": { "en": "03 — EXPERIENCE", "id": "03 — PENGALAMAN" },
+      "title": { "en": "Where I've shipped", "id": "Tempat saya berkarya" },
+      "description": { "en": "From UI design to infrastructure to leading a company's whole digital side.", "id": "Dari desain UI, infrastruktur, hingga memimpin seluruh sisi digital perusahaan." }
+    },
+    "toolkit": {
+      "eyebrow": { "en": "04 — TOOLKIT", "id": "04 — TOOLKIT" },
+      "title": { "en": "What I build with", "id": "Alat yang saya pakai" },
+      "beyond": { "en": "BEYOND CODE", "id": "DI LUAR KODE" }
+    },
+    "education": {
+      "eyebrow": { "en": "05 — EDUCATION & CERTIFICATIONS", "id": "05 — PENDIDIKAN & SERTIFIKASI" },
+      "title": { "en": "Education & certifications", "id": "Pendidikan & sertifikasi" }
+    },
+    "contact": { "eyebrow": { "en": "06 — CONTACT", "id": "06 — KONTAK" } }
+  },
+  "labels": {
+    "role": { "en": "Role —", "id": "Peran —" },
+    "screenshot": { "en": "Screenshot of {title}", "id": "Tangkapan layar {title}" },
+    "placeholder": { "en": "Screenshot placeholder", "id": "Tempat tangkapan layar" },
+    "opensNewTab": { "en": "(opens in a new tab)", "id": "(terbuka di tab baru)" }
+  },
+  "notFound": {
+    "code": { "en": "404 — PAGE NOT FOUND", "id": "404 — HALAMAN TIDAK DITEMUKAN" },
+    "title": { "en": "This page doesn't exist.", "id": "Halaman ini tidak ada." },
+    "text": { "en": "The link may be broken or the page may have moved. Everything lives on the home page.", "id": "Tautannya mungkin rusak atau halamannya sudah dipindah. Semua isi ada di halaman beranda." }
+  }
+}
