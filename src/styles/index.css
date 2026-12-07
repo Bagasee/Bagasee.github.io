@@ -1,0 +1,487 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens — "Warm Amber Craft 2.0"
+   Every colour in the site lives here. Components only reference tokens.
+   To change the primary accent (e.g. amber -> tangerine), edit --acc below.
+--------------------------------------------------------------------------- */
+:root,
+:root.dark {
+  color-scheme: dark;
+  --bg: #110d0a;
+  --lo: #0b0806;
+  --low: #1a1410;
+  --ct: #241b15;
+  --hi: #2e241c;
+  --on: #f3eae2;
+  --var: #cdb8a5;
+  --ol: #33281f;
+  --ol2: #a08a76;
+  --acc: #ffb547;
+  --tan: #ff8a3d;
+  --cor: #ff6b5b;
+  --sky: #7ccbff;
+  --mint: #5ee0b0;
+  --g1: #ffd08a;
+  --g2: #ff8a3d;
+  --g3: #ff6b5b;
+  /* aurora blobs + shadows */
+  --b1: rgb(255 181 71 / 0.42);
+  --b2: rgb(255 107 91 / 0.3);
+  --b3: rgb(124 203 255 / 0.16);
+  --sh: rgb(0 0 0 / 0.55);
+  --aurora: 0.9;
+}
+
+:root.light {
+  /* accents darkened slightly from the PRD values so 11–12px labels on card
+     surfaces stay >= 4.5:1 (PRD: #B45309 #C2410C #B93A2C #0369A1 #047857 #7A6452) */
+  color-scheme: light;
+  --bg: #fbf6f0;
+  --lo: #ffffff;
+  --low: #f6eee5;
+  --ct: #efe3d6;
+  --hi: #e6d6c5;
+  --on: #1c1410;
+  --var: #5b4636;
+  --ol: #e6d7c6;
+  --ol2: #715d4c;
+  --acc: #9b4708;
+  --tan: #ab390b;
+  --cor: #ac3629;
+  --sky: #03659b;
+  --mint: #046e50;
+  --g1: #9b4708;
+  --g2: #ab390b;
+  --g3: #ac3629;
+  --b1: rgb(255 181 71 / 0.38);
+  --b2: rgb(255 120 100 / 0.24);
+  --b3: rgb(56 189 248 / 0.14);
+  --sh: rgb(120 70 20 / 0.18);
+  --aurora: 0.9;
+}
+
+/* Theme-independent brand tokens (identical in both themes). */
+:root {
+  --brand-1: #ffd08a;
+  --brand-2: #ffb547;
+  --brand-3: #ff8a3d;
+  --brand-4: #ff6b5b;
+  --brand: linear-gradient(125deg, var(--brand-1) 0%, var(--brand-2) 28%, var(--brand-3) 62%, var(--brand-4) 100%);
+  --brand-soft: linear-gradient(135deg, var(--brand-1), var(--brand-3) 55%, var(--brand-4));
+  --on-brand: #2a1404;
+  --on-brand-soft: rgb(42 20 4 / 0.86);
+  --on-brand-line: rgb(42 20 4 / 0.22);
+  --on-brand-ring: rgb(42 20 4 / 0.14);
+  --brand-glass: rgb(255 255 255 / 0.24);
+  --brand-glass-2: rgb(255 255 255 / 0.06);
+  --brand-glass-3: rgb(255 255 255 / 0.04);
+  --brand-shine: rgb(255 255 255 / 0.45);
+  --brand-glow: rgb(255 138 61 / 0.6);
+  --brand-glow-soft: rgb(255 120 60 / 0.55);
+  --horizon-line: rgb(255 196 128 / 0.55);
+  --horizon-fill: rgb(255 138 61 / 0.28);
+  --horizon-glow: rgb(255 138 61 / 0.35);
+  --horizon-inner: rgb(255 181 71 / 0.35);
+  --conic-1: rgb(255 181 71 / 0.16);
+  --conic-2: rgb(255 138 61 / 0.22);
+  --conic-3: rgb(255 107 91 / 0.14);
+  --ink: #1a1410;
+  --ink-on: #f3eae2;
+  --ink-acc: #ffb547;
+  --ink-shadow: rgb(26 20 16 / 0.7);
+  --pulse: rgb(94 224 176 / 0.55);
+  --pulse-0: rgb(94 224 176 / 0);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-lo: var(--lo);
+  --color-low: var(--low);
+  --color-ct: var(--ct);
+  --color-hi: var(--hi);
+  --color-on: var(--on);
+  --color-var: var(--var);
+  --color-ol: var(--ol);
+  --color-ol2: var(--ol2);
+  --color-acc: var(--acc);
+  --color-tan: var(--tan);
+  --color-cor: var(--cor);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-pc: var(--pc);
+  --color-on-brand: var(--on-brand);
+  --color-on-brand-soft: var(--on-brand-soft);
+  --color-ink: var(--ink);
+  --color-ink-on: var(--ink-on);
+  --color-ink-acc: var(--ink-acc);
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  /* 820px and below = stacked/mobile layout; md: starts at 821px */
+  --breakpoint-md: 51.3125rem;
+}
+
+/* --------------------------------------------------------------- base --- */
+@layer base {
+  html {
+    background: var(--bg);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--on);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--acc) 35%, transparent);
+    color: var(--on);
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+  section[id],
+  main[id] {
+    scroll-margin-top: 80px;
+  }
+}
+
+/* ---------------------------------------------------------- utilities --- */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1152px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+  .sec-y {
+    padding-block: 64px;
+  }
+  @media (min-width: 821px) {
+    .sec-y {
+      padding-block: 112px;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--acc);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: linear-gradient(135deg, var(--g1), var(--g3));
+  }
+
+  .h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -1px;
+  }
+  @media (min-width: 821px) {
+    .h2 {
+      font-size: 40px;
+      line-height: 48px;
+    }
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gtext {
+    background: linear-gradient(100deg, var(--g1), var(--g2) 55%, var(--g3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn {
+    transition:
+      transform 0.15s ease-out,
+      filter 0.15s,
+      box-shadow 0.2s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+
+  .btn-brand {
+    background: linear-gradient(135deg, var(--brand-1), var(--brand-2) 35%, var(--brand-3) 75%, var(--brand-4));
+    color: var(--on-brand);
+    box-shadow:
+      0 12px 32px -12px var(--brand-glow),
+      inset 0 1px 0 var(--brand-shine);
+  }
+
+  .lnk {
+    transition: color 0.15s;
+  }
+  .lnk:hover {
+    color: var(--acc);
+  }
+
+  .card {
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 0.3s,
+      border-color 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 60px -34px var(--pc, var(--acc));
+  }
+
+  .logo-mark {
+    background: var(--brand-soft);
+    color: var(--on-brand);
+    box-shadow: 0 6px 18px -6px var(--brand-glow);
+  }
+
+  .seg-on {
+    background: linear-gradient(135deg, var(--brand-2), var(--brand-3));
+    color: var(--on-brand);
+  }
+
+  /* Featured project card with gradient hairline border + corner glow */
+  .feature-card {
+    border: 1px solid transparent;
+    background:
+      radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--pc) 13%, transparent), transparent 40%) padding-box,
+      linear-gradient(var(--low), var(--low)) padding-box,
+      linear-gradient(
+          140deg,
+          color-mix(in srgb, var(--pc) 65%, transparent),
+          var(--ol) 35%,
+          var(--ol) 70%,
+          color-mix(in srgb, var(--pc) 28%, transparent)
+        )
+        border-box;
+    box-shadow: 0 -24px 60px -30px var(--sh);
+  }
+
+  .about-main {
+    border: 1px solid transparent;
+    background:
+      radial-gradient(circle at 100% 0%, var(--b1), transparent 45%) padding-box,
+      linear-gradient(var(--low), var(--low)) padding-box,
+      linear-gradient(140deg, var(--b1), var(--ol) 40%, var(--ol) 70%, var(--b2)) border-box;
+  }
+
+  .tag {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--pc) 35%, var(--ol));
+    background: color-mix(in srgb, var(--pc) 9%, transparent);
+  }
+
+  .grain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .mask-x {
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .mask-hero {
+    mask-image: radial-gradient(ellipse 60% 50% at 50% 25%, #000, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 25%, #000, transparent 75%);
+  }
+
+  /* Contact panel: brand gradient, dark text, focus ring that stays visible */
+  .contact-panel {
+    background: var(--brand);
+    color: var(--on-brand);
+    box-shadow: 0 40px 100px -40px var(--brand-glow-soft);
+  }
+  .contact-panel :focus-visible {
+    outline-color: var(--on-brand);
+  }
+  .contact-ghost {
+    border: 1px solid var(--on-brand-line);
+    background: var(--brand-glass);
+  }
+  .contact-ring {
+    border: 1px solid var(--on-brand-ring);
+    box-shadow:
+      0 0 0 60px var(--brand-glass-2),
+      0 0 0 120px var(--brand-glass-3);
+  }
+  .ink-btn {
+    background: var(--ink);
+    color: var(--ink-on);
+    box-shadow: 0 14px 30px -14px var(--ink-shadow);
+  }
+  .ink-btn :focus-visible,
+  .ink-btn:focus-visible {
+    outline-color: var(--on-brand);
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* ----------------------------------------------------------- keyframes --- */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(48px, -30px) scale(1.12);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  animation: drift 22s ease-in-out infinite;
+  will-change: transform;
+}
+.conic {
+  background: conic-gradient(
+    from 180deg at 50% 0%,
+    transparent 150deg,
+    var(--conic-1) 172deg,
+    var(--conic-2) 180deg,
+    var(--conic-3) 188deg,
+    transparent 210deg
+  );
+  filter: blur(24px);
+  animation: breathe 8s ease-in-out infinite;
+}
+.horizon {
+  border-top: 1px solid var(--horizon-line);
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, var(--horizon-fill), transparent 70%),
+    var(--bg);
+  box-shadow:
+    0 -30px 120px -10px var(--horizon-glow),
+    inset 0 30px 80px -40px var(--horizon-inner);
+}
+.hero-grid {
+  background-image:
+    linear-gradient(var(--ol) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ol) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0, 0, 1) both;
+}
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--pulse);
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+.marq {
+  animation: marq 48s linear infinite;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------ reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
