@@ -1,0 +1,9 @@
+node_modules
+dist
+_bahan/
+.env*
+.DS_Store
+*.local
+*.log
+.vscode/*
+!.vscode/extensions.json
