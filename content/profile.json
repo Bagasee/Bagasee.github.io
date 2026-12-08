@@ -10,52 +10,49 @@
     "en": "Open to full-stack roles",
     "id": "Terbuka untuk posisi full-stack"
   },
-  "photo": "/uploads/Potret Profesional Pria Berjas Hitam (1).webp",
+  "photo": "/uploads/bagas-profile.webp",
   "headline": {
     "en": {
-      "before": "Building web systems businesses actually ",
-      "highlight": "run on",
-      "after": " — from database to pixel."
+      "before": "I build the web systems a car dealer group ",
+      "highlight": "runs on every day",
+      "after": "."
     },
     "id": {
-      "before": "Membangun sistem web yang benar-benar ",
-      "highlight": "dipakai bisnis",
-      "after": " — dari database hingga piksel."
+      "before": "Saya membangun sistem web yang ",
+      "highlight": "dipakai sehari-hari",
+      "after": " oleh grup dealer mobil."
     }
   },
   "intro": {
-    "en": "I'm Bagas, a full-stack web developer. I lead IT & digital at a Ford and Baic dealer group, where I build the company websites, a test-drive booking CRM and the data dashboards management relies on.",
-    "id": "Saya Bagas, full-stack web developer. Saya memimpin IT & digital di grup dealer Ford dan Baic, membangun website perusahaan, CRM booking test drive, dan dashboard data yang diandalkan manajemen."
+    "en": "Full-stack developer in South Tangerang. I run IT and digital for TOM Dealers Group (Ford and Baic): three company websites, a test-drive booking CRM and the sales reports management works from.",
+    "id": "Full-stack developer di Tangerang Selatan. Saya memegang IT dan digital di TOM Dealers Group (Ford dan Baic): tiga website perusahaan, CRM booking test drive, dan laporan penjualan yang dipakai manajemen."
   },
   "metrics": [
     {
-      "value": "3",
-      "accent": "amber",
+      "value": { "en": "3", "id": "3" },
       "label": {
-        "en": "Production websites shipped — TOM Dealers Group, Ford and Baic",
-        "id": "Website produksi yang dirilis — TOM Dealers Group, Ford, dan Baic"
+        "en": "company websites in production",
+        "id": "website perusahaan yang sudah live"
       }
     },
     {
-      "value": "2 → 1",
-      "accent": "tangerine",
+      "value": { "en": "2 → 1", "id": "2 → 1" },
       "label": {
-        "en": "Database servers merged by my engine, adopted by a Telkom-group team",
-        "id": "Server database yang digabung oleh engine buatan saya, dipakai tim grup Telkom"
+        "en": "database servers merged by a tool I built at Infomedia",
+        "id": "server database digabung oleh tool buatan saya di Infomedia"
       }
     },
     {
-      "value": "22.3K",
-      "accent": "coral",
+      "value": { "en": "22.3K", "id": "22,3K" },
       "label": {
-        "en": "Organic followers grown across the dealer group's social accounts",
-        "id": "Pengikut organik di seluruh akun media sosial grup dealer"
+        "en": "organic followers across the dealer group's accounts",
+        "id": "pengikut organik di akun grup dealer"
       }
     }
   ],
-  "aboutTitle": {
-    "en": "Engineer by degree, generalist by necessity.",
-    "id": "Insinyur secara gelar, generalis karena kebutuhan."
+  "statement": {
+    "en": "Most of my work runs inside real businesses: a dealer group selling cars, a Telkom subsidiary moving data between servers. I like the part where software meets the people who use it every day.",
+    "id": "Sebagian besar pekerjaan saya berjalan di dalam bisnis nyata: grup dealer yang menjual mobil, anak perusahaan Telkom yang memindahkan data antar server. Saya suka bagian ketika software bertemu orang yang memakainya setiap hari."
   },
   "about": [
     {
@@ -67,84 +64,44 @@
       "id": "Di tim IT yang hanya beranggotakan dua orang, saya memegang seluruh urusan software dan digital: pengembangan web, dealer management system, pelaporan data, dan kehadiran online perusahaan. Sebelumnya saya membangun tool database di anak perusahaan Telkom dan mendesain UI untuk startup crypto."
     },
     {
-      "en": "I'm comfortable across the full lifecycle — frontend, backend, database design and deployment — and I want to bring that to a team building products at scale.",
+      "en": "I'm comfortable across the full lifecycle (frontend, backend, database design and deployment) and I want to bring that to a team building products at scale.",
       "id": "Saya terbiasa bekerja di seluruh siklus pengembangan, dari frontend, backend, desain database, hingga deployment, dan ingin membawa pengalaman itu ke tim yang membangun produk berskala besar."
     }
   ],
   "facts": [
     {
       "key": "now",
-      "accent": "amber",
-      "label": {
-        "en": "NOW",
-        "id": "SAAT INI"
-      },
-      "title": {
-        "en": "Head IT & Digital",
-        "id": "Head IT & Digital"
-      },
-      "sub": {
-        "en": "TOM Dealers Group",
-        "id": "TOM Dealers Group"
-      }
+      "label": { "en": "Now", "id": "Saat ini" },
+      "title": { "en": "Head IT & Digital", "id": "Head IT & Digital" },
+      "sub": { "en": "TOM Dealers Group", "id": "TOM Dealers Group" }
     },
     {
       "key": "location",
-      "accent": "sky",
-      "label": {
-        "en": "BASED IN",
-        "id": "DOMISILI"
-      },
-      "title": {
-        "en": "South Tangerang",
-        "id": "South Tangerang"
-      },
-      "sub": {
-        "en": "Indonesia · UTC+7",
-        "id": "Indonesia · UTC+7"
-      }
+      "label": { "en": "Based in", "id": "Domisili" },
+      "title": { "en": "South Tangerang", "id": "Tangerang Selatan" },
+      "sub": { "en": "Indonesia · UTC+7", "id": "Indonesia · UTC+7" }
     },
     {
       "key": "education",
-      "accent": "tangerine",
-      "label": {
-        "en": "EDUCATION",
-        "id": "PENDIDIKAN"
-      },
-      "title": {
-        "en": "S.Kom, 2026",
-        "id": "S.Kom, 2026"
-      },
-      "sub": {
-        "en": "Universitas Trilogi",
-        "id": "Universitas Trilogi"
-      }
+      "label": { "en": "Education", "id": "Pendidikan" },
+      "title": { "en": "S.Kom, 2026", "id": "S.Kom, 2026" },
+      "sub": { "en": "Universitas Trilogi", "id": "Universitas Trilogi" }
     },
     {
       "key": "languages",
-      "accent": "mint",
-      "label": {
-        "en": "LANGUAGES",
-        "id": "BAHASA"
-      },
-      "title": {
-        "en": "Indonesian, English",
-        "id": "Indonesia, Inggris"
-      },
-      "sub": {
-        "en": "Work-ready in both",
-        "id": "Siap kerja di keduanya"
-      }
+      "label": { "en": "Languages", "id": "Bahasa" },
+      "title": { "en": "Indonesian, English", "id": "Indonesia, Inggris" },
+      "sub": { "en": "Work-ready in both", "id": "Siap kerja di keduanya" }
     }
   ],
   "contact": {
     "title": {
-      "en": "Let's build something people actually use.",
-      "id": "Mari membangun sesuatu yang benar-benar dipakai orang."
+      "en": "Hiring a full-stack developer?",
+      "id": "Sedang mencari full-stack developer?"
     },
     "text": {
-      "en": "Open to full-stack and web developer roles. The fastest way to reach me is email.",
-      "id": "Terbuka untuk posisi full-stack dan web developer. Cara tercepat menghubungi saya adalah lewat email."
+      "en": "Email is the fastest way to reach me.",
+      "id": "Email adalah cara tercepat menghubungi saya."
     },
     "email": "bagassnugraha20@gmail.com",
     "github": "https://github.com/bagasee",

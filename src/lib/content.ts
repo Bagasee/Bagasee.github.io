@@ -10,17 +10,13 @@ export type Lang = 'en' | 'id'
 /** A translatable value. Plain strings are shown as-is in both languages. */
 export type Localized<T = string> = T | { en: T; id?: T }
 
-export type Accent = 'amber' | 'tangerine' | 'coral' | 'sky' | 'mint'
-
 export interface Metric {
-  value: string
-  accent: Accent
+  value: Localized
   label: Localized
 }
 
 export interface Fact {
   key: string
-  accent: Accent
   label: Localized
   title: Localized
   sub: Localized
@@ -42,7 +38,7 @@ export interface Profile {
   headline: { en: Headline; id?: Headline }
   intro: Localized
   metrics: Metric[]
-  aboutTitle: Localized
+  statement: Localized
   about: Localized[]
   facts: Fact[]
   contact: {
@@ -64,18 +60,17 @@ export interface Experience {
   points: Localized[]
 }
 
-export type PanelType = 'flow' | 'pipeline' | 'placeholder'
+/** How a featured project's evidence is framed when shown. */
+export type PanelType = 'browser' | 'phone' | 'diagram'
 
 export interface Panel {
   type: PanelType
-  title?: string
-  badge?: string
-  label?: string
-  device?: string
-  steps?: Localized[]
+  /** diagram: source boxes, the engine in between, and the target */
   sources?: string[]
   via?: string
   target?: string
+  /** Test-drive flow steps. Kept as content; not shown in the current design. */
+  steps?: Localized[]
 }
 
 export interface Project {
@@ -84,9 +79,9 @@ export interface Project {
   context?: string
   featured: boolean
   order: number
-  accent: Accent
   summary: Localized
   role?: Localized
+  status?: Localized
   tech: string[]
   demoUrl?: string
   repoUrl?: string
@@ -95,21 +90,17 @@ export interface Project {
 }
 
 export interface SkillGroup {
-  icon: string
-  accent: Accent
   title: Localized
   items: Localized
 }
 
 export interface Skills {
-  marquee: string[]
   groups: SkillGroup[]
-  beyondCode: Localized[]
+  beyondCode: Localized
 }
 
 export interface Education {
   period: Localized
-  accent: Accent
   title: string
   desc: Localized
 }
@@ -123,30 +114,25 @@ export const skills = skillsJson as Skills
 export const education = educationJson as Education[]
 export const ui = uiJson
 
-/** CSS variable for each accent name. Components never use raw colours. */
-export const accentVar: Record<Accent, string> = {
-  amber: 'var(--acc)',
-  tangerine: 'var(--tan)',
-  coral: 'var(--cor)',
-  sky: 'var(--sky)',
-  mint: 'var(--mint)',
-}
-
-export const accentOf = (a: string | undefined): string =>
-  accentVar[(a as Accent) ?? 'amber'] ?? accentVar.amber
-
-/** `[...]` values are placeholders the owner still has to fill in. */
+/** Empty strings and `[...]` values are placeholders the owner still has to fill in. */
 export const isPlaceholder = (value: string | undefined | null): boolean =>
-  !value || /^\s*\[.*\]\s*$/.test(value)
+  !value || value.trim() === '' || /^\s*\[.*\]\s*$/.test(value)
 
 /** A URL that is safe to render as a link (non-empty and not a placeholder). */
 export const usableUrl = (value: string | undefined | null): string | null =>
   isPlaceholder(value) ? null : (value as string).trim()
 
-/** Case-study link. Detail pages are out of scope for now, so it points at #work. */
-export const caseStudyHref = (project: Project): string => {
-  void project
-  return '#work'
+export const isExternal = (href: string): boolean => /^https?:\/\//.test(href)
+
+/** Hostname shown in a browser frame, e.g. "www.example.co.id" -> "example.co.id". */
+export const hostOf = (url: string | null): string | null => {
+  if (!url) return null
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return null
+  }
 }
 
-export const isExternal = (href: string): boolean => /^https?:\/\//.test(href)
+/** Two-digit index used for project and section numbers. */
+export const pad2 = (n: number): string => String(n).padStart(2, '0')
