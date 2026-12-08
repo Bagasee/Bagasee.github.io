@@ -63,6 +63,7 @@ content:
               - { name: highlight, type: string }
               - { name: after, type: string }
       - { name: intro, label: Intro paragraph, component: i18nText }
+      - { name: stack, label: Hero stack line (keep it to 4 to 6 tools), type: string, list: true }
       - name: metrics
         label: Hero facts
         description: Numbers must come from the CV.

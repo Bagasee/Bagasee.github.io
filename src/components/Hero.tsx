@@ -2,22 +2,21 @@ import { Fragment, useState, type CSSProperties } from 'react'
 import { isPlaceholder, profile, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { useJakartaClock } from '../lib/useClock'
-import { useTilt } from '../lib/useTilt'
 import { Reveal } from './ui/Reveal'
 
 const at = (seconds: number): CSSProperties => ({ animationDelay: `${seconds}s` })
 
-/** Splits a phrase into words so each can arrive on its own (DESIGN.md v2 section 8). */
+/** Splits a phrase into words so each can arrive on its own (DESIGN.md section 8). */
 const words = (text: string) => text.split(/\s+/).filter(Boolean)
 
-function Photo() {
+/** The portrait, or the "BS" initials while no photo exists (DESIGN.md section 11). */
+function Photo({ eager = false }: { eager?: boolean }) {
   const { pick } = useT()
   const [failed, setFailed] = useState(false)
   const photo = isPlaceholder(profile.photo) || failed ? null : profile.photo
   if (!photo) {
-    // Initials in the glass frame until a real photo exists (section 11)
     return (
-      <div role="img" aria-label={pick(ui.hero.photoAlt)} className="flex h-full items-center justify-center text-5xl font-extrabold text-text-2 [font-stretch:125%]">
+      <div role="img" aria-label={pick(ui.hero.photoAlt)} className="flex h-full items-center justify-center font-extrabold text-text-2 [font-stretch:125%]">
         BS
       </div>
     )
@@ -28,60 +27,63 @@ function Photo() {
       alt={pick(ui.hero.photoAlt)}
       width={720}
       height={960}
-      fetchPriority="high"
+      fetchPriority={eager ? 'high' : 'auto'}
+      loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       onError={() => setFailed(true)}
-      className="h-full w-full object-cover object-[center_30%]"
+      className="h-full w-full object-cover object-[center_28%]"
     />
   )
 }
 
-/** Glass ID card: live WIB clock, portrait, two facts. Tilts toward the cursor on desktop. */
-function IdCard() {
+/** City + live WIB time, e.g. "Tangerang Selatan · 16:33 WIB". */
+function Whereabouts({ className = '' }: { className?: string }) {
   const { pick, real } = useT()
   const clock = useJakartaClock()
-  const tiltRef = useTilt<HTMLDivElement>()
-  const facts = profile.facts.filter((f) => f.key === 'now' || f.key === 'location').filter((f) => real(f.title))
-  const role = real(profile.role)
-
+  const city = real(profile.facts.find((f) => f.key === 'location')?.title)
   return (
-    <div className="wd w-full [perspective:1000px]" style={at(0.3)}>
-      <div ref={tiltRef} className="glass tilt relative overflow-hidden rounded-3xl p-[22px]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--accent-fill) 20%, transparent), transparent 45%)' }}
-        />
-        <div className="t-meta-sm relative flex justify-between text-text-3">
-          <span>{pick(ui.hero.cardLabel)}</span>
-          {clock && (
-            <span>
-              <span className="sr-only">{pick(ui.hero.clockLabel)}: </span>
-              {clock} {pick(ui.hero.timezone)}
-            </span>
-          )}
-        </div>
-        <div className="relative mt-[18px] h-[300px] overflow-hidden rounded-2xl" style={{ background: 'linear-gradient(180deg, var(--surface-1), var(--surface-2))' }}>
-          <Photo />
-          <div aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--bg) 70%, transparent) 70%, color-mix(in srgb, var(--bg) 94%, transparent))' }} />
-          <div className="absolute right-4 bottom-3.5 left-4 flex items-end justify-between gap-3">
-            <div>
-              <p className="m-0 text-xl font-bold [font-stretch:112%]">{profile.name}</p>
-              {role && <p className="m-0 mt-0.5 text-[13px] text-text-2">{role}</p>}
-            </div>
-            <span aria-hidden="true" className="mb-1.5 h-0.5 w-4 shrink-0 bg-accent" />
-          </div>
-        </div>
-        {facts.length > 0 && (
-          <dl className="relative m-0 mt-4 grid grid-cols-2 gap-3 text-[13px]">
-            {facts.map((f) => (
-              <div key={f.key}>
-                <dt className="t-meta-sm text-text-3">{pick(f.label)}</dt>
-                <dd className="m-0 mt-1">{pick(f.title)}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+    <p className={`t-meta m-0 text-text-3 ${className}`}>
+      {city}
+      {city && clock && ' · '}
+      {clock && (
+        <>
+          <span className="sr-only">{pick(ui.hero.clockLabel)}: </span>
+          {clock} {pick(ui.hero.timezone)}
+        </>
+      )}
+    </p>
+  )
+}
+
+/** Desktop: one framed portrait with a short caption. Nothing else competes with the headline. */
+function Portrait() {
+  const { real } = useT()
+  const role = real(profile.role)
+  return (
+    <figure className="wd m-0 hidden w-full d:block" style={at(0.35)}>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line text-6xl" style={{ background: 'linear-gradient(180deg, var(--surface-1), var(--surface-2))' }}>
+        <Photo eager />
+      </div>
+      <figcaption className="mt-5">
+        <span aria-hidden="true" className="block h-0.5 w-6 bg-accent" />
+        <p className="m-0 mt-3 text-lg font-bold [font-stretch:112%]">{profile.name}</p>
+        {role && <p className="m-0 mt-0.5 text-sm text-text-2">{role}</p>}
+        <Whereabouts className="mt-2" />
+      </figcaption>
+    </figure>
+  )
+}
+
+/** Mobile: the same identity as a compact row, so the hero still fits one screen. */
+function IdentityRow() {
+  return (
+    <div className="wd flex items-center gap-3.5 d:hidden">
+      <div className="size-14 shrink-0 overflow-hidden rounded-2xl border border-line text-lg" style={{ background: 'linear-gradient(180deg, var(--surface-1), var(--surface-2))' }}>
+        <Photo />
+      </div>
+      <div className="min-w-0">
+        <p className="m-0 text-base font-bold [font-stretch:112%]">{profile.name}</p>
+        <Whereabouts className="mt-0.5" />
       </div>
     </div>
   )
@@ -91,21 +93,29 @@ export function Hero() {
   const { pick, real } = useT()
   const headline = pick(profile.headline)
   const status = real(profile.status)
+  const stack = (profile.stack ?? []).filter((s) => !isPlaceholder(s))
   const email = isPlaceholder(profile.contact.email) ? null : profile.contact.email
+  // Punctuation right after the key phrase ("." or ",") stays on its line instead of wrapping alone
+  const glued = headline.highlight && !/^\s/.test(headline.after) ? (headline.after.match(/^\S+/)?.[0] ?? '') : ''
+  const rest = headline.after.slice(glued.length)
   let i = 0
   const step = () => at(0.05 + 0.05 * i++)
 
   return (
     <>
-      <section aria-labelledby="hero-title" className="container-x grid grid-cols-1 items-end gap-14 pt-16 d:grid-cols-[minmax(0,1fr)_380px] d:pt-[120px]">
+      <section
+        aria-labelledby="hero-title"
+        className="hero-screen container-x grid grid-cols-1 content-center gap-12 py-6 d:grid-cols-[minmax(0,1fr)_minmax(260px,340px)] d:items-center d:gap-16 d:py-12"
+      >
         <div>
+          <IdentityRow />
           {status && (
-            <p className="wd t-meta m-0 flex items-center gap-3.5 text-[13px] text-text-2">
+            <p className="wd t-meta m-0 mt-5 flex items-center gap-3 text-[13px] text-text-2 d:mt-0">
               <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-ok shadow-[0_0_0_4px_color-mix(in_srgb,var(--ok)_15%,transparent)]" />
               {status}
             </p>
           )}
-          <h1 id="hero-title" className="t-display mt-7 mb-0">
+          <h1 id="hero-title" className="t-hero mt-4 mb-0 d:mt-6">
             {words(headline.before).map((w, k) => (
               <Fragment key={`b${k}`}>
                 <span className="wd" style={step()}>
@@ -116,10 +126,11 @@ export function Hero() {
             {headline.highlight && (
               <span className="wd grad-text" style={step()}>
                 {headline.highlight}
+                {glued}
               </span>
             )}
-            {/^\s/.test(headline.after) ? ' ' : ''}
-            {words(headline.after).map((w, k) => (
+            {/^\s/.test(rest) ? ' ' : ''}
+            {words(rest).map((w, k) => (
               <Fragment key={`a${k}`}>
                 {k > 0 && ' '}
                 <span className="wd" style={step()}>
@@ -128,10 +139,27 @@ export function Hero() {
               </Fragment>
             ))}
           </h1>
-          <p className="wd t-body-lg mt-[30px] mb-0 max-w-[560px] text-text-2" style={at(0.5)}>
+          <p className="wd t-body-lg mt-4 mb-0 max-w-[34em] text-text-2 d:mt-6" style={at(0.45)}>
             {pick(profile.intro)}
           </p>
-          <div className="wd mt-[34px] flex flex-wrap gap-3" style={at(0.6)}>
+          {stack.length > 0 && (
+            <div className="wd t-meta mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px]" style={at(0.5)}>
+              <span className="text-text-3">{pick(ui.hero.stackLabel)}</span>
+              <ul className="m-0 flex list-none flex-wrap gap-x-2 gap-y-1 p-0 text-text-2">
+                {stack.map((s, k) => (
+                  <li key={s} className="flex gap-2">
+                    {s}
+                    {k < stack.length - 1 && (
+                      <span aria-hidden="true" className="text-text-3">
+                        /
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div className="wd mt-6 flex flex-wrap gap-3 d:mt-8" style={at(0.6)}>
             <a href="#work" className="btn btn-primary">
               {pick(ui.buttons.viewWork)}
             </a>
@@ -142,11 +170,11 @@ export function Hero() {
             )}
           </div>
         </div>
-        <IdCard />
+        <Portrait />
       </section>
 
       {profile.metrics.length > 0 && (
-        <section aria-label={pick(ui.hero.metricsLabel)} className="container-x mt-24">
+        <section aria-label={pick(ui.hero.metricsLabel)} className="container-x">
           <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 d:grid-cols-3">
             {profile.metrics.map((m, k) => (
               <Reveal as="li" key={k} className="glass lift rounded-[18px] px-7 py-[26px]">

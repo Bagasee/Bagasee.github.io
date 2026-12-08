@@ -13,20 +13,21 @@
   "photo": "/uploads/bagas-profile.webp",
   "headline": {
     "en": {
-      "before": "I build the web systems a car dealer group ",
-      "highlight": "runs on",
-      "after": " every day."
+      "before": "Full-stack developer, ",
+      "highlight": "from database to interface",
+      "after": "."
     },
     "id": {
-      "before": "Saya membangun sistem web yang ",
-      "highlight": "dipakai sehari-hari",
-      "after": " oleh grup dealer mobil."
+      "before": "Full-stack developer, ",
+      "highlight": "dari database hingga tampilan",
+      "after": "."
     }
   },
   "intro": {
-    "en": "Full-stack developer in South Tangerang. I run IT and digital for TOM Dealers Group (Ford and Baic): three company websites, a test-drive booking CRM and the sales reports management works from.",
-    "id": "Full-stack developer di Tangerang Selatan. Saya memegang IT dan digital di TOM Dealers Group (Ford dan Baic): tiga website perusahaan, CRM booking test drive, dan laporan penjualan yang dipakai manajemen."
+    "en": "I'm Bagas, based in South Tangerang. I've built company websites, a test-drive booking CRM and internal data tools, and I'm looking for a team where I can own features end to end.",
+    "id": "Saya Bagas, tinggal di Tangerang Selatan. Saya sudah membangun website perusahaan, CRM booking test drive, dan tool data internal, dan sedang mencari tim tempat saya bisa memegang fitur dari awal sampai akhir."
   },
+  "stack": ["PHP", "TypeScript", "JavaScript", "Java", "MySQL", "Linux"],
   "metrics": [
     {
       "value": { "en": "3", "id": "3" },
