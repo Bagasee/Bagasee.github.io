@@ -36,6 +36,8 @@ export interface Profile {
   photo: string
   headline: { en: Headline; id?: Headline }
   intro: Localized
+  /** Main tools, shown as one line under the hero intro. */
+  stack?: string[]
   metrics: Metric[]
   /** Kept as content; not shown in the v2 layout. */
   statement: Localized

@@ -20,7 +20,7 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 3
 |---|---|---|
 | ENERGY | 2 | Percaya diri dan hidup, tapi tidak berisik. Tidak ada neon, tidak ada warna kedua yang bersaing. |
 | RHYTHM | 2 | Struktur konsisten (label bernomor, kontainer 1200px) dengan komposisi yang berbeda per section. |
-| MOTION | 3 | Animasi yang dikoreografi: headline muncul kata per kata, reveal terikat scroll, kartu ID yang merespons kursor, garis timeline yang terisi. Semua halus, satu kurva easing, tanpa loop berbasis waktu. |
+| MOTION | 3 | Animasi yang dikoreografi: headline muncul kata per kata, reveal terikat scroll, garis timeline yang terisi. Semua halus, satu kurva easing, tanpa loop berbasis waktu. |
 
 Kepribadian: **presisi, tenang, modern**. Seperti panel instrumen kaca yang menyala di ruang gelap, dengan satu lampu amber sebagai sinyal.
 
@@ -30,7 +30,7 @@ Bukan kepribadian halaman ini: cyberpunk, neon, gradasi ungu-biru, efek glitch, 
 
 ## 2. Motif identitas
 
-1. **Panel kaca (glass instrument)**: permukaan semi-transparan dengan blur, tepi tipis terang di atas, dan bayangan dalam. Dipakai untuk elemen yang "mengapung" di atas latar: navbar, kartu ID, kartu angka, preview proyek, kartu pengalaman, panel kontak.
+1. **Panel kaca (glass instrument)**: permukaan semi-transparan dengan blur, tepi tipis terang di atas, dan bayangan dalam. Dipakai untuk elemen yang "mengapung" di atas latar: navbar, kartu angka, preview proyek, kartu pengalaman, panel kontak.
 2. **Sinyal amber**: satu warna aksen yang menandai hal penting. Muncul sebagai nomor section, garis penanda 16 sampai 28px, tombol utama, angka metrik, dan garis timeline.
 3. **Garis panduan**: empat garis vertikal sangat samar mengikuti grid kontainer di seluruh halaman, seperti garis ukur pada blueprint. Memberi struktur "engineered" tanpa menjadi pola dekoratif.
 
@@ -129,7 +129,7 @@ Gunakan `clamp()` agar ukuran bergerak mulus di antara mobile dan desktop.
 }
 ```
 
-Dipakai di: navbar (mengambang, sticky), kartu ID hero, 3 kartu metrik, bingkai preview proyek, kartu pengalaman, kotak aksi di panel kontak, tombol sekunder.
+Dipakai di: navbar (mengambang, sticky), 3 kartu metrik, bingkai preview proyek, kartu pengalaman, kotak aksi di panel kontak, tombol sekunder.
 **Tidak** dipakai di: daftar proyek, grid toolkit, footer, teks panjang.
 
 Radius: 10 sampai 12px (tombol), 16px (navbar), 18px (kartu kecil), 20 sampai 24px (kartu besar, preview), 28px (panel kontak).
@@ -150,14 +150,13 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 
 ## 7. Komposisi per section
 
-### 7.1 Hero
-- Grid dua kolom: kiri konten fleksibel, kanan kartu ID lebar 380px, sejajar bawah.
-- Kiri: status (titik hijau statis + "Open to full-stack roles"), H1 `display` dengan frasa kunci bergradasi amber, paragraf intro, tombol utama (gradasi amber) + tombol sekunder (kaca).
-- Kanan: **kartu ID kaca**:
-  - Baris atas Plex Mono: `ID / 2026` kiri, **jam WIB real-time** kanan (format `HH:MM WIB`, diperbarui tiap 30 detik, zona `Asia/Jakarta`).
-  - Foto 300px tinggi dengan gradasi gelap di bawah, nama (Archivo 112%, 20px) dan peran di atas foto, garis amber 16px di kanan bawah.
-  - Dua fakta: Now (Head IT & Digital), Based in (South Tangerang).
-  - Interaksi: miring mengikuti kursor (maks. ±5°) dengan sorotan radial amber di posisi kursor (lihat bagian 8).
+### 7.1 Hero (direvisi 2026-12-08 atas permintaan pemilik: lebih umum, lebih sederhana, satu layar)
+- **Satu layar penuh**: tinggi minimal `100svh - 72px` (navbar mengambang), konten di tengah secara vertikal. Ukuran H1 (`.t-hero`) mengikuti lebar **dan** tinggi layar: `clamp(34px, min(5.4vw, 8.2svh), 76px)`, sehingga tombol tetap terlihat di layar 1280×720 sampai 1920×1080 dan ponsel 375×812.
+- Grid dua kolom: kiri konten, kanan potret lebar 260 sampai 340px, sejajar tengah.
+- Kiri: status (titik hijau statis), H1 umum berbasis peran ("Full-stack developer, from database to interface.") dengan frasa kunci bergradasi amber, paragraf intro (siapa, apa yang sudah dibangun, apa yang dicari), satu baris stack (Plex Mono, `Works with PHP / TypeScript / ...`, dari `profile.stack`), tombol utama + tombol sekunder.
+- Panjang headline EN dan ID sengaja dibuat hampir sama agar jumlah barisnya sama di kedua bahasa.
+- Kanan: **potret sederhana**: foto 4:5 dalam bingkai radius 24px dengan border tipis, tanpa kaca dan tanpa tilt. Di bawahnya: garis amber 24px, nama (Archivo 112%), peran, lalu `Kota · HH:MM WIB` (jam real-time, zona `Asia/Jakarta`).
+- Mobile (< 860px): potret besar disembunyikan; identitas tampil sebagai satu baris ringkas di atas (foto 56px + nama + kota/jam).
 - Foto wajib resolusi minimal 760px tinggi (2x) agar tajam.
 
 ### 7.2 Metrik
@@ -202,11 +201,10 @@ Satu kurva untuk semua: `cubic-bezier(.16, 1, .3, 1)` (ease-out halus).
 
 | Elemen | Gerakan | Durasi | Tujuan |
 |---|---|---|---|
-| Hero saat dimuat | Setiap kata/kelompok kata H1 muncul: opacity 0→1, translateY .45em→0, blur 10px→0. Jeda 50ms per kata. Status, paragraf, tombol, dan kartu ID menyusul. | 900ms | Mengarahkan mata ke headline |
+| Hero saat dimuat | Setiap kata/kelompok kata H1 muncul: opacity 0→1, translateY .45em→0, blur 10px→0. Jeda 50ms per kata. Status, paragraf, baris stack, tombol, dan potret menyusul. | 900ms | Mengarahkan mata ke headline |
 | Section saat di-scroll | Opacity 0→1, translateY 48px→0, blur 6px→0, **terikat posisi scroll** (`animation-timeline: view()`, `animation-range: entry 0% cover 28%`) | mengikuti scroll | Memberi rasa kedalaman saat membaca |
 | Garis timeline | `scaleY` 0→1 terikat scroll section Experience | mengikuti scroll | Indikator progres baca |
 | Cahaya latar | Bergeser horizontal ±30% mengikuti progres scroll halaman | mengikuti scroll | Latar terasa hidup tanpa loop |
-| Kartu ID | Rotasi 3D mengikuti kursor (±5°, `perspective: 1000px`) + sorotan radial amber di posisi kursor; kembali ke 0 saat kursor keluar | 500ms transisi | Momen interaktif di hero |
 | Daftar proyek | Hover: latar + geser 12px; garis aktif melebar 0→28px | 300 sampai 400ms | Umpan balik pilihan |
 | Preview proyek | Crossfade saat berganti | 300ms | Kontinuitas |
 | Kartu kaca | Hover: naik 4px, border amber | 350ms | Umpan balik |
@@ -214,9 +212,8 @@ Satu kurva untuk semua: `cubic-bezier(.16, 1, .3, 1)` (ease-out halus).
 
 Implementasi:
 - Reveal terikat scroll memakai CSS scroll-driven animations di dalam `@supports (animation-timeline: view())`. Fallback untuk browser lain: `IntersectionObserver` yang menambahkan class sekali saja.
-- Tilt kartu ID memakai `pointermove` + `requestAnimationFrame` (bukan setState per event), **nonaktif** di perangkat sentuh (`(hover: none)`) dan saat reduced motion.
 - **Tidak ada** animasi berbasis waktu yang berulang (tanpa marquee, tanpa pulse, tanpa drift otomatis). Satu-satunya pembaruan berkala adalah teks jam (bukan gerakan).
-- `prefers-reduced-motion: reduce`: semua animasi dan transisi dimatikan, elemen langsung tampil, tilt dimatikan.
+- `prefers-reduced-motion: reduce`: semua animasi dan transisi dimatikan, elemen langsung tampil.
 - Hanya `transform`, `opacity`, dan `filter` yang dianimasikan.
 
 ---
@@ -278,4 +275,4 @@ Sama seperti sebelumnya: kalimat pendek, konkret, orang pertama, tanpa em dash, 
 | Tema gelap sebagai default | Gaya panel instrumen yang menyala bertumpu pada ruang gelap; tema terang tetap lengkap. |
 | MOTION 3 | Diminta pemilik agar halaman terasa hidup; semua gerakan punya tujuan dan tidak ada loop berbasis waktu. |
 | Archivo Expanded | Dipilih pemilik dari tiga opsi; terasa teknis dan modern. |
-| Jam WIB di kartu ID | Data nyata yang memberi kesan "live" sekaligus memberi tahu zona waktu pemilik. |
+| Jam WIB di bawah potret hero | Data nyata yang memberi kesan "live" sekaligus memberi tahu zona waktu pemilik. |

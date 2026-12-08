@@ -33,7 +33,7 @@
   "hero": {
     "photoAlt": { "en": "Portrait of Bagas Setya Nugraha", "id": "Foto Bagas Setya Nugraha" },
     "metricsLabel": { "en": "Highlights", "id": "Sorotan" },
-    "cardLabel": { "en": "ID / 2026", "id": "ID / 2026" },
+    "stackLabel": { "en": "Works with", "id": "Bekerja dengan" },
     "clockLabel": { "en": "Local time in South Tangerang", "id": "Waktu setempat di Tangerang Selatan" },
     "timezone": { "en": "WIB", "id": "WIB" }
   },
