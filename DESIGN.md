@@ -159,8 +159,13 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 - Mobile (< 860px): potret besar disembunyikan; identitas tampil sebagai satu baris ringkas di atas (foto 56px + nama + kota/jam).
 - Foto wajib resolusi minimal 760px tinggi (2x) agar tajam.
 
-### 7.2 Metrik
-Tiga kartu kaca sejajar: angka `metric` amber + keterangan `text-2`. Angka: 3, 2→1, 22.3K (sumber: CV).
+### 7.2 Stack rail (menggantikan strip metrik, 2026-12-08)
+- Panel kaca radius 22px, padding vertikal 22px, langsung di bawah hero. Header: "Stack" (Archivo 125%, 800, 20px) + keterangan mono `14 tools I ship with` / `14 tools yang saya pakai`; angkanya dihitung dari jumlah item. Tanpa tombol.
+- Dua baris kapsul (`<ul>`/`<li>`): logo Simple Icons 22px (SVG inline, `aria-hidden`) + nama sebagai teks; radius 12px, border `--line`, latar `--tint`, jarak 12px. Item tanpa logo memakai simbol mono `{ }`. Tepi kiri dan kanan memudar dengan mask gradient (8% / 92%).
+- Default monokrom: logo `text-2`, nama `on`. Hover (hanya perangkat dengan pointer): logo, border 45%, dan latar 8% memakai warna merek, naik 2px, transisi 300ms.
+- Tema terang: warna merek diturunkan terangnya ke maksimal OKLCH L 0.52 (fallback: `color-mix` 50% dengan hitam) agar logo saat hover tetap ≥ 3:1 terhadap kapsul. Campuran hitam 30% tidak cukup untuk logo kuning dan hampir putih (JavaScript 2.19, Java 1.96, Linux 2.43).
+- Data: `content/skills.json` → `rail` (`icon`, `label`, `color`, `row`), bisa diedit di Pages CMS. Slug → path SVG di `src/lib/icons.ts`; slug yang tidak dikenal tampil sebagai `{ }`.
+- Metrik lama (3, 2→1, 22.3K) tetap disimpan di `profile.json` tetapi tidak ditampilkan (keputusan pemilik: v2 tidak punya section About).
 
 ### 7.3 Selected work (interaktif)
 - Header: label `01 / Selected work`, H2 "Systems in real use", petunjuk kecil "Select a project to preview".
@@ -209,10 +214,12 @@ Satu kurva untuk semua: `cubic-bezier(.16, 1, .3, 1)` (ease-out halus).
 | Preview proyek | Crossfade saat berganti | 300ms | Kontinuitas |
 | Kartu kaca | Hover: naik 4px, border amber | 350ms | Umpan balik |
 | Tombol | Hover: naik 2px; tombol utama memancarkan bayangan amber | 250ms | Umpan balik |
+| Stack rail | Baris 1 `translateX` 0→-50% (60 detik), baris 2 sebaliknya (70 detik), linear, tanpa henti. Berhenti hanya selama kursor di atas kapsul (atau kapsul ditekan dan ditahan di layar sentuh), lalu lanjut dari posisi yang sama | 60 dan 70 detik | Elemen hidup di hero (pengecualian, lihat bagian 14) |
 
 Implementasi:
 - Reveal terikat scroll memakai CSS scroll-driven animations di dalam `@supports (animation-timeline: view())`. Fallback untuk browser lain: `IntersectionObserver` yang menambahkan class sekali saja.
-- **Tidak ada** animasi berbasis waktu yang berulang (tanpa marquee, tanpa pulse, tanpa drift otomatis). Satu-satunya pembaruan berkala adalah teks jam (bukan gerakan).
+- **Tidak ada** animasi berbasis waktu yang berulang (tanpa pulse, tanpa drift otomatis), dengan satu pengecualian yang disetujui pemilik: Stack rail (bagian 7.2 dan 14). Selain itu, satu-satunya pembaruan berkala adalah teks jam (bukan gerakan).
+- Loop Stack rail tanpa celah: isi tiap baris diulang sampai satu salinan lebih lebar dari panel, lalu digandakan (salinan kedua `aria-hidden`) dan digeser tepat -50%. Hanya `transform`, tanpa JavaScript per frame.
 - `prefers-reduced-motion: reduce`: semua animasi dan transisi dimatikan, elemen langsung tampil.
 - Hanya `transform`, `opacity`, dan `filter` yang dianimasikan.
 
@@ -273,6 +280,8 @@ Sama seperti sebelumnya: kalimat pendek, konkret, orang pertama, tanpa em dash, 
 | Gradasi pada frasa kunci headline | Satu titik fokus di hero; hanya di satu tempat. |
 | Garis panduan vertikal di latar | Mempertegas struktur grid "engineered"; sangat samar sehingga tidak bersaing dengan konten. |
 | Tema gelap sebagai default | Gaya panel instrumen yang menyala bertumpu pada ruang gelap; tema terang tetap lengkap. |
-| MOTION 3 | Diminta pemilik agar halaman terasa hidup; semua gerakan punya tujuan dan tidak ada loop berbasis waktu. |
+| MOTION 3 | Diminta pemilik agar halaman terasa hidup; semua gerakan punya tujuan dan tidak ada loop berbasis waktu, kecuali Stack rail di bawah. |
+| Stack rail bergerak terus tanpa tombol Pause/Play (2026-12-08) | Pemilik memilih rail bergerak terus sebagai elemen hidup di hero; dihentikan dengan hover pada skill, dan diam total untuk prefers-reduced-motion. |
+| Logo merek di Stack rail | Logo dikenali lebih cepat daripada nama saja; tampil monokrom dan baru berwarna saat hover, sehingga tidak menjadi pelangi di hero. |
 | Archivo Expanded | Dipilih pemilik dari tiga opsi; terasa teknis dan modern. |
 | Jam WIB di bawah potret hero | Data nyata yang memberi kesan "live" sekaligus memberi tahu zona waktu pemilik. |

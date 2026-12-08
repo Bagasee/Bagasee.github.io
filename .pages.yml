@@ -232,6 +232,20 @@ content:
           - { name: title, label: Category, component: i18nString }
           - { name: items, label: Items, component: i18nString }
       - { name: beyondCode, label: Beyond code (one paragraph), component: i18nText }
+      - name: rail
+        label: Stack rail (moving logos under the hero)
+        description: 'Two rows of logos. The header count is the number of items.'
+        type: object
+        list: true
+        fields:
+          - { name: icon, label: Icon, type: string, description: 'Simple Icons slug, e.g. php, mysql, androidstudio. Leave empty to show { }. A new slug also needs one line in src/lib/icons.ts.' }
+          - { name: label, label: Name, type: string, required: true }
+          - { name: color, label: Hover colour, type: string, description: 'Brand colour on hover in the dark theme, e.g. #9DA1D8. The light theme darkens it automatically.' }
+          - name: row
+            label: Row
+            type: select
+            options:
+              values: ['1', '2']
 
   # ---------------------------------------------------------------- education
   - name: education

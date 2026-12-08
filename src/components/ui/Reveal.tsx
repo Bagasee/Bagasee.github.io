@@ -6,6 +6,7 @@ interface RevealProps {
   style?: CSSProperties
   as?: 'div' | 'li' | 'article' | 'section' | 'ul'
   id?: string
+  'aria-labelledby'?: string
 }
 
 const scrollTimelines = typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline: view()')
@@ -16,7 +17,7 @@ const scrollTimelines = typeof CSS !== 'undefined' && CSS.supports?.('animation-
  * IntersectionObserver flips data-shown once, and CSS transitions it in.
  * Reduced motion is handled entirely in CSS.
  */
-export function Reveal({ children, className = '', style, as: Tag = 'div', id }: RevealProps) {
+export function Reveal({ children, className = '', style, as: Tag = 'div', id, ...rest }: RevealProps) {
   const ref = useRef<HTMLElement>(null)
   const [shown, setShown] = useState(scrollTimelines)
 
@@ -38,7 +39,7 @@ export function Reveal({ children, className = '', style, as: Tag = 'div', id }:
 
   return (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Tag ref={ref as any} id={id} className={`rv ${className}`} style={style} data-shown={shown}>
+    <Tag ref={ref as any} id={id} className={`rv ${className}`} style={style} data-shown={shown} {...rest}>
       {children}
     </Tag>
   )

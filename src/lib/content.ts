@@ -123,8 +123,20 @@ export interface SkillGroup {
   items: Localized
 }
 
+/** One logo in the Stack rail under the hero. */
+export interface RailItem {
+  /** Simple Icons slug, mapped in lib/icons.ts; empty or unknown shows "{ }" */
+  icon: string
+  label: string
+  /** Brand colour on hover (dark theme); the light theme darkens it in CSS */
+  color: string
+  /** 1 (moves left) or 2 (moves right); the CMS may save it as a string */
+  row: number | string
+}
+
 export interface Skills {
   groups: SkillGroup[]
+  rail?: RailItem[]
   beyondCode: Localized
 }
 
@@ -144,7 +156,7 @@ export const projects = Object.values(projectFiles)
 export const caseStudies = projects.filter((p) => p.case_study)
 export const featuredProjects = projects.filter((p) => p.featured)
 export const otherProjects = projects.filter((p) => !p.featured)
-export const skills = skillsJson as Skills
+export const skills = skillsJson as unknown as Skills
 export const education = educationJson as Education[]
 export const ui = uiJson
 
