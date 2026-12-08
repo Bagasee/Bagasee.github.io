@@ -2,7 +2,7 @@
 
 Portfolio of **Bagas Setya Nugraha**, full-stack web developer: https://bagasee.github.io
 
-Built with Vite, React, TypeScript, Tailwind CSS v4, Motion and Lenis. It is a static single page: there is no backend or database. All text lives in `content/*.json`, in English and Bahasa Indonesia.
+Built with Vite, React, TypeScript, Tailwind CSS v4 and Lenis. It is a static single page: there is no backend or database. All text lives in `content/*.json`, in English and Bahasa Indonesia.
 
 ## Run locally
 
