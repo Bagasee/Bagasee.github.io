@@ -56,7 +56,10 @@ export function ThemeToggle() {
 export function Logo({ href = '#top' }: { href?: string }) {
   const { pick } = useT()
   return (
-    <a href={href} aria-label={pick(ui.nav.home)} className="flex min-h-11 min-w-11 items-center gap-3">
+    // Name comes from content (sr-only text that starts with the visible name),
+    // so it always contains what sighted voice-control users see.
+    <a href={href} className="flex min-h-11 min-w-11 items-center gap-3">
+      <span className="sr-only">{pick(ui.nav.home)}</span>
       <span aria-hidden="true" className="font-display text-[26px] leading-none font-semibold tracking-[-0.02em] text-text">
         B<span className="text-accent">.</span>
       </span>
