@@ -109,8 +109,26 @@ content:
       - { name: role, label: Role, type: string }
       - { name: period, label: Period, component: i18nString, description: 'Written as "Nov 2024 to now" / "Nov 2024 sampai sekarang".' }
       - { name: current, label: Current position, type: boolean }
-      - { name: summary, label: Summary (one paragraph on the card), component: i18nText, description: 'Shown on the experience card. While empty, the bullet points are shown instead.' }
-      - { name: points, label: Bullet points, component: i18nText, list: true }
+      - { name: summary, label: Summary (one sentence), component: i18nText, description: 'First line inside the opened card. Leave empty to show only the bullet points.' }
+      - { name: points, label: Bullet points (achievements), component: i18nText, list: true }
+      - name: stack
+        label: Stack logos
+        description: 'Small logo chips inside the opened card, in this order.'
+        type: object
+        list: true
+        fields:
+          - { name: icon, label: Icon, type: string, description: 'Simple Icons slug, same list as the Stack rail: php, javascript, typescript, wordpress, mysql, tidb, linux, figma, html5, css, openjdk, hibernate, androidstudio. Leave empty to show { }.' }
+          - { name: label, label: Name, type: string, required: true }
+      - name: projects
+        label: Related projects
+        description: 'Projects from the Projects collection. A project with a case study becomes a link to /work/<slug>; the others are shown as plain names. Leave empty to hide the Projects line.'
+        type: reference
+        options:
+          collection: projects
+          multiple: true
+          value: '{fields.slug}'
+          label: '{primary}'
+          search: slug
 
   # ----------------------------------------------------------------- projects
   - name: projects

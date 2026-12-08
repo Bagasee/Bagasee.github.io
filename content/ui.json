@@ -49,7 +49,10 @@
     "more": { "title": { "en": "Other projects", "id": "Proyek lainnya" } },
     "experience": {
       "label": { "en": "02 / Experience", "id": "02 / Pengalaman" },
-      "title": { "en": "Where I've shipped", "id": "Tempat saya berkarya" }
+      "title": { "en": "Where I've shipped", "id": "Tempat saya berkarya" },
+      "projects": { "en": "Projects", "id": "Proyek" },
+      "stack": { "en": "Tools used", "id": "Alat yang dipakai" },
+      "caseStudy": { "en": "case study", "id": "studi kasus" }
     },
     "toolkit": {
       "label": { "en": "03 / Toolkit", "id": "03 / Toolkit" },

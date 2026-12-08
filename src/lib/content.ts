@@ -60,10 +60,14 @@ export interface Experience {
   role: string
   period: Localized
   current: boolean
-  /** One-paragraph summary shown on the experience card. */
+  /** One sentence, first line inside the opened card. */
   summary?: Localized
-  /** Detailed bullet points. Kept as content; the v2 card shows the summary. */
+  /** Achievements, listed under the summary. */
   points: Localized[]
+  /** Logo chips inside the opened card (same icon slugs as the Stack rail). */
+  stack?: LogoItem[] | null
+  /** Project slugs. A visible case study links to /work/<slug>; any other project is shown as a plain name. */
+  projects?: string[] | null
 }
 
 /** How a featured project's evidence is framed when shown. */
@@ -123,11 +127,15 @@ export interface SkillGroup {
   items: Localized
 }
 
-/** One logo in the Stack rail under the hero. */
-export interface RailItem {
+/** A tool shown with its logo. */
+export interface LogoItem {
   /** Simple Icons slug, mapped in lib/icons.ts; empty or unknown shows "{ }" */
   icon: string
   label: string
+}
+
+/** One logo in the Stack rail under the hero. */
+export interface RailItem extends LogoItem {
   /** Brand colour on hover (dark theme); the light theme darkens it in CSS */
   color: string
   /** 1 (moves left) or 2 (moves right); the CMS may save it as a string */
@@ -149,6 +157,8 @@ export interface Education {
 export const profile = profileJson as Profile
 export const experience = experienceJson as Experience[]
 const projectFiles = import.meta.glob<Project>('../../content/projects/*.md', { eager: true, import: 'default' })
+/** Every project by slug, hidden ones included, so other content can name a project without linking to it. */
+export const projectsBySlug = new Map(Object.values(projectFiles).map((p) => [p.slug, p]))
 export const projects = Object.values(projectFiles)
   .filter((p) => !p.hidden)
   .map((p) => ({ ...p, stack: p.stack ?? [] }))

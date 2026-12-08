@@ -570,6 +570,186 @@
     }
   }
 
+  /* Experience timeline accordion (DESIGN.md 7.5) */
+  .exp-dot {
+    position: absolute;
+    top: 22px;
+    left: -32px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--bg);
+  }
+  .exp-dot-latest {
+    background: var(--accent);
+  }
+  .exp-head {
+    width: 100%;
+    min-height: 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 18px 18px 20px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 250ms;
+  }
+  .exp-head:focus-visible {
+    outline-offset: -2px;
+    border-radius: 18px;
+  }
+  .exp-head[aria-expanded='true']:focus-visible {
+    border-radius: 18px 18px 0 0;
+  }
+  @media (hover: hover) {
+    .exp-head:hover {
+      background: var(--tint);
+    }
+  }
+  .exp-role {
+    display: block;
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--on);
+  }
+  .exp-company {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+  .exp-period {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--accent);
+  }
+  /* Phones: the period sits under the company; from 860px it moves next to the plus */
+  .exp-period-below {
+    display: block;
+    margin-top: 6px;
+  }
+  .exp-period-side {
+    display: none;
+    white-space: nowrap;
+  }
+  .exp-plus {
+    display: flex;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--on) 14%, transparent);
+    color: var(--accent);
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .exp-head[aria-expanded='true'] .exp-plus {
+    transform: rotate(45deg);
+  }
+  /* Height animates from 0fr to 1fr, so the open height never has to be measured */
+  .exp-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .exp-panel[data-open] {
+    grid-template-rows: 1fr;
+  }
+  .exp-clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .exp-body {
+    padding: 18px 20px 22px;
+    border-top: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .exp-panel[data-open] .exp-body {
+    opacity: 1;
+    transform: none;
+  }
+  /* Same chip as the Stack rail, one size down; also used for a project name without a page */
+  .exp-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--tint);
+    color: var(--on);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .exp-tag-logo {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--text-2);
+  }
+  .exp-project {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    color: var(--on);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background-color 250ms;
+  }
+  .exp-project:hover {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  @media (min-width: 53.75rem) {
+    .exp-dot {
+      left: -44px;
+      top: 26px;
+    }
+    .exp-head {
+      padding: 22px 24px;
+    }
+    .exp-body {
+      padding: 18px 24px 24px;
+    }
+    .exp-period-below {
+      display: none;
+    }
+    .exp-period-side {
+      display: inline;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .exp-head,
+    .exp-plus,
+    .exp-panel,
+    .exp-body,
+    .exp-project {
+      transition: none;
+    }
+  }
+
   /* Case study pages (CASESTUDY.md section 4) */
   .t-case {
     font-weight: 800;
