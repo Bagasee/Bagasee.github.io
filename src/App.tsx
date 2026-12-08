@@ -13,7 +13,7 @@ export default function App() {
   useEffect(() => startSmoothScroll(), [])
 
   return (
-    <div id="top" className="relative isolate min-h-screen">
+    <div id="top" className="relative isolate flow-root min-h-screen">
       <Backdrop />
       <Nav />
       <main id="main">

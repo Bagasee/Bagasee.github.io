@@ -14,7 +14,7 @@ export function WorkApp({ path }: { path: string }) {
   const route = resolveWorkRoute(path)
   if (route.kind === 'missing') return <NotFound />
   return (
-    <div id="top" className="relative isolate min-h-screen">
+    <div id="top" className="relative isolate flow-root min-h-screen">
       <Backdrop />
       <Nav page="work" />
       {route.kind === 'index' ? <WorkIndex /> : <CaseStudy key={route.project.slug} project={route.project} />}
