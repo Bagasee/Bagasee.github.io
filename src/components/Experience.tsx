@@ -1,7 +1,7 @@
-import { motion, useReducedMotion, useScroll } from 'motion/react'
 import { useRef } from 'react'
 import { experience, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
+import { useScrollProgress } from '../lib/useScrollProgress'
 import { Reveal } from './ui/Reveal'
 import { SectionTitle } from './ui/SectionTitle'
 
@@ -11,9 +11,8 @@ import { SectionTitle } from './ui/SectionTitle'
  */
 export function Experience() {
   const { pick, real } = useT()
-  const reduce = useReducedMotion()
   const listRef = useRef<HTMLOListElement>(null)
-  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 70%', 'end 60%'] })
+  const fillRef = useScrollProgress<HTMLDivElement>(listRef)
 
   return (
     <section id="experience" aria-labelledby="experience-title" className="container-x pt-[72px] lg:pt-[144px]">
@@ -26,10 +25,11 @@ export function Experience() {
       <ol ref={listRef} className="relative m-0 mt-12 list-none p-0">
         {/* the line sits between the date column and the role column */}
         <div aria-hidden="true" className="absolute top-0 bottom-0 left-0 w-px bg-line lg:left-[calc(25%-12px)]" />
-        <motion.div
+        <div
+          ref={fillRef}
           aria-hidden="true"
           className="absolute top-0 bottom-0 left-0 w-px origin-top bg-accent lg:left-[calc(25%-12px)]"
-          style={{ scaleY: reduce ? 1 : scrollYProgress }}
+          style={{ transform: 'scaleY(0)' }}
         />
 
         {experience.map((job, i) => {

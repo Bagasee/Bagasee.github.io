@@ -490,6 +490,25 @@
   animation: rise 500ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
+/* Scroll reveal, played once (Reveal.tsx toggles data-shown) */
+.reveal {
+  transition:
+    opacity 400ms cubic-bezier(0.2, 0, 0, 1),
+    transform 400ms cubic-bezier(0.2, 0, 0, 1);
+}
+.reveal-rise[data-shown='false'] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+/* the flagship screenshot is lifted a little more slowly: it is the main evidence */
+.reveal-lift {
+  transition-duration: 600ms;
+}
+.reveal-lift[data-shown='false'] {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
 /* Lenis smooth scroll */
 html.lenis,
 html.lenis body {
@@ -503,6 +522,10 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal[data-shown] {
+    opacity: 1;
+    transform: none;
+  }
   *,
   *::before,
   *::after {

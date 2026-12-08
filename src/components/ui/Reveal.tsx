@@ -1,5 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 interface RevealProps {
   children: ReactNode
@@ -9,27 +8,37 @@ interface RevealProps {
   variant?: 'rise' | 'lift'
 }
 
-const variants = {
-  rise: { initial: { opacity: 0, y: 8 }, duration: 0.4 },
-  lift: { initial: { opacity: 0, scale: 0.98 }, duration: 0.6 },
-} as const
+/**
+ * Plays once when the element enters the viewport (DESIGN.md 10).
+ * The motion itself lives in CSS (.reveal), so prefers-reduced-motion
+ * shows everything at once without any script involvement.
+ */
+export function Reveal({ children, className = '', as: Tag = 'div', variant = 'rise' }: RevealProps) {
+  const ref = useRef<HTMLElement>(null)
+  const [shown, setShown] = useState(false)
 
-/** Plays once when the element enters the viewport. Plain markup under reduced motion. */
-export function Reveal({ children, className, as = 'div', variant = 'rise' }: RevealProps) {
-  const reduce = useReducedMotion()
-  if (reduce) {
-    const Plain = as
-    return <Plain className={className}>{children}</Plain>
-  }
-  const Tag = motion[as]
-  const v = variants[variant]
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true)
+          io.disconnect()
+        }
+      },
+      { threshold: 0.15 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   return (
     <Tag
-      className={className}
-      initial={v.initial}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: v.duration, ease: [0.2, 0, 0, 1] }}
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ref={ref as any}
+      className={`reveal reveal-${variant} ${className}`}
+      data-shown={shown}
     >
       {children}
     </Tag>
