@@ -2,7 +2,7 @@ import { Fragment, useState, type CSSProperties } from 'react'
 import { isPlaceholder, profile, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { useJakartaClock } from '../lib/useClock'
-import { Reveal } from './ui/Reveal'
+import { StackRail } from './StackRail'
 
 const at = (seconds: number): CSSProperties => ({ animationDelay: `${seconds}s` })
 
@@ -173,18 +173,7 @@ export function Hero() {
         <Portrait />
       </section>
 
-      {profile.metrics.length > 0 && (
-        <section aria-label={pick(ui.hero.metricsLabel)} className="container-x">
-          <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 d:grid-cols-3">
-            {profile.metrics.map((m, k) => (
-              <Reveal as="li" key={k} className="glass lift rounded-[18px] px-7 py-[26px]">
-                <p className="t-metric m-0 text-accent">{pick(m.value)}</p>
-                <p className="mt-2 mb-0 text-sm leading-[1.55] text-text-2">{pick(m.label)}</p>
-              </Reveal>
-            ))}
-          </ul>
-        </section>
-      )}
+      <StackRail />
     </>
   )
 }
