@@ -38,7 +38,9 @@ export interface Profile {
   headline: { en: Headline; id?: Headline }
   intro: Localized
   metrics: Metric[]
+  /** Kept as content; not shown in the v2 layout. */
   statement: Localized
+  /** Kept as content; not shown in the v2 layout. */
   about: Localized[]
   facts: Fact[]
   contact: {
@@ -57,6 +59,9 @@ export interface Experience {
   role: string
   period: Localized
   current: boolean
+  /** One-paragraph summary shown on the experience card. */
+  summary?: Localized
+  /** Detailed bullet points. Kept as content; the v2 card shows the summary. */
   points: Localized[]
 }
 
@@ -76,6 +81,8 @@ export interface Panel {
 export interface Project {
   slug: string
   title: string
+  /** Short name used in the project list, e.g. "Ford & Baic + CRM". Falls back to title. */
+  shortTitle?: string
   context?: string
   featured: boolean
   order: number
