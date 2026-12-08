@@ -1,66 +1,101 @@
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------------------
-   Design tokens (DESIGN.md section 4). Every colour on the site lives here;
+   Design tokens, DESIGN.md v2 section 3. Every colour on the site lives here;
    components only reference these variables.
 --------------------------------------------------------------------------- */
 :root,
 :root.dark {
   color-scheme: dark;
-  --bg: #12100e;
-  --surface: #1a1715;
-  --surface-2: #23201d;
-  --line: #34302b;
-  --line-strong: #766c62;
-  --text: #f2ece6;
+  --bg: #0d0b0a;
+  --surface-1: #2a1d14;
+  --surface-2: #141110;
+  --on: #f2ece6;
   --text-2: #bdb3a9;
   --text-3: #968b80;
   --accent: #ffa54a;
   --accent-fill: #ffa54a;
+  --accent-2: #e8742e;
+  --accent-3: #ffd08a;
   --accent-ink: #2b1600;
-  --ember: #e8742e;
+  --accent-deep: #9a4409;
   --ok: #7ec89a;
-  /* derived, not new colours: shadows and the lamp are tints of the tokens above */
-  --shadow: color-mix(in srgb, var(--accent-ink) 85%, transparent);
-  --lamp-strength: 26%;
+  --line: rgba(255, 255, 255, 0.08);
+  --guide: rgba(255, 255, 255, 0.035);
+
+  /* glass recipe (section 5) */
+  --glass-1: rgba(255, 255, 255, 0.075);
+  --glass-2: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.8);
+  --glass-fallback: rgba(28, 24, 21, 0.92);
+  --tint: rgba(255, 255, 255, 0.04);
+
+  /* amber gradient for text and lines: must stay readable on --bg */
+  --grad-1: var(--accent-3);
+  --grad-2: var(--accent);
+  --grad-3: var(--accent-2);
+  /* background light strength; the light theme uses half */
+  --orb: 1;
+  /* "Copy" label on the light email button */
+  --copy-label: var(--accent-deep);
 }
 
 :root.light {
   color-scheme: light;
-  --bg: #f7f3ee;
-  --surface: #ffffff;
-  --surface-2: #efe8e0;
-  --line: #ddd3c8;
-  --line-strong: #8e8072;
-  --text: #1d1915;
+  --bg: #f5f1ec;
+  --surface-1: #eadfd3;
+  --surface-2: #f0e9e1;
+  --on: #1d1915;
   --text-2: #564c43;
   --text-3: #6b6056;
   --accent: #9a4409;
   --accent-fill: #ffa54a;
+  --accent-2: #e8742e;
+  --accent-3: #ffd08a;
   --accent-ink: #2b1600;
-  --ember: #e8742e;
+  --accent-deep: #9a4409;
   --ok: #1f7a45;
-  --shadow: color-mix(in srgb, var(--accent-ink) 22%, transparent);
-  --lamp-strength: 20%;
+  --line: rgba(29, 25, 21, 0.1);
+  --guide: rgba(29, 25, 21, 0.05);
+
+  --glass-1: rgba(255, 255, 255, 0.75);
+  --glass-2: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(29, 25, 21, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-shadow: rgba(80, 50, 20, 0.25);
+  --glass-fallback: rgba(255, 255, 255, 0.92);
+  --tint: rgba(29, 25, 21, 0.04);
+
+  /* the light-amber end would vanish on paper: darker amber stops instead */
+  --grad-1: color-mix(in srgb, var(--accent) 70%, var(--accent-2));
+  --grad-2: var(--accent);
+  --grad-3: color-mix(in srgb, var(--accent) 75%, var(--on));
+  --orb: 0.5;
+  /* the email button is dark in this theme, so the label uses the bright amber */
+  --copy-label: var(--accent-fill);
 }
 
 @theme inline {
   --color-bg: var(--bg);
-  --color-surface: var(--surface);
+  --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-text: var(--text);
+  --color-on: var(--on);
   --color-text-2: var(--text-2);
   --color-text-3: var(--text-3);
   --color-accent: var(--accent);
-  --color-accent-fill: var(--accent-fill);
   --color-accent-ink: var(--accent-ink);
+  --color-line: var(--line);
   --color-ok: var(--ok);
 
-  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* Below 860px every grid is one column and the text menu becomes "Menu" (section 6). */
+@theme {
+  --breakpoint-d: 53.75rem;
 }
 
 /* --------------------------------------------------------------- base --- */
@@ -72,8 +107,9 @@
   body {
     margin: 0;
     background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
+    color: var(--on);
+    font-family: var(--font-sans);
+    font-stretch: 100%;
     font-size: 16px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
@@ -82,13 +118,13 @@
   }
   ::selection {
     background: color-mix(in srgb, var(--accent-fill) 40%, transparent);
-    color: var(--text);
+    color: var(--on);
   }
   a {
     color: inherit;
     text-decoration: none;
   }
-  /* R-39: one place for the pointer affordance */
+  /* R-39: the pointer affordance, set once */
   a[href],
   button:not(:disabled),
   summary,
@@ -104,199 +140,170 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
-  /* Programmatic focus targets (sections after an anchor jump) keep the
-     visible ring off; they are not controls. */
   [tabindex='-1']:focus:not(:focus-visible) {
     outline: none;
   }
   section[id],
   main[id] {
-    scroll-margin-top: 76px;
+    scroll-margin-top: 100px;
   }
 }
 
 /* -------------------------------------------------------- components --- */
 @layer components {
+  /* Container: 1200px, 20px gutters on mobile. The guide lines use the same box. */
   .container-x {
-    width: 100%;
-    max-width: 1200px;
+    width: min(1200px, 100% - 40px);
     margin-inline: auto;
-    padding-inline: clamp(20px, 4vw, 40px);
+  }
+  @media (min-width: 53.75rem) {
+    .container-x {
+      width: min(1200px, 100% - 64px);
+    }
   }
 
-  /* Type scale, DESIGN.md 5.1 */
+  /* Type scale, section 4.1. Archivo Expanded for display, mono only for data. */
   .t-display {
-    font-family: var(--font-display);
-    font-size: clamp(40px, 6vw, 76px);
-    line-height: 1.04;
-    letter-spacing: -0.03em;
-    font-weight: 600;
-    font-variation-settings: 'opsz' 96;
-    text-wrap: balance;
+    font-weight: 800;
+    font-stretch: 125%;
+    font-size: clamp(44px, 6.1vw, 84px);
+    line-height: 0.98;
+    letter-spacing: -0.036em;
   }
   .t-h2 {
-    font-family: var(--font-display);
-    font-size: clamp(28px, 3.4vw, 44px);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    font-weight: 600;
+    font-weight: 800;
+    font-stretch: 125%;
+    font-size: clamp(38px, 4.4vw, 60px);
+    line-height: 1;
+    letter-spacing: -0.042em;
+  }
+  .t-contact {
+    font-weight: 800;
+    font-stretch: 125%;
+    font-size: clamp(40px, 4.6vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .t-metric {
+    font-weight: 800;
+    font-stretch: 125%;
+    font-size: clamp(40px, 3.8vw, 52px);
+    line-height: 1;
+    letter-spacing: -0.038em;
+    font-variant-numeric: tabular-nums;
   }
   .t-h3 {
-    font-family: var(--font-display);
-    font-size: clamp(22px, 2.2vw, 30px);
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: clamp(20px, 1.8vw, 26px);
     line-height: 1.2;
-    letter-spacing: -0.01em;
-    font-weight: 600;
   }
-  .t-statement {
-    font-family: var(--font-display);
-    font-size: clamp(22px, 2.4vw, 32px);
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-    font-weight: 400;
+  .t-h4 {
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: 17px;
+    line-height: 1.3;
   }
   .t-body-lg {
     font-size: 17px;
-    line-height: 1.6;
-  }
-  @media (min-width: 640px) {
-    .t-body-lg {
-      font-size: 19px;
-    }
-  }
-  .t-body {
-    font-size: 16px;
     line-height: 1.65;
   }
-  .t-ui {
+  .t-body {
     font-size: 15px;
-    line-height: 1.4;
-    font-weight: 500;
+    line-height: 1.65;
+  }
+  @media (min-width: 53.75rem) {
+    .t-body-lg {
+      font-size: 18px;
+    }
+    .t-body {
+      font-size: 16px;
+    }
   }
   .t-meta {
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.5;
     font-weight: 400;
     font-variant-numeric: tabular-nums;
   }
-  .measure {
-    max-width: 34em;
+  .t-meta-sm {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
   }
-
-  /* Identity motif 3.2: the 16x2 amber tick */
-  .tick {
-    display: inline-block;
-    flex: none;
-    width: 16px;
-    height: 2px;
-    background: var(--accent);
-  }
-
-  /* Section heading: number + tick + short sentence-case title */
-  .sec-title {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .sec-title .num {
-    color: var(--text-3);
-    letter-spacing: 0;
-  }
-
-  /* Text link: accent colour, tick underline that grows on hover */
-  .text-link {
+  .sec-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
     color: var(--accent);
-    background-image: linear-gradient(var(--accent), var(--accent));
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 16px 2px;
-    padding-bottom: 3px;
-    transition: background-size 200ms cubic-bezier(0.2, 0, 0, 1);
-  }
-  .text-link:hover {
-    background-size: 100% 2px;
-  }
-  .text-link:active {
-    transform: translateY(1px);
   }
 
-  /* Quiet link (nav, footer): colour change, tick appears on hover/active */
-  .quiet-link {
-    color: var(--text-2);
-    background-image: linear-gradient(var(--accent), var(--accent));
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 0 2px;
-    padding-bottom: 4px;
-    transition:
-      color 150ms,
-      background-size 200ms cubic-bezier(0.2, 0, 0, 1);
-  }
-  .quiet-link:hover {
-    color: var(--text);
-    background-size: 16px 2px;
-  }
-  .quiet-link[aria-current='true'],
-  .quiet-link[data-on='true'] {
-    color: var(--text);
-    background-size: 16px 2px;
+  /* One key phrase in the hero headline (approved exception, section 14) */
+  .grad-text {
+    background: linear-gradient(100deg, var(--grad-1), var(--grad-2) 45%, var(--grad-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  /* .hit: a 44px-tall target whose underline lives on an inner span */
-  .hit {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+  /* Glass panel, section 5. Only on: navbar, ID card, metric cards, project
+     preview, experience cards, the contact action box, secondary buttons. */
+  .glass {
+    background: linear-gradient(160deg, var(--glass-1), var(--glass-2));
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 30px 80px -40px var(--glass-shadow);
   }
-  .hit:hover .text-link,
-  .hit:hover .ink-link {
-    background-size: 100% 2px;
-  }
-  .hit:hover .quiet-link {
-    color: var(--text);
-    background-size: 16px 2px;
-  }
-  .hit:active {
-    transform: translateY(1px);
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background: var(--glass-fallback);
+    }
   }
 
-  /* Buttons, DESIGN.md 8.2 */
+  /* Buttons, section 9 */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 44px;
-    padding: 12px 20px;
-    border-radius: 6px;
+    min-height: 48px;
+    padding: 14px 24px;
+    border-radius: 12px;
     font-size: 15px;
     line-height: 1.2;
-    font-weight: 500;
     transition:
-      background-color 150ms,
-      border-color 150ms,
-      color 150ms;
+      transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
   }
   .btn:active {
-    transform: translateY(1px);
+    transform: translateY(0);
   }
   .btn-primary {
-    background: var(--accent-fill);
+    background: linear-gradient(135deg, var(--accent-3), var(--accent-fill) 50%, var(--accent-2));
     color: var(--accent-ink);
+    font-weight: 700;
   }
   .btn-primary:hover {
-    background: color-mix(in srgb, var(--accent-fill) 80%, var(--ember));
+    box-shadow: 0 14px 40px -12px color-mix(in srgb, var(--accent-fill) 70%, transparent);
   }
   .btn-secondary {
-    border: 1px solid var(--line-strong);
-    color: var(--text);
+    color: var(--on);
+    font-weight: 600;
   }
-  .btn-secondary:hover {
-    background: var(--surface-2);
-    border-color: var(--text-3);
+  .btn-solid {
+    background: var(--on);
+    color: var(--bg);
+    font-weight: 600;
   }
   .icon-btn {
     display: inline-flex;
@@ -304,164 +311,108 @@
     justify-content: center;
     width: 44px;
     height: 44px;
-    border-radius: 6px;
+    border-radius: 10px;
     color: var(--text-2);
-    transition:
-      background-color 150ms,
-      color 150ms;
+    transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .icon-btn:hover {
-    color: var(--text);
-    background: var(--surface-2);
+    color: var(--on);
+    background: var(--tint);
   }
   .icon-btn:active {
     transform: translateY(1px);
   }
 
-  /* Navbar: blur is the one glass element (keeps nav text readable over
-     scrolling content); the shadow appears only once the page has scrolled. */
-  .nav-bar {
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid transparent;
-    transition:
-      box-shadow 150ms,
-      border-color 150ms;
-  }
-  .nav-bar[data-scrolled='true'] {
-    border-color: var(--line);
-    box-shadow: 0 10px 30px -18px var(--shadow);
-  }
-
-  /* Motif 3.1: the work lamp under the hero. Static, the only glow on the page. */
-  .lamp {
-    position: absolute;
-    left: 50%;
-    bottom: -340px;
-    width: min(1500px, 170vw);
-    height: 420px;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    border-top: 1px solid color-mix(in srgb, var(--accent-fill) 70%, transparent);
-    background: radial-gradient(
-      ellipse 55% 45% at 50% 0%,
-      color-mix(in srgb, var(--ember) var(--lamp-strength), transparent),
-      transparent 75%
-    );
-    box-shadow: 0 -24px 90px -30px color-mix(in srgb, var(--accent-fill) 55%, transparent);
-    pointer-events: none;
-  }
-
-  /* Media frames, DESIGN.md 8.3 */
-  .frame-browser {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .frame-browser .bar {
-    height: 32px;
-    display: flex;
+  /* Nav and footer links: amber marker under the active or hovered item */
+  .hit {
+    display: inline-flex;
     align-items: center;
-    padding-inline: 14px;
-    border-bottom: 1px solid var(--line);
-    color: var(--text-3);
+    min-height: 44px;
   }
-  .frame-lifted {
-    box-shadow: 0 40px 80px -40px var(--shadow);
-  }
-  .frame-phone {
-    aspect-ratio: 9 / 19.5;
-    border-radius: 28px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    padding: 8px;
-  }
-  .frame-phone > * {
-    border-radius: 21px;
-  }
-  .placeholder-shot {
-    background: var(--surface-2);
+  .nav-link {
+    position: relative;
     color: var(--text-2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 16px;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    height: 2px;
+    width: 16px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hit:hover .nav-link,
+  .nav-link[data-on='true'] {
+    color: var(--on);
+  }
+  .hit:hover .nav-link::after,
+  .nav-link[data-on='true']::after {
+    transform: scaleX(1);
   }
 
-  /* Diagram connector lines */
+  /* Project and notebook rows: tint + 12px shift on hover */
+  .row {
+    transition: background-color 250ms;
+  }
+  .row:hover {
+    background: var(--tint);
+  }
+  .row .shift {
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .row:hover .shift {
+    transform: translateX(12px);
+  }
+  .row-tick {
+    height: 2px;
+    width: 28px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [aria-pressed='true'] > .row-tick {
+    transform: scaleX(1);
+  }
+
+  /* Glass cards lift on hover and take an amber edge */
+  .lift {
+    transition:
+      transform 350ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .lift:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  /* Project preview placeholder: honest, says what belongs here */
+  .shot-placeholder {
+    background:
+      radial-gradient(500px circle at 80% 100%, color-mix(in srgb, var(--accent-2) calc(28% * var(--orb)), transparent), transparent 60%),
+      linear-gradient(160deg, var(--surface-1), var(--surface-2));
+    color: var(--text-2);
+  }
+
+  /* Diagram wires */
   .wire {
-    stroke: var(--line-strong);
+    stroke: var(--text-3);
     stroke-width: 1.5;
     fill: none;
     vector-effect: non-scaling-stroke;
   }
 
-  /* Other projects: notebook rows */
-  .note-row {
-    position: relative;
-    transition: background-color 150ms;
-  }
-  .note-row::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    width: 16px;
-    height: 2px;
-    background: var(--accent);
-    opacity: 0;
-    transition: opacity 150ms;
-  }
-  .note-row:hover {
-    background: var(--surface-2);
-  }
-  .note-row:hover::before {
-    opacity: 1;
-  }
-
-  /* Contact: the one full colour block (amber to ember), with a faint lamp echo */
+  /* Contact panel: surface-2 with two amber lights */
   .contact-panel {
-    color: var(--accent-ink);
     background:
-      radial-gradient(ellipse 70% 60% at 0% 100%, color-mix(in srgb, var(--accent-fill) 60%, transparent), transparent 70%),
-      linear-gradient(125deg, var(--accent-fill), var(--ember));
-    border-radius: 20px;
-  }
-  .contact-panel :focus-visible {
-    outline-color: var(--accent-ink);
-  }
-  .contact-panel .ink-link {
-    color: var(--accent-ink);
-    background-image: linear-gradient(var(--accent-ink), var(--accent-ink));
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 16px 2px;
-    padding-bottom: 3px;
-    transition: background-size 200ms cubic-bezier(0.2, 0, 0, 1);
-  }
-  .contact-panel .hit:hover .ink-link,
-  .contact-panel .ink-link:hover {
-    background-size: 100% 2px;
-  }
-  .ink-btn {
-    border: 1px solid var(--accent-ink);
-    color: var(--accent-ink);
-    min-height: 44px;
-    padding: 8px 14px;
-    border-radius: 6px;
-    transition:
-      background-color 150ms,
-      color 150ms;
-  }
-  .ink-btn:hover {
-    background: var(--accent-ink);
-    color: var(--accent-fill);
-  }
-  .ink-btn:active {
-    transform: translateY(1px);
+      radial-gradient(700px circle at 85% 0%, color-mix(in srgb, var(--accent-fill) calc(45% * var(--orb)), transparent), transparent 55%),
+      radial-gradient(600px circle at 0% 100%, color-mix(in srgb, var(--accent-2) calc(30% * var(--orb)), transparent), transparent 55%),
+      var(--surface-2);
+    border: 1px solid var(--line);
   }
 
   .sr-only-focusable:not(:focus) {
@@ -474,39 +425,150 @@
   }
 }
 
-/* ----------------------------------------------------------- motion --- */
-@keyframes rise {
+/* --------------------------------------------------------- background --- */
+/* Four guide lines that follow the container, behind everything (approved, section 14). */
+.guides {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.guides > div {
+  height: 100%;
+  margin-inline: auto;
+  width: min(1200px, 100% - 40px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-left: 1px solid var(--guide);
+}
+@media (min-width: 53.75rem) {
+  .guides > div {
+    width: min(1200px, 100% - 64px);
+  }
+}
+.guides span {
+  border-right: 1px solid var(--guide);
+}
+
+/* Two amber lights: still, unless the page scrolls (then they drift sideways). */
+.orbs {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+}
+.orb-a {
+  left: -10%;
+  top: -260px;
+  width: 820px;
+  height: 820px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent-fill) calc(30% * var(--orb)), transparent),
+    color-mix(in srgb, var(--accent-2) calc(10% * var(--orb)), transparent) 45%,
+    transparent 70%
+  );
+}
+.orb-b {
+  right: -15%;
+  top: 1400px;
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) calc(20% * var(--orb)), transparent), transparent 65%);
+}
+
+/* ------------------------------------------------------------- motion --- */
+/* One curve for everything: cubic-bezier(.16, 1, .3, 1) */
+@keyframes word-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(0.45em);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-30%);
+  }
+  to {
+    transform: translateX(30%);
+  }
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-/* Hero load order: identity, H1, intro, buttons (guides the eye to the headline) */
-.rise {
-  animation: rise 500ms cubic-bezier(0.2, 0, 0, 1) both;
+
+/* Hero load: each word, then status, intro, buttons and the ID card */
+.wd {
+  animation: word-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* words need a box to move; blocks keep their own display */
+span.wd {
+  display: inline-block;
+}
+/* Project preview crossfade */
+.swap {
+  animation: swap-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Scroll reveal, played once (Reveal.tsx toggles data-shown) */
-.reveal {
-  transition:
-    opacity 400ms cubic-bezier(0.2, 0, 0, 1),
-    transform 400ms cubic-bezier(0.2, 0, 0, 1);
+/* Scroll-tied reveal where supported; IntersectionObserver fallback elsewhere */
+@supports (animation-timeline: view()) {
+  .rv {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+  .orb {
+    animation: sweep linear both;
+    animation-timeline: scroll(root);
+  }
 }
-.reveal-rise[data-shown='false'] {
-  opacity: 0;
-  transform: translateY(8px);
+@supports not (animation-timeline: view()) {
+  .rv {
+    transition:
+      opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .rv[data-shown='false'] {
+    opacity: 0;
+    transform: translateY(48px);
+    filter: blur(6px);
+  }
 }
-/* the flagship screenshot is lifted a little more slowly: it is the main evidence */
-.reveal-lift {
-  transition-duration: 600ms;
-}
-.reveal-lift[data-shown='false'] {
-  opacity: 0;
-  transform: scale(0.98);
+
+/* ID card tilt: the transform is written by script; this only smooths it */
+.tilt {
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Lenis smooth scroll */
@@ -522,9 +584,19 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal[data-shown] {
-    opacity: 1;
-    transform: none;
+  .rv,
+  .rv[data-shown='false'],
+  .wd,
+  .swap {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .orb,
+  .tilt {
+    animation: none !important;
+    transform: none !important;
   }
   *,
   *::before,

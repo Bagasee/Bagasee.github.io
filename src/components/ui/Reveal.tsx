@@ -1,25 +1,28 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 interface RevealProps {
   children: ReactNode
   className?: string
-  as?: 'div' | 'li' | 'article' | 'figure'
-  /** 'rise' marks a new section; 'lift' is reserved for the flagship screenshot. */
-  variant?: 'rise' | 'lift'
+  style?: CSSProperties
+  as?: 'div' | 'li' | 'article' | 'section' | 'ul'
+  id?: string
 }
 
+const scrollTimelines = typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline: view()')
+
 /**
- * Plays once when the element enters the viewport (DESIGN.md 10).
- * The motion itself lives in CSS (.reveal), so prefers-reduced-motion
- * shows everything at once without any script involvement.
+ * Scroll-tied reveal (DESIGN.md v2 section 8). Where the browser supports
+ * scroll-driven animations the CSS class `.rv` does everything. Elsewhere an
+ * IntersectionObserver flips data-shown once, and CSS transitions it in.
+ * Reduced motion is handled entirely in CSS.
  */
-export function Reveal({ children, className = '', as: Tag = 'div', variant = 'rise' }: RevealProps) {
+export function Reveal({ children, className = '', style, as: Tag = 'div', id }: RevealProps) {
   const ref = useRef<HTMLElement>(null)
-  const [shown, setShown] = useState(false)
+  const [shown, setShown] = useState(scrollTimelines)
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (scrollTimelines || !el) return
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -27,19 +30,15 @@ export function Reveal({ children, className = '', as: Tag = 'div', variant = 'r
           io.disconnect()
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.1 },
     )
     io.observe(el)
     return () => io.disconnect()
   }, [])
 
   return (
-    <Tag
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ref={ref as any}
-      className={`reveal reveal-${variant} ${className}`}
-      data-shown={shown}
-    >
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    <Tag ref={ref as any} id={id} className={`rv ${className}`} style={style} data-shown={shown}>
       {children}
     </Tag>
   )
