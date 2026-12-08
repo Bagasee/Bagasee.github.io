@@ -180,9 +180,13 @@ Daftar baris (bukan kartu) di bawah Selected work: nomor · nama · satu kalimat
 
 ### 7.5 Experience
 - Label `02 / Experience`, H2 "Where I've shipped".
-- Timeline: garis vertikal tipis (`--line`) dengan garis amber bergradasi di atasnya yang **terisi mengikuti scroll**.
-- Setiap posisi adalah kartu kaca: jabatan, periode (mono amber), perusahaan, ringkasan satu paragraf. Titik timeline: lingkaran 16px berbingkai amber.
-- Hover kartu: naik 4px, border berubah ke amber 45%.
+- **Timeline accordion**: garis vertikal 2px (`--line`) dengan garis amber bergradasi di atasnya yang **terisi mengikuti scroll** (ikut menyesuaikan saat kartu dibuka atau ditutup). Titik 16px per posisi, sejajar baris jabatan: posisi terbaru terisi amber, lainnya berbingkai amber.
+- Setiap posisi adalah kartu kaca radius 18px. Header kartu adalah satu `<button>` penuh lebar di dalam `h3`: kiri jabatan (Archivo 112%, 700, 20px) + "perusahaan · keterangan" (14px, `--text-2`); kanan periode (mono amber) + ikon plus dalam kotak 28px yang berputar 45° saat terbuka.
+- Isi saat terbuka, dipisah garis tipis: `summary` satu kalimat (15px, `--on`), poin pencapaian (14px, `--text-2`), kapsul logo stack (logo 14px + nama, bentuk sama dengan chip Stack rail, ikon dari `lib/icons.ts`), lalu baris "Projects".
+- Baris Projects: proyek dengan `case_study: true` yang tidak `hidden` menjadi tautan amber ke `/work/<slug>` + "→". Proyek lain hanya nama dalam kapsul netral, tanpa tautan. Daftar kosong: baris tidak tampil.
+- Perilaku: satu kartu terbuka dalam satu waktu, posisi pertama terbuka saat dimuat, klik kartu yang terbuka menutupnya. Hover header: latar `--tint`; kartu tidak naik saat hover agar tidak bertabrakan dengan klik.
+- Aksesibilitas: `aria-expanded` dan `aria-controls` pada tombol; panel `role="region"` + `aria-labelledby`; panel tertutup `inert` sehingga Tab melewatinya; tinggi header minimal 44px; focus ring amber di dalam kartu.
+- Ponsel (< 860px): periode pindah ke bawah nama perusahaan, kapsul membungkus, kolom timeline 32px.
 
 ### 7.6 Toolkit + Education
 - Label `03 / Toolkit`, H2 "What I work with".
@@ -209,6 +213,7 @@ Satu kurva untuk semua: `cubic-bezier(.16, 1, .3, 1)` (ease-out halus).
 | Hero saat dimuat | Setiap kata/kelompok kata H1 muncul: opacity 0→1, translateY .45em→0, blur 10px→0. Jeda 50ms per kata. Status, paragraf, baris stack, tombol, dan potret menyusul. | 900ms | Mengarahkan mata ke headline |
 | Section saat di-scroll | Opacity 0→1, translateY 48px→0, blur 6px→0, **terikat posisi scroll** (`animation-timeline: view()`, `animation-range: entry 0% cover 28%`) | mengikuti scroll | Memberi rasa kedalaman saat membaca |
 | Garis timeline | `scaleY` 0→1 terikat scroll section Experience | mengikuti scroll | Indikator progres baca |
+| Accordion Experience | Tinggi isi `grid-template-rows` 0fr→1fr, isi fade + naik 6px, ikon plus berputar 45°; reduced motion: langsung tanpa animasi | 400ms | Membuka detail tanpa melompat |
 | Cahaya latar | Bergeser horizontal ±30% mengikuti progres scroll halaman | mengikuti scroll | Latar terasa hidup tanpa loop |
 | Daftar proyek | Hover: latar + geser 12px; garis aktif melebar 0→28px | 300 sampai 400ms | Umpan balik pilihan |
 | Preview proyek | Crossfade saat berganti | 300ms | Kontinuitas |
@@ -285,3 +290,4 @@ Sama seperti sebelumnya: kalimat pendek, konkret, orang pertama, tanpa em dash, 
 | Logo merek di Stack rail | Logo dikenali lebih cepat daripada nama saja; tampil monokrom dan baru berwarna saat hover, sehingga tidak menjadi pelangi di hero. |
 | Archivo Expanded | Dipilih pemilik dari tiga opsi; terasa teknis dan modern. |
 | Jam WIB di bawah potret hero | Data nyata yang memberi kesan "live" sekaligus memberi tahu zona waktu pemilik. |
+| Experience sebagai timeline accordion (2026-12-08) | Pemilik memilih Opsi 1 dari tiga opsi: ringkas saat tertutup, detail (pencapaian, stack, proyek) hanya untuk posisi yang dibuka. |
