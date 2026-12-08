@@ -1,6 +1,5 @@
 import profileJson from '../../content/profile.json'
 import experienceJson from '../../content/experience.json'
-import projectsJson from '../../content/projects.json'
 import skillsJson from '../../content/skills.json'
 import educationJson from '../../content/education.json'
 import uiJson from '../../content/ui.json'
@@ -78,22 +77,41 @@ export interface Panel {
   steps?: Localized[]
 }
 
+/**
+ * One project = one file, content/projects/<slug>.md (YAML frontmatter only),
+ * edited through the Projects collection in Pages CMS. Schema: CASESTUDY.md section 3.
+ * Empty values, [placeholders] and text marked [PERLU KONFIRMASI] are never shown.
+ */
 export interface Project {
   slug: string
-  title: string
-  /** Short name used in the project list, e.g. "Ford & Baic + CRM". Falls back to title. */
-  shortTitle?: string
-  context?: string
-  featured: boolean
-  order: number
+  title: Localized
+  /** Short name for the work list and the breadcrumb, e.g. "Ford & Baic + CRM". Falls back to the title. */
+  short_title?: string
   summary: Localized
   role?: Localized
+  period?: Localized
+  team?: Localized
+  /** Company, client, course or personal */
+  context?: Localized
+  stack: string[]
+  cover?: string
+  cover_caption?: Localized
+  featured: boolean
+  case_study?: boolean
+  order: number
+  links?: { live?: string; repo?: string }
+  /** Kept from the old format; not shown in the current design. */
   status?: Localized
-  tech: string[]
-  demoUrl?: string
-  repoUrl?: string
-  image?: string
+  /** Home page preview: architecture diagram for the merge engine. */
   panel?: Panel
+  context_problem?: Localized
+  features?: { title: Localized; text: Localized }[]
+  architecture?: { steps?: { label: string; note?: string }[]; image?: string }
+  decisions?: { title: Localized; reason: Localized }[]
+  challenges?: { challenge: Localized; solution: Localized }[]
+  results?: { value?: string; text: Localized }[]
+  improvements?: Localized
+  gallery?: { image: string; caption?: Localized }[]
 }
 
 export interface SkillGroup {
@@ -114,7 +132,11 @@ export interface Education {
 
 export const profile = profileJson as Profile
 export const experience = experienceJson as Experience[]
-export const projects = (projectsJson as Project[]).slice().sort((a, b) => a.order - b.order)
+const projectFiles = import.meta.glob<Project>('../../content/projects/*.md', { eager: true, import: 'default' })
+export const projects = Object.values(projectFiles)
+  .map((p) => ({ ...p, stack: p.stack ?? [] }))
+  .sort((a, b) => a.order - b.order)
+export const caseStudies = projects.filter((p) => p.case_study)
 export const featuredProjects = projects.filter((p) => p.featured)
 export const otherProjects = projects.filter((p) => !p.featured)
 export const skills = skillsJson as Skills
@@ -123,7 +145,7 @@ export const ui = uiJson
 
 /** Empty strings and `[...]` values are placeholders the owner still has to fill in. */
 export const isPlaceholder = (value: string | undefined | null): boolean =>
-  !value || value.trim() === '' || /^\s*\[.*\]\s*$/.test(value)
+  !value || value.trim() === '' || /^\s*\[.*\]\s*$/.test(value) || /\[PERLU KONFIRMASI\]/i.test(value)
 
 /** A URL that is safe to render as a link (non-empty and not a placeholder). */
 export const usableUrl = (value: string | undefined | null): string | null =>

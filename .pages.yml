@@ -3,7 +3,8 @@
 # GitHub Pages deploy workflow automatically.
 #
 # Translatable text is stored as { en, id }. Leave `id` empty to fall back to English.
-# Values written as [PLACEHOLDER] are treated as empty by the site (nothing is shown for them).
+# Values written as [PLACEHOLDER], and any text containing [PERLU KONFIRMASI], are treated as empty
+# by the site (nothing is shown for them).
 
 settings:
   content:
@@ -113,25 +114,96 @@ content:
   # ----------------------------------------------------------------- projects
   - name: projects
     label: Projects
-    type: file
-    path: content/projects.json
-    list: true
+    type: collection
+    path: content/projects
+    format: yaml-frontmatter
+    filename: '{fields.slug}.md'
+    create:
+      label: Add project
+    view:
+      fields: [short_title, slug, order, featured, case_study]
+      primary: slug
+      sort: [order, slug]
+      default:
+        sort: order
+        order: asc
     fields:
-      - { name: slug, label: Slug, type: string, required: true }
-      - { name: title, label: Title, type: string, required: true }
-      - { name: shortTitle, label: Short title, type: string, description: 'Name in the Selected work list, e.g. Ford & Baic + CRM. Falls back to the title.' }
-      - { name: context, label: Context line, type: string, description: 'Shown in the preview bar while there is no live URL, e.g. "TOM Dealers Group · Web + CRM".' }
-      - { name: featured, label: Featured (shown large under Selected work), type: boolean, description: 'Featured projects form the interactive Selected work list. Others go in the Other projects list.' }
-      - { name: order, label: Order, type: number }
-      - { name: summary, label: Summary, component: i18nText }
-      - { name: role, label: Role, component: i18nString, description: 'Hidden on the site while empty or [PLACEHOLDER].' }
-      - { name: status, label: Status, component: i18nString, description: 'e.g. In production. Kept, not shown in the current design.' }
-      - { name: tech, label: Tech stack, type: string, list: true }
-      - { name: demoUrl, label: Live site URL, type: string, description: 'Its domain is shown in the preview bar.' }
-      - { name: repoUrl, label: Source code URL, type: string }
-      - { name: image, label: Screenshot, type: image, description: 'Fills the preview frame. Until set, the frame says Screenshot: <title>.' }
+      # ===== Identity =====
+      - { name: slug, label: Slug, type: string, required: true, description: 'Lowercase words joined by dashes, e.g. `togean-ticket`. Also the file name and the page address /work/<slug>.' }
+      - { name: title, label: Title, component: i18nString, required: true }
+      - { name: short_title, label: Short title, type: string, description: 'Name in project lists and the breadcrumb, e.g. Ford & Baic + CRM. Falls back to the title.' }
+      - { name: summary, label: Summary (one sentence), component: i18nText, required: true }
+      - { name: role, label: Role, component: i18nString, description: 'e.g. Full-stack developer, solo.' }
+      - { name: period, label: Period, component: i18nString, description: 'e.g. Jan 2025 to now.' }
+      - { name: team, label: Team, component: i18nString, description: 'e.g. Solo, or 2 people.' }
+      - { name: context, label: Context, component: i18nString, description: 'Company, client, course or personal. Also shown in the home preview bar when there is no live URL.' }
+      - { name: stack, label: Stack, type: string, list: true, description: 'One technology per item, written once (not translated).' }
+      - { name: cover, label: Cover image (1600×900), type: image, options: { path: public/uploads/projects }, description: 'Save under public/uploads/projects/<slug>/. Also fills the preview on the home page.' }
+      - { name: cover_caption, label: Cover caption, component: i18nString }
+      # ===== Display =====
+      - { name: featured, label: Featured on the home page, type: boolean }
+      - { name: case_study, label: Has a case study page (/work/<slug>), type: boolean }
+      - { name: order, label: Order, type: number, required: true, description: 'Lower numbers come first, on the home page and in /work.' }
+      - name: links
+        label: Links
+        type: object
+        fields:
+          - { name: live, label: Live site URL, type: string }
+          - { name: repo, label: Source code URL, type: string, description: 'Leave empty for a private repository.' }
+      # ===== Case study (an empty section is hidden, numbering follows) =====
+      - { name: context_problem, label: '01 · Context & problem', component: i18nText, description: 'Before, who uses it, and the main problem.' }
+      - name: features
+        label: '02 · What I built (2 to 6 items)'
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, component: i18nString }
+          - { name: text, label: One sentence, component: i18nText }
+      - name: architecture
+        label: '03 · Architecture diagram'
+        type: object
+        fields:
+          - name: steps
+            label: Flow steps (boxes joined by arrows; the last one is highlighted)
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Box label, type: string, description: 'e.g. Visitor' }
+              - { name: note, label: Small note, type: string, description: 'e.g. Next.js' }
+          - { name: image, label: Diagram image (replaces the steps), type: image, options: { path: public/uploads/projects } }
+      - name: decisions
+        label: '03 · Technical decisions (2 to 4)'
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Decision, component: i18nString }
+          - { name: reason, label: Reason, component: i18nText }
+      - name: challenges
+        label: '04 · Challenges'
+        type: object
+        list: true
+        fields:
+          - { name: challenge, label: Challenge, component: i18nText }
+          - { name: solution, label: Solution, component: i18nText }
+      - name: results
+        label: '05 · Results (real, provable facts only)'
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Number (optional), type: string, description: 'e.g. 10. Leave empty for a result without a number.' }
+          - { name: text, label: Text, component: i18nString }
+      - { name: improvements, label: '06 · Next time (optional)', component: i18nText }
+      - name: gallery
+        label: '07 · Gallery (optional)'
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Image, type: image, options: { path: public/uploads/projects } }
+          - { name: caption, label: Caption, component: i18nString }
+      # ===== Kept from the old format =====
+      - { name: status, label: Status (kept, not shown), component: i18nString }
       - name: panel
-        label: Frame
+        label: Home preview frame
         type: object
         fields:
           - name: type

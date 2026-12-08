@@ -13,6 +13,7 @@ const links = [
 ] as const
 
 const sectionIds = links.map((l) => l.id)
+const noSections: string[] = []
 
 /** `EN / ID` in mono; the active one is bright with an amber line under it. */
 export function LanguageToggle() {
@@ -61,12 +62,19 @@ export function Logo({ href = '#top' }: { href?: string }) {
   )
 }
 
-export function Nav() {
+/**
+ * On the home page the links scroll to sections. On /work pages they lead back to
+ * the home sections, "Work" goes to /work and stays marked as the current page.
+ */
+export function Nav({ page = 'home' }: { page?: 'home' | 'work' }) {
   const { pick } = useT()
+  const onHome = page === 'home'
+  const hrefOf = (id: string) => (onHome ? `#${id}` : id === 'work' ? '/work' : `/#${id}`)
   const [open, setOpen] = useState(false)
   const sheetRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const active = useActiveSection(sectionIds)
+  const scrolled = useActiveSection(onHome ? sectionIds : noSections)
+  const active = onHome ? scrolled : 'work'
   const cv = usableUrl(profile.contact.cv)
 
   // Sheet: Escape closes and returns focus; widening to desktop closes; focus moves in on open.
@@ -95,11 +103,11 @@ export function Nav() {
         {pick(ui.meta.skip)}
       </a>
       <div className="glass relative flex items-center justify-between gap-3 rounded-2xl py-1.5 pr-1.5 pl-4 d:pr-2 d:pl-5">
-        <Logo />
+        <Logo href={onHome ? '#top' : '/'} />
 
         <nav aria-label={pick(ui.nav.label)} className="hidden items-center gap-7 text-sm d:flex">
           {links.map((l) => (
-            <a key={l.id} href={`#${l.id}`} className="hit" aria-current={active === l.id ? 'true' : undefined}>
+            <a key={l.id} href={hrefOf(l.id)} className="hit" aria-current={active === l.id ? 'true' : undefined}>
               <span className="nav-link" data-on={active === l.id}>
                 {pick(l.label)}
               </span>
@@ -134,7 +142,7 @@ export function Nav() {
           {links.map((l) => (
             <a
               key={l.id}
-              href={`#${l.id}`}
+              href={hrefOf(l.id)}
               onClick={() => setOpen(false)}
               aria-current={active === l.id ? 'true' : undefined}
               className="t-h3 flex min-h-14 items-center justify-between border-b border-line last:border-b-0"

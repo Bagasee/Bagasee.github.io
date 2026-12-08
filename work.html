@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--app-head-->
+    <meta name="author" content="Bagas Setya Nugraha" />
+    <meta name="theme-color" content="#0D0B0A" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Apply saved theme + language before first paint (prevents a flash). -->
+    <script>
+      (function () {
+        var d = document.documentElement
+        try {
+          var t = localStorage.getItem('theme')
+          if (t === 'light' || t === 'dark') { d.classList.remove('dark', 'light'); d.classList.add(t) }
+          if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F5F1EC')
+          var l = localStorage.getItem('lang')
+          if (l !== 'en' && l !== 'id') l = (navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en'
+          d.lang = l
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/work-main.tsx"></script>
+  </body>
+</html>

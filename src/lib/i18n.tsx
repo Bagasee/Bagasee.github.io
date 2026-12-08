@@ -5,6 +5,8 @@ import { pickLang } from './pick'
 const STORAGE_KEY = 'lang'
 
 function readInitialLang(): Lang {
+  // Prerendered pages are always English, whatever the build machine's locale is.
+  if (typeof window === 'undefined') return 'en'
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved === 'en' || saved === 'id') return saved

@@ -7,3 +7,4 @@ _bahan/
 *.log
 .vscode/*
 !.vscode/extensions.json
+dist-ssr

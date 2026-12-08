@@ -17,7 +17,7 @@ export function OtherProjects({ startIndex }: { startIndex: number }) {
       <Reveal>
         <ol aria-labelledby="other-title" className="m-0 mt-6 list-none border-t border-line p-0">
           {otherProjects.map((p, i) => {
-            const href = usableUrl(p.demoUrl) ?? usableUrl(p.repoUrl)
+            const href = usableUrl(p.links?.live) ?? usableUrl(p.links?.repo)
             return (
               <li key={p.slug} className="row rounded-lg border-b border-line">
                 <div className="shift grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 px-3 py-4 d:grid-cols-[2.5rem_minmax(0,3fr)_minmax(0,5fr)_minmax(0,3fr)] d:items-baseline d:gap-x-6">
@@ -25,14 +25,14 @@ export function OtherProjects({ startIndex }: { startIndex: number }) {
                   <span className="font-semibold">
                     {href ? (
                       <SmartLink href={href} className="hit">
-                        <span className="nav-link text-on">{p.title}</span>
+                        <span className="nav-link text-on">{pick(p.title)}</span>
                       </SmartLink>
                     ) : (
-                      p.title
+                      pick(p.title)
                     )}
                   </span>
                   <span className="t-body col-start-2 text-text-2 d:col-start-auto">{pick(p.summary)}</span>
-                  <span className="t-meta col-start-2 text-text-3 d:col-start-auto">{p.tech.join(' · ')}</span>
+                  <span className="t-meta col-start-2 text-text-3 d:col-start-auto">{p.stack.join(' · ')}</span>
                 </div>
               </li>
             )

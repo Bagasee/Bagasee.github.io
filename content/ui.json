@@ -64,6 +64,43 @@
     "diagram": { "en": "Architecture: {sources} feed the {via}, which writes to {target}.", "id": "Arsitektur: {sources} masuk ke {via}, lalu ditulis ke {target}." },
     "opensNewTab": { "en": "(opens in a new tab)", "id": "(terbuka di tab baru)" }
   },
+  "work": {
+    "label": { "en": "Work", "id": "Karya" },
+    "title": { "en": "All projects", "id": "Semua proyek" },
+    "intro": { "en": "Everything I have built, from production systems to coursework. Projects with a case study open on their own page.", "id": "Semua yang pernah saya bangun, dari sistem produksi sampai tugas kuliah. Proyek dengan studi kasus punya halaman sendiri." },
+    "featured": { "en": "Selected work", "id": "Karya pilihan" },
+    "others": { "en": "Other projects", "id": "Proyek lainnya" },
+    "readCase": { "en": "Read case study", "id": "Baca studi kasus" },
+    "allProjects": { "en": "All projects", "id": "Semua proyek" },
+    "breadcrumb": { "en": "Breadcrumb", "id": "Breadcrumb" },
+    "caseLabel": { "en": "Case study {n}", "id": "Studi kasus {n}" },
+    "onThisPage": { "en": "On this page", "id": "Di halaman ini" },
+    "info": {
+      "label": { "en": "Project facts", "id": "Fakta proyek" },
+      "role": { "en": "Role", "id": "Peran" },
+      "period": { "en": "Period", "id": "Periode" },
+      "team": { "en": "Team", "id": "Tim" },
+      "context": { "en": "Context", "id": "Konteks" },
+      "stack": { "en": "Stack", "id": "Stack" }
+    },
+    "sections": {
+      "context": { "label": { "en": "Context & problem", "id": "Konteks & masalah" }, "title": { "en": "Where it started", "id": "Titik awalnya" } },
+      "built": { "label": { "en": "What I built", "id": "Yang saya bangun" }, "title": { "en": "What it does", "id": "Apa yang dikerjakannya" } },
+      "decisions": { "label": { "en": "Technical decisions", "id": "Keputusan teknis" }, "title": { "en": "How it fits together", "id": "Cara semuanya tersambung" } },
+      "challenges": { "label": { "en": "Challenges", "id": "Tantangan" }, "title": { "en": "What was hard, and what I did", "id": "Yang sulit, dan yang saya lakukan" } },
+      "results": { "label": { "en": "Results", "id": "Hasil" }, "title": { "en": "Where it stands", "id": "Posisinya sekarang" } },
+      "next": { "label": { "en": "Next time", "id": "Lain kali" }, "title": { "en": "What I'd improve", "id": "Yang akan saya perbaiki" } },
+      "gallery": { "label": { "en": "Gallery", "id": "Galeri" }, "title": { "en": "Screens", "id": "Tampilan" } }
+    },
+    "flow": { "en": "Flow: {steps}", "id": "Alur: {steps}" },
+    "challenge": { "en": "Challenge", "id": "Tantangan" },
+    "solution": { "en": "Solution", "id": "Solusi" },
+    "nextCase": { "en": "Next case study", "id": "Studi kasus berikutnya" },
+    "openImage": { "en": "Open larger image", "id": "Buka gambar lebih besar" },
+    "closeImage": { "en": "Close image", "id": "Tutup gambar" },
+    "metaSuffix": { "en": "Case study · Bagas Setya Nugraha", "id": "Studi kasus · Bagas Setya Nugraha" },
+    "metaIndex": { "en": "Work · Bagas Setya Nugraha", "id": "Karya · Bagas Setya Nugraha" }
+  },
   "notFound": {
     "code": { "en": "404 / Page not found", "id": "404 / Halaman tidak ditemukan" },
     "title": { "en": "This page doesn't exist.", "id": "Halaman ini tidak ada." },

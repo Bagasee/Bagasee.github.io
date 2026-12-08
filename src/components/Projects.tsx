@@ -7,13 +7,22 @@ import { Reveal } from './ui/Reveal'
 import { SectionHeader } from './ui/SectionHeader'
 import { SmartLink } from './ui/SmartLink'
 
+/** The list shows the first four technologies; the full stack is on the case study page. */
+const stackLine = (stack: string[]) => (stack.length > 4 ? `${stack.slice(0, 4).join(" · ")} · +${stack.length - 4}` : stack.join(" · "))
+
 function Links({ project }: { project: Project }) {
   const { pick } = useT()
-  const demo = usableUrl(project.demoUrl)
-  const repo = usableUrl(project.repoUrl)
-  if (!demo && !repo) return null
+  const demo = usableUrl(project.links?.live)
+  const repo = usableUrl(project.links?.repo)
+  const caseStudy = project.case_study ? `/work/${project.slug}` : null
+  if (!demo && !repo && !caseStudy) return null
   return (
     <div className="mt-4 flex flex-wrap gap-x-6 text-sm">
+      {caseStudy && (
+        <a href={caseStudy} className="hit">
+          <span className="nav-link font-semibold text-on">{pick(ui.work.readCase)}</span>
+        </a>
+      )}
       {demo && (
         <SmartLink href={demo} className="hit">
           <span className="nav-link text-on">{pick(ui.buttons.visitSite)}</span>
@@ -34,7 +43,7 @@ function Details({ project, as: H = 'h3' }: { project: Project; as?: 'h3' | 'p' 
   const role = real(project.role)
   return (
     <div className="mt-5 px-1">
-      <H className="t-h3 m-0">{project.title}</H>
+      <H className="t-h3 m-0">{pick(project.title)}</H>
       <p className="t-body mt-2.5 mb-0 max-w-[60ch] text-text-2">{pick(project.summary)}</p>
       {role && <p className="t-meta mt-3 mb-0 text-accent">{role}</p>}
       <Links project={project} />
@@ -63,8 +72,8 @@ function Interactive() {
               >
                 <span className={`t-meta shift ${active === i ? 'text-accent' : 'text-text-3'}`}>{pad2(i + 1)}</span>
                 <span className="shift min-w-0 flex-1">
-                  <span className={`t-h4 block ${active === i ? 'text-on' : 'text-text-2'}`}>{p.shortTitle ?? p.title}</span>
-                  {p.tech.length > 0 && <span className="t-meta-sm mt-1.5 block text-text-3">{p.tech.join(' · ')}</span>}
+                  <span className={`t-h4 block ${active === i ? 'text-on' : 'text-text-2'}`}>{p.short_title || pick(p.title)}</span>
+                  {p.stack.length > 0 && <span className="t-meta-sm mt-1.5 block text-text-3">{stackLine(p.stack)}</span>}
                 </span>
                 <span aria-hidden="true" className="row-tick shrink-0" />
               </button>
@@ -92,7 +101,7 @@ function Stacked() {
         <Reveal as="li" key={p.slug}>
           <p className="t-meta m-0 mb-3 text-text-3">
             <span className="text-accent">{pad2(i + 1)}</span>
-            {p.tech.length > 0 && ` · ${p.tech.join(' · ')}`}
+            {p.stack.length > 0 && ` · ${stackLine(p.stack)}`}
           </p>
           <PreviewFrame project={p} />
           <Details project={p} />
