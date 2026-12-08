@@ -31,7 +31,11 @@ export function useScrollProgress<T extends HTMLElement>(target: RefObject<HTMLE
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
     reduce.addEventListener('change', schedule)
+    // The target can change height without a scroll (an accordion opening), so watch its size too
+    const ro = new ResizeObserver(schedule)
+    ro.observe(el)
     return () => {
+      ro.disconnect()
       cancelAnimationFrame(raf)
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)

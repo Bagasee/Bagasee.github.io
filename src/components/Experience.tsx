@@ -1,59 +1,147 @@
-import { useRef } from 'react'
-import { experience, ui } from '../lib/content'
+import { useId, useRef, useState } from 'react'
+import { type Experience as Job, experience, projectsBySlug, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { useScrollProgress } from '../lib/useScrollProgress'
+import { BrandLogo } from './ui/BrandLogo'
 import { Reveal } from './ui/Reveal'
 import { SectionHeader } from './ui/SectionHeader'
 
-/** Glass cards on a timeline whose amber line fills as the section is read. */
-export function Experience() {
+/** The CMS stores a slug; a full path (content/projects/x.md) is accepted too. */
+const slugOf = (value: string) => value.trim().replace(/^.*\//, '').replace(/\.md$/, '')
+
+function Position({ job, id, latest, open, onToggle }: { job: Job; id: string; latest: boolean; open: boolean; onToggle: () => void }) {
   const { pick, real } = useT()
+  const note = real(job.companyNote)
+  const summary = real(job.summary)
+  const points = job.points.map((p) => real(p)).filter((p): p is string => !!p)
+  const stack = (job.stack ?? []).filter((s) => s.label?.trim())
+  const related = (job.projects ?? []).flatMap((value) => {
+    const project = projectsBySlug.get(slugOf(value))
+    return project ? [project] : []
+  })
+  const period = (
+    <>
+      {job.current && <span className="sr-only">{pick(ui.labels.current)}: </span>}
+      {pick(job.period)}
+    </>
+  )
+  const buttonId = `${id}-button`
+  const panelId = `${id}-panel`
+  const projectsId = `${id}-projects`
+
+  return (
+    <Reveal as="li" className="relative">
+      <span aria-hidden="true" className={`exp-dot${latest ? ' exp-dot-latest' : ''}`} />
+      <div className="glass overflow-hidden rounded-[18px]">
+        <h3 className="m-0">
+          <button id={buttonId} type="button" className="exp-head" aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
+            <span className="min-w-0">
+              <span className="exp-role">{job.role}</span>
+              <span className="exp-company">
+                {job.company}
+                {note ? ` · ${note}` : ''}
+              </span>
+              <span className="exp-period exp-period-below">{period}</span>
+            </span>
+            <span className="flex items-center gap-4">
+              <span className="exp-period exp-period-side">{period}</span>
+              <span aria-hidden="true" className="exp-plus">
+                <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                  <path d="M6 1v10M1 6h10" />
+                </svg>
+              </span>
+            </span>
+          </button>
+        </h3>
+
+        <div id={panelId} role="region" aria-labelledby={buttonId} className="exp-panel" data-open={open || undefined} inert={!open}>
+          <div className="exp-clip">
+            <div className="exp-body">
+              {summary && <p className="m-0 text-[15px] leading-[1.65] text-on">{summary}</p>}
+              {points.length > 0 && (
+                <ul className="mt-3 mb-0 flex list-disc flex-col gap-1.5 pl-[18px] text-sm leading-[1.7] text-text-2 marker:text-text-3">
+                  {points.map((pt, k) => (
+                    <li key={k}>{pt}</li>
+                  ))}
+                </ul>
+              )}
+              {stack.length > 0 && (
+                <ul aria-label={pick(ui.sections.experience.stack)} className="m-0 mt-4 flex list-none flex-wrap gap-2 p-0">
+                  {stack.map((tool) => (
+                    <li key={`${tool.icon}-${tool.label}`} className="exp-tag">
+                      <BrandLogo icon={tool.icon} size={14} className="exp-tag-logo" />
+                      {tool.label}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {related.length > 0 && (
+                <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                  <span id={projectsId} className="t-meta mr-1 text-[11px] text-text-3">
+                    {pick(ui.sections.experience.projects)}
+                  </span>
+                  <ul aria-labelledby={projectsId} className="m-0 flex list-none flex-wrap gap-2 p-0">
+                    {related.map((project) => {
+                      const name = project.short_title?.trim() || pick(project.title)
+                      // Only a case study that is on the site has a page; anything else is named, never linked.
+                      const linked = project.case_study && !project.hidden
+                      return (
+                        <li key={project.slug} className="flex">
+                          {linked ? (
+                            <a href={`/work/${project.slug}`} className="exp-project">
+                              {name}
+                              <span className="sr-only"> ({pick(ui.sections.experience.caseStudy)})</span>
+                              <span aria-hidden="true" className="text-accent">
+                                →
+                              </span>
+                            </a>
+                          ) : (
+                            <span className="exp-tag">{name}</span>
+                          )}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </Reveal>
+  )
+}
+
+/** Timeline accordion (DESIGN.md 7.5): one position open at a time, the latest open on load. */
+export function Experience() {
+  const { pick } = useT()
   const listRef = useRef<HTMLOListElement>(null)
   const fillRef = useScrollProgress<HTMLDivElement>(listRef)
+  const [open, setOpen] = useState(0)
+  const uid = useId()
 
   return (
     <section id="experience" aria-labelledby="experience-title" className="container-x pt-28 d:pt-40">
       <SectionHeader id="experience-title" label={pick(ui.sections.experience.label)} title={pick(ui.sections.experience.title)} />
 
-      <ol ref={listRef} className="relative m-0 mt-14 flex max-w-[880px] list-none flex-col gap-6 p-0 pl-10">
-        <div aria-hidden="true" className="absolute top-2 bottom-2 left-[7px] w-0.5 rounded-full bg-line" />
+      <ol ref={listRef} className="relative m-0 mt-14 flex max-w-[900px] list-none flex-col gap-4 p-0 pl-8 d:pl-11">
+        <div aria-hidden="true" className="absolute top-[30px] bottom-[30px] left-[7px] w-0.5 rounded-full bg-line" />
         <div
           ref={fillRef}
           aria-hidden="true"
-          className="absolute top-2 bottom-2 left-[7px] w-0.5 origin-top rounded-full"
+          className="absolute top-[30px] bottom-[30px] left-[7px] w-0.5 origin-top rounded-full"
           style={{ transform: 'scaleY(0)', background: 'linear-gradient(180deg, var(--grad-1), var(--grad-2), var(--grad-3))' }}
         />
-        {experience.map((job) => {
-          const note = real(job.companyNote)
-          const summary = real(job.summary)
-          return (
-            <Reveal as="li" key={`${job.company}-${job.role}`} className="relative">
-              <span aria-hidden="true" className="absolute top-7 -left-10 size-4 rounded-full border-2 border-accent bg-bg" />
-              <article className="glass lift rounded-[18px] p-6 d:p-7">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 className="t-h3 m-0">{job.role}</h3>
-                  <p className="t-meta m-0 text-accent">
-                    {job.current && <span className="sr-only">{pick(ui.labels.current)}: </span>}
-                    {pick(job.period)}
-                  </p>
-                </div>
-                <p className="mt-1.5 mb-0 text-sm text-text-2">
-                  {job.company}
-                  {note ? ` · ${note}` : ''}
-                </p>
-                {summary ? (
-                  <p className="t-body mt-4 mb-0 max-w-[65ch] text-text-2">{summary}</p>
-                ) : (
-                  <ul className="t-body mt-4 mb-0 flex list-disc flex-col gap-2 pl-5 text-text-2 marker:text-text-3">
-                    {job.points.map((pt, j) => (
-                      <li key={j}>{pick(pt)}</li>
-                    ))}
-                  </ul>
-                )}
-              </article>
-            </Reveal>
-          )
-        })}
+        {experience.map((job, i) => (
+          <Position
+            key={`${job.company}-${job.role}`}
+            job={job}
+            id={`${uid}-${i}`}
+            latest={i === 0}
+            open={open === i}
+            onToggle={() => setOpen((current) => (current === i ? -1 : i))}
+          />
+        ))}
       </ol>
     </section>
   )

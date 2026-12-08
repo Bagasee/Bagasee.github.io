@@ -1,25 +1,16 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { type RailItem, skills, ui } from '../lib/content'
-import { iconPaths } from '../lib/icons'
 import { useT } from '../lib/i18n'
+import { BrandLogo } from './ui/BrandLogo'
 import { Reveal } from './ui/Reveal'
 
 const items = (skills.rail ?? []).filter((r) => r.label?.trim())
 const rows = [1, 2].map((n) => items.filter((r) => (Number(r.row) === 2 ? 2 : 1) === n)).filter((r) => r.length > 0)
 
 function Chip({ item, hidden }: { item: RailItem; hidden: boolean }) {
-  const path = item.icon ? iconPaths[item.icon.trim().toLowerCase()] : undefined
   return (
     <li className={`chip${hidden ? ' rail-dup' : ''}`} aria-hidden={hidden || undefined} style={{ '--bc': item.color } as CSSProperties}>
-      {path ? (
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" className="chip-logo">
-          <path d={path} />
-        </svg>
-      ) : (
-        <span aria-hidden="true" className="chip-logo chip-symbol">
-          {'{ }'}
-        </span>
-      )}
+      <BrandLogo icon={item.icon} size={22} className="chip-logo" />
       <span className="chip-name">{item.label}</span>
     </li>
   )
