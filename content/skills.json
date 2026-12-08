@@ -7,6 +7,22 @@
     { "title": { "en": "Mobile & CMS", "id": "Mobile & CMS" }, "items": { "en": "Android Studio (Java), WordPress", "id": "Android Studio (Java), WordPress" } },
     { "title": { "en": "Design", "id": "Design" }, "items": { "en": "Figma, UI/UX, wireframing", "id": "Figma, UI/UX, wireframing" } }
   ],
+  "rail": [
+    { "icon": "html5", "label": "HTML5", "color": "#F06A4A", "row": "1" },
+    { "icon": "css", "label": "CSS", "color": "#A274D9", "row": "1" },
+    { "icon": "javascript", "label": "JavaScript", "color": "#F7DF1E", "row": "1" },
+    { "icon": "typescript", "label": "TypeScript", "color": "#5B9BE6", "row": "1" },
+    { "icon": "php", "label": "PHP", "color": "#9DA1D8", "row": "1" },
+    { "icon": "openjdk", "label": "Java", "color": "#F2ECE6", "row": "1" },
+    { "icon": "hibernate", "label": "Hibernate", "color": "#B9C4C9", "row": "1" },
+    { "icon": "", "label": "REST API", "color": "#FFA54A", "row": "2" },
+    { "icon": "mysql", "label": "MySQL", "color": "#6FA3CC", "row": "2" },
+    { "icon": "tidb", "label": "TiDB", "color": "#FF5A4E", "row": "2" },
+    { "icon": "linux", "label": "Linux", "color": "#FCC624", "row": "2" },
+    { "icon": "wordpress", "label": "WordPress", "color": "#5BA7CC", "row": "2" },
+    { "icon": "androidstudio", "label": "Android Studio", "color": "#3DDC84", "row": "2" },
+    { "icon": "figma", "label": "Figma", "color": "#FF7A52", "row": "2" }
+  ],
   "beyondCode": {
     "en": "Outside of code I was the digital PIC for the Ford and Baic grand opening, and I handle CCTV and NVR across two dealer sites, print and digital design assets, and social media strategy.",
     "id": "Di luar kode, saya menjadi PIC digital untuk grand opening Ford dan Baic, serta menangani CCTV dan NVR di dua lokasi dealer, aset desain cetak dan digital, dan strategi media sosial."
