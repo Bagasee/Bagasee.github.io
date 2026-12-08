@@ -7,18 +7,22 @@ interface SmartLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   children: ReactNode
 }
 
-/** Anchor that opens external URLs in a new tab with the right rel + SR hint. */
+/**
+ * Anchor that opens other sites in a new tab. Only those links get the
+ * arrow (DESIGN.md 8.2: it tells the visitor the link leaves the page).
+ */
 export function SmartLink({ href, children, ...rest }: SmartLinkProps) {
   const { pick } = useT()
   const external = isExternal(href)
   return (
-    <a
-      href={href}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      {...rest}
-    >
+    <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...rest}>
       {children}
-      {external && <span className="sr-only"> {pick(ui.labels.opensNewTab)}</span>}
+      {external && (
+        <>
+          <span aria-hidden="true"> ↗</span>
+          <span className="sr-only"> {pick(ui.labels.opensNewTab)}</span>
+        </>
+      )}
     </a>
   )
 }
