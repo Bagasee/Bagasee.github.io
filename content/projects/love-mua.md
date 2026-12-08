@@ -25,6 +25,7 @@ stack:
   - CSS
   - SQL
 cover: ""
+hidden: true
 featured: true
 case_study: false
 order: 4

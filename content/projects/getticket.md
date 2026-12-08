@@ -23,6 +23,7 @@ stack:
   - Java
   - JFrame
 cover: ""
+hidden: true
 featured: false
 case_study: false
 order: 13

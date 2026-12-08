@@ -93,6 +93,23 @@ function Interactive() {
   )
 }
 
+/** A single featured project: preview and details side by side on desktop, stacked on mobile. */
+function Single({ project }: { project: Project }) {
+  return (
+    <Reveal as="div" className="mt-10 grid grid-cols-1 d:mt-14 d:grid-cols-[7fr_5fr] d:items-center d:gap-14">
+      <PreviewFrame project={project} />
+      <div>
+        {project.stack.length > 0 && (
+          <p className="t-meta m-0 mt-5 px-1 text-text-3 d:mt-0">
+            <span className="text-accent">01</span> · {stackLine(project.stack)}
+          </p>
+        )}
+        <Details project={project} />
+      </div>
+    </Reveal>
+  )
+}
+
 /** Mobile: one stacked card per project, each with its own preview. */
 function Stacked() {
   return (
@@ -113,16 +130,23 @@ function Stacked() {
 
 export function Projects() {
   const { pick } = useT()
+  const single = featuredProjects.length === 1 ? featuredProjects[0] : null
   return (
     <section id="work" aria-labelledby="work-title" className="container-x pt-28 d:pt-40">
       <SectionHeader
         id="work-title"
         label={pick(ui.sections.work.label)}
         title={pick(ui.sections.work.title)}
-        aside={<span className="hidden d:inline">{pick(ui.sections.work.hint)}</span>}
+        aside={single ? undefined : <span className="hidden d:inline">{pick(ui.sections.work.hint)}</span>}
       />
-      <Interactive />
-      <Stacked />
+      {single ? (
+        <Single project={single} />
+      ) : (
+        <>
+          <Interactive />
+          <Stacked />
+        </>
+      )}
       <OtherProjects startIndex={featuredProjects.length} />
     </section>
   )

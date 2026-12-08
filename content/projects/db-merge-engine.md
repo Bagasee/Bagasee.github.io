@@ -25,6 +25,7 @@ stack:
   - REST API
   - Linux VM
 cover: ""
+hidden: true
 featured: true
 case_study: false
 order: 3

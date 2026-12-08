@@ -121,7 +121,7 @@ content:
     create:
       label: Add project
     view:
-      fields: [short_title, slug, order, featured, case_study]
+      fields: [short_title, slug, order, hidden, featured, case_study]
       primary: slug
       sort: [order, slug]
       default:
@@ -141,6 +141,7 @@ content:
       - { name: cover, label: Cover image (1600×900), type: image, options: { path: public/uploads/projects }, description: 'Save under public/uploads/projects/<slug>/. Also fills the preview on the home page.' }
       - { name: cover_caption, label: Cover caption, component: i18nString }
       # ===== Display =====
+      - { name: hidden, label: Hidden from the site, type: boolean, description: 'Keeps the project in the CMS but off the home page, /work and its case study page.' }
       - { name: featured, label: Featured on the home page, type: boolean }
       - { name: case_study, label: Has a case study page (/work/<slug>), type: boolean }
       - { name: order, label: Order, type: number, required: true, description: 'Lower numbers come first, on the home page and in /work.' }

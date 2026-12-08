@@ -97,6 +97,8 @@ export interface Project {
   cover?: string
   cover_caption?: Localized
   featured: boolean
+  /** true keeps the project in content but off the site (home, /work, case study page). */
+  hidden?: boolean
   case_study?: boolean
   order: number
   links?: { live?: string; repo?: string }
@@ -134,6 +136,7 @@ export const profile = profileJson as Profile
 export const experience = experienceJson as Experience[]
 const projectFiles = import.meta.glob<Project>('../../content/projects/*.md', { eager: true, import: 'default' })
 export const projects = Object.values(projectFiles)
+  .filter((p) => !p.hidden)
   .map((p) => ({ ...p, stack: p.stack ?? [] }))
   .sort((a, b) => a.order - b.order)
 export const caseStudies = projects.filter((p) => p.case_study)

@@ -23,6 +23,7 @@ stack:
   - Java
   - Android Studio
 cover: ""
+hidden: true
 featured: true
 case_study: false
 order: 5
