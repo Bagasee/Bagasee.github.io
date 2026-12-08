@@ -5,6 +5,7 @@
     "role": "Head IT & Digital",
     "period": { "en": "Nov 2024 to now", "id": "Nov 2024 sampai sekarang" },
     "current": true,
+    "summary": { "en": "Built and maintain three company websites with a test-drive CRM, run the Dealer Management System, and build the dashboards sales and service decisions are made from.", "id": "Membangun dan merawat tiga website perusahaan beserta CRM test drive, menjalankan Dealer Management System, dan membangun dashboard yang menjadi dasar keputusan penjualan dan servis." },
     "points": [
       { "en": "Built and maintain three company websites (TOM, Ford, Baic) in PHP Native, WordPress and TypeScript, including a CRM for test-drive bookings and inquiries.", "id": "Membangun dan merawat tiga website perusahaan (TOM, Ford, Baic) dengan PHP Native, WordPress, dan TypeScript, termasuk CRM untuk booking test drive dan inquiry." },
       { "en": "Super administrator of the Dealer Management System across the full sales and service transaction lifecycle.", "id": "Super administrator Dealer Management System untuk seluruh siklus transaksi penjualan dan servis." },
@@ -18,6 +19,7 @@
     "role": "IT Infrastructure & Core Development Intern",
     "period": { "en": "May to Nov 2024", "id": "Mei sampai Nov 2024" },
     "current": false,
+    "summary": { "en": "Built a database merge engine later adopted by the team and extended it to TiDB, plus a PHP backup and restore tool for every Issabel server.", "id": "Membangun engine penggabung database yang kemudian dipakai tim dan dikembangkan untuk TiDB, serta tool PHP untuk backup dan restore di setiap server Issabel." },
     "points": [
       { "en": "Built a prototype engine merging two database servers into one, later adopted by the internal team, and extended it to TiDB.", "id": "Membangun prototipe engine yang menggabungkan dua server database menjadi satu, kemudian dipakai tim internal, lalu dikembangkan untuk TiDB." },
       { "en": "Developed a PHP web app to back up and restore selected databases and tables across all Issabel servers.", "id": "Mengembangkan aplikasi web PHP untuk backup dan restore database serta tabel pilihan di seluruh server Issabel." },
@@ -30,6 +32,7 @@
     "role": "UI/UX Designer",
     "period": { "en": "Jan to Apr 2023", "id": "Jan sampai Apr 2023" },
     "current": false,
+    "summary": { "en": "Designed the company website UI in Figma, from branding to wireframes and a functional layout.", "id": "Mendesain UI website perusahaan di Figma, dari branding hingga wireframe dan layout yang fungsional." },
     "points": [
       { "en": "Designed the company website UI in Figma, translating the startup's branding into wireframes and a functional layout.", "id": "Mendesain UI website perusahaan di Figma, menerjemahkan branding startup menjadi wireframe dan layout yang fungsional." }
     ]

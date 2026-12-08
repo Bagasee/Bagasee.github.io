@@ -24,33 +24,40 @@
     "visitSite": { "en": "Visit site", "id": "Kunjungi situs" },
     "source": { "en": "Source", "id": "Kode sumber" },
     "copy": { "en": "Copy", "id": "Salin" },
-    "copied": { "en": "Copied", "id": "Tersalin" },
+    "copied": { "en": "Copied ✓", "id": "Tersalin ✓" },
     "copyFailed": { "en": "Copy failed, select the address instead", "id": "Gagal menyalin, pilih alamatnya secara manual" },
     "copyEmail": { "en": "Copy email address", "id": "Salin alamat email" },
     "backToTop": { "en": "Back to top", "id": "Kembali ke atas" },
-    "backHome": { "en": "Back to home", "id": "Kembali ke beranda" },
-    "sourceOfSite": { "en": "Site source on GitHub", "id": "Kode situs di GitHub" }
+    "backHome": { "en": "Back to home", "id": "Kembali ke beranda" }
   },
   "hero": {
     "photoAlt": { "en": "Portrait of Bagas Setya Nugraha", "id": "Foto Bagas Setya Nugraha" },
-    "metricsLabel": { "en": "Highlights", "id": "Sorotan" }
+    "metricsLabel": { "en": "Highlights", "id": "Sorotan" },
+    "cardLabel": { "en": "ID / 2026", "id": "ID / 2026" },
+    "clockLabel": { "en": "Local time in South Tangerang", "id": "Waktu setempat di Tangerang Selatan" },
+    "timezone": { "en": "WIB", "id": "WIB" }
   },
   "sections": {
-    "about": { "title": { "en": "About", "id": "Tentang" } },
-    "work": { "title": { "en": "Selected work", "id": "Karya pilihan" } },
+    "work": {
+      "label": { "en": "01 / Selected work", "id": "01 / Karya pilihan" },
+      "title": { "en": "Systems in real use", "id": "Sistem yang benar-benar dipakai" },
+      "hint": { "en": "Select a project to preview", "id": "Pilih proyek untuk melihat pratinjau" },
+      "listLabel": { "en": "Featured projects", "id": "Proyek unggulan" }
+    },
     "more": { "title": { "en": "Other projects", "id": "Proyek lainnya" } },
-    "experience": { "title": { "en": "Experience", "id": "Pengalaman" } },
+    "experience": {
+      "label": { "en": "02 / Experience", "id": "02 / Pengalaman" },
+      "title": { "en": "Where I've shipped", "id": "Tempat saya berkarya" }
+    },
     "toolkit": {
+      "label": { "en": "03 / Toolkit", "id": "03 / Toolkit" },
       "title": { "en": "What I work with", "id": "Yang saya pakai" },
       "beyond": { "en": "Beyond code", "id": "Di luar kode" }
     },
     "education": { "title": { "en": "Education & certifications", "id": "Pendidikan & sertifikasi" } },
-    "contact": { "title": { "en": "Contact", "id": "Kontak" } }
+    "contact": { "label": { "en": "04 / Contact", "id": "04 / Kontak" } }
   },
   "labels": {
-    "role": { "en": "Role", "id": "Peran" },
-    "stack": { "en": "Stack", "id": "Stack" },
-    "status": { "en": "Status", "id": "Status" },
     "current": { "en": "Current position", "id": "Posisi saat ini" },
     "screenshot": { "en": "Screenshot of {title}", "id": "Tangkapan layar {title}" },
     "screenshotPending": { "en": "Screenshot: {title}", "id": "Screenshot: {title}" },
@@ -58,7 +65,7 @@
     "opensNewTab": { "en": "(opens in a new tab)", "id": "(terbuka di tab baru)" }
   },
   "notFound": {
-    "code": { "en": "404, page not found", "id": "404, halaman tidak ditemukan" },
+    "code": { "en": "404 / Page not found", "id": "404 / Halaman tidak ditemukan" },
     "title": { "en": "This page doesn't exist.", "id": "Halaman ini tidak ada." },
     "text": { "en": "The link may be broken or the page may have moved. Everything lives on the home page.", "id": "Tautannya mungkin rusak atau halamannya sudah dipindah. Semua isi ada di halaman beranda." }
   }

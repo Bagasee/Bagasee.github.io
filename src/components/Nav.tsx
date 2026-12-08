@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile, ui, usableUrl } from '../lib/content'
-import { useActiveSection, useScrolled } from '../lib/hooks'
+import { useActiveSection } from '../lib/hooks'
 import { useT } from '../lib/i18n'
 import { useTheme } from '../lib/theme'
 import { MoonIcon, SunIcon } from './ui/Icons'
@@ -14,10 +14,11 @@ const links = [
 
 const sectionIds = links.map((l) => l.id)
 
+/** `EN / ID` in mono; the active one is bright with an amber line under it. */
 export function LanguageToggle() {
   const { lang, setLang, pick } = useT()
   return (
-    <div role="group" aria-label={pick(ui.nav.language)} className="t-ui flex items-center">
+    <div role="group" aria-label={pick(ui.nav.language)} className="t-meta flex items-center">
       {(['en', 'id'] as const).map((code, i) => (
         <span key={code} className="flex items-center">
           {i > 0 && (
@@ -25,14 +26,8 @@ export function LanguageToggle() {
               /
             </span>
           )}
-          <button
-            type="button"
-            lang={code}
-            aria-pressed={lang === code}
-            onClick={() => setLang(code)}
-            className="hit group min-w-11 justify-center px-1.5"
-          >
-            <span className={`quiet-link ${lang === code ? '' : 'text-text-3 group-hover:text-text'}`} data-on={lang === code}>
+          <button type="button" lang={code} aria-pressed={lang === code} onClick={() => setLang(code)} className="hit min-w-9 justify-center px-1 sm:min-w-10">
+            <span className={`nav-link ${lang === code ? '' : 'text-text-3'}`} data-on={lang === code}>
               {code.toUpperCase()}
             </span>
           </button>
@@ -53,18 +48,14 @@ export function ThemeToggle() {
   )
 }
 
+/** Text logo `BAGAS/SN`, the one uppercase element (DESIGN.md v2 4.2). */
 export function Logo({ href = '#top' }: { href?: string }) {
   const { pick } = useT()
   return (
-    // Name comes from content (sr-only text that starts with the visible name),
-    // so it always contains what sighted voice-control users see.
-    <a href={href} className="flex min-h-11 min-w-11 items-center gap-3">
+    <a href={href} className="hit min-w-11 text-[17px] font-extrabold tracking-[-0.3px] [font-stretch:125%]">
       <span className="sr-only">{pick(ui.nav.home)}</span>
-      <span aria-hidden="true" className="font-display text-[26px] leading-none font-semibold tracking-[-0.02em] text-text">
-        B<span className="text-accent">.</span>
-      </span>
-      <span aria-hidden="true" className="t-ui hidden whitespace-nowrap text-text sm:inline">
-        {profile.name}
+      <span aria-hidden="true">
+        BAGAS<span className="text-accent">/</span>SN
       </span>
     </a>
   )
@@ -76,7 +67,6 @@ export function Nav() {
   const sheetRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const active = useActiveSection(sectionIds)
-  const scrolled = useScrolled(8)
   const cv = usableUrl(profile.contact.cv)
 
   // Sheet: Escape closes and returns focus; widening to desktop closes; focus moves in on open.
@@ -88,7 +78,7 @@ export function Nav() {
         buttonRef.current?.focus()
       }
     }
-    const mql = window.matchMedia('(min-width: 1024px)')
+    const mql = window.matchMedia('(min-width: 860px)')
     const onChange = () => mql.matches && setOpen(false)
     document.addEventListener('keydown', onKey)
     mql.addEventListener('change', onChange)
@@ -100,36 +90,35 @@ export function Nav() {
   }, [open])
 
   return (
-    <header className="nav-bar sticky top-0 z-30" data-scrolled={scrolled || open}>
-      <a href="#main" className="sr-only-focusable t-ui absolute top-2 left-4 z-50 rounded-md bg-text px-4 py-3 text-bg">
+    <header className="container-x sticky top-4 z-30 mt-4">
+      <a href="#main" className="sr-only-focusable absolute top-2 left-4 z-50 rounded-lg bg-on px-4 py-3 text-sm font-semibold text-bg">
         {pick(ui.meta.skip)}
       </a>
-      <div className="container-x flex h-[60px] items-center justify-between gap-4">
+      <div className="glass relative flex items-center justify-between gap-3 rounded-2xl py-1.5 pr-1.5 pl-4 d:pr-2 d:pl-5">
         <Logo />
 
-        <nav aria-label={pick(ui.nav.label)} className="t-ui hidden items-center gap-7 lg:flex">
+        <nav aria-label={pick(ui.nav.label)} className="hidden items-center gap-7 text-sm d:flex">
           {links.map((l) => (
             <a key={l.id} href={`#${l.id}`} className="hit" aria-current={active === l.id ? 'true' : undefined}>
-              <span className="quiet-link" data-on={active === l.id}>
+              <span className="nav-link" data-on={active === l.id}>
                 {pick(l.label)}
               </span>
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-0.5 sm:gap-2">
           <LanguageToggle />
           <ThemeToggle />
           {cv && (
-            <a href={cv} className="btn btn-secondary hidden lg:inline-flex" style={{ paddingBlock: 8, minHeight: 40 }}>
+            <a href={cv} className="btn btn-solid hidden min-h-11 rounded-[10px] px-4 py-2 text-sm sm:inline-flex">
               {pick(ui.nav.resume)}
             </a>
           )}
           <button
             ref={buttonRef}
             type="button"
-            className="btn btn-secondary ml-1 lg:hidden"
-            style={{ paddingInline: 14 }}
+            className="btn btn-secondary min-h-11 rounded-[10px] px-3 py-2 text-sm d:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
@@ -137,24 +126,25 @@ export function Nav() {
             {pick(open ? ui.nav.menuClose : ui.nav.menu)}
           </button>
         </div>
+
       </div>
 
-      <div id="mobile-menu" ref={sheetRef} hidden={!open} className="absolute inset-x-0 top-full border-b border-line bg-bg lg:hidden">
-        <nav aria-label={pick(ui.nav.label)} className="container-x flex flex-col pt-2 pb-5">
+      <div id="mobile-menu" ref={sheetRef} hidden={!open} className="glass absolute inset-x-0 top-[calc(100%+8px)] rounded-2xl px-4 py-2 d:hidden">
+        <nav aria-label={pick(ui.nav.label)} className="flex flex-col">
           {links.map((l) => (
             <a
               key={l.id}
               href={`#${l.id}`}
               onClick={() => setOpen(false)}
               aria-current={active === l.id ? 'true' : undefined}
-              className="t-h3 flex min-h-14 items-center gap-3 border-b border-line text-text last:border-b-0"
+              className="t-h3 flex min-h-14 items-center justify-between border-b border-line last:border-b-0"
             >
-              {active === l.id && <span aria-hidden="true" className="tick" />}
               {pick(l.label)}
+              {active === l.id && <span aria-hidden="true" className="h-0.5 w-4 bg-accent" />}
             </a>
           ))}
           {cv && (
-            <a href={cv} onClick={() => setOpen(false)} className="btn btn-secondary mt-4">
+            <a href={cv} onClick={() => setOpen(false)} className="btn btn-solid my-3 sm:hidden">
               {pick(ui.nav.resume)}
             </a>
           )}

@@ -1,6 +1,6 @@
 [
   {
-    "slug": "ford-baic-crm", "title": "Ford & Baic dealer websites with a test-drive CRM",
+    "slug": "ford-baic-crm", "title": "Ford & Baic dealer websites with a test-drive CRM", "shortTitle": "Ford & Baic + CRM",
     "context": "TOM Dealers Group · Web + CRM", "featured": true, "order": 1,
     "summary": { "en": "Brand websites for an authorized dealer group: dealer info, product catalog, news and blog, plus a CRM that captures test-drive bookings and inquiries for the sales team.", "id": "Website brand untuk grup dealer resmi: info dealer, katalog produk, berita dan blog, serta CRM yang menampung booking test drive dan inquiry untuk tim sales." },
     "role": { "en": "Sole developer: design, frontend, backend and database", "id": "Developer tunggal: desain, frontend, backend, dan database" },
@@ -11,7 +11,7 @@
       "steps": [ { "en": "Visitor picks a model", "id": "Pengunjung memilih model" }, { "en": "Chooses dealer and schedule", "id": "Memilih dealer dan jadwal" }, { "en": "Lead stored in the CRM", "id": "Lead tersimpan di CRM" }, { "en": "Sales team follows up", "id": "Tim sales menindaklanjuti" } ] }
   },
   {
-    "slug": "db-merge-engine", "title": "Database merge engine with TiDB integration",
+    "slug": "db-merge-engine", "title": "Database merge engine with TiDB integration", "shortTitle": "Database merge engine",
     "context": "Infomedia Nusantara · 2024 · Data", "featured": true, "order": 2,
     "summary": { "en": "A prototype engine that merges data from two separate database servers into one, later adopted for internal team use, then extended to target TiDB with custom API parameters for cross-database handling.", "id": "Prototipe engine yang menggabungkan data dari dua server database terpisah menjadi satu, kemudian dipakai tim internal, lalu dikembangkan untuk target TiDB dengan parameter API khusus untuk penanganan lintas database." },
     "role": { "en": "Intern, designed and built the engine independently", "id": "Intern, merancang dan membangun engine secara mandiri" },
@@ -21,7 +21,7 @@
     "panel": { "type": "diagram", "sources": ["Server A", "Server B"], "via": "Merge engine", "target": "TiDB" }
   },
   {
-    "slug": "love-mua", "title": "Love MUA: makeup artist booking",
+    "slug": "love-mua", "title": "Love MUA: makeup artist booking", "shortTitle": "Love MUA",
     "context": "Booking platform", "featured": true, "order": 3,
     "summary": { "en": "A platform where clients browse makeup artists and their packages, then book a session online.", "id": "Platform tempat klien menelusuri makeup artist beserta paketnya, lalu memesan sesi secara online." },
     "role": { "en": "[YOUR ROLE]", "id": "[PERAN ANDA]" },
@@ -29,7 +29,7 @@
     "demoUrl": "", "repoUrl": "[REPO URL]", "image": "", "panel": { "type": "browser" }
   },
   {
-    "slug": "moment", "title": "Moment: money management app",
+    "slug": "moment", "title": "Moment: money management app", "shortTitle": "Moment",
     "context": "Mobile · Finance", "featured": true, "order": 4,
     "summary": { "en": "An Android app for managing personal finances, built as a team project in Android Studio.", "id": "Aplikasi Android untuk mengelola keuangan pribadi, dibangun sebagai proyek tim di Android Studio." },
     "role": { "en": "[YOUR ROLE]", "id": "[PERAN ANDA]" },

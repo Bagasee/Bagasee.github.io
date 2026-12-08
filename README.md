@@ -21,7 +21,7 @@ npm run typecheck  # tsc --noEmit
 
 ```
 content/          all site content (JSON), also edited through Pages CMS
-  profile.json      hero, hero facts, about, contact
+  profile.json      hero, ID card facts, metrics, contact (statement and about are kept but not shown)
   experience.json   timeline
   projects.json     featured + other projects
   skills.json       toolkit rows, "beyond code" paragraph
@@ -63,7 +63,7 @@ Edit the files in `content/`, then commit and push to `master`.
 
 ## Design
 
-The visual direction lives in `DESIGN.md`. Every colour is a CSS variable in `src/styles/index.css` (DESIGN.md section 4); components only use tokens. Fonts are self-hosted through @fontsource: Bricolage Grotesque (display), Instrument Sans (body), IBM Plex Mono (data).
+The visual direction ("futuristic glass", v2) lives in `DESIGN.md`. Every colour is a CSS variable in `src/styles/index.css` (DESIGN.md section 3); components only use tokens. Fonts are self-hosted through @fontsource: Archivo variable with the width axis (display and body) and IBM Plex Mono (data only). Section reveals use CSS scroll-driven animations with an IntersectionObserver fallback; everything turns off under reduced motion.
 
 ## Deploy
 

@@ -70,9 +70,9 @@ content:
         fields:
           - { name: value, label: Value, component: i18nString, description: 'e.g. 22.3K in English, 22,3K in Indonesian.' }
           - { name: label, label: Label, component: i18nString }
-      - { name: statement, label: About statement (large paragraph), component: i18nText }
+      - { name: statement, label: About statement (kept, not shown in the current design), component: i18nText }
       - name: about
-        label: About paragraphs
+        label: About paragraphs (kept, not shown in the current design)
         component: i18nText
         list: true
       - name: facts
@@ -106,7 +106,8 @@ content:
       - { name: companyNote, label: Company note, component: i18nString }
       - { name: role, label: Role, type: string }
       - { name: period, label: Period, component: i18nString, description: 'Written as "Nov 2024 to now" / "Nov 2024 sampai sekarang".' }
-      - { name: current, label: Current position (gets the amber tick), type: boolean }
+      - { name: current, label: Current position, type: boolean }
+      - { name: summary, label: Summary (one paragraph on the card), component: i18nText, description: 'Shown on the experience card. While empty, the bullet points are shown instead.' }
       - { name: points, label: Bullet points, component: i18nText, list: true }
 
   # ----------------------------------------------------------------- projects
@@ -118,16 +119,17 @@ content:
     fields:
       - { name: slug, label: Slug, type: string, required: true }
       - { name: title, label: Title, type: string, required: true }
-      - { name: context, label: Context line, type: string, description: 'Shown after the number, e.g. "TOM Dealers Group · Web + CRM".' }
-      - { name: featured, label: Featured (shown large under Selected work), type: boolean, description: 'Featured #1 is the full-width flagship, #2 sits beside its diagram, the rest are shown side by side. Others go in the Other projects list.' }
+      - { name: shortTitle, label: Short title, type: string, description: 'Name in the Selected work list, e.g. Ford & Baic + CRM. Falls back to the title.' }
+      - { name: context, label: Context line, type: string, description: 'Shown in the preview bar while there is no live URL, e.g. "TOM Dealers Group · Web + CRM".' }
+      - { name: featured, label: Featured (shown large under Selected work), type: boolean, description: 'Featured projects form the interactive Selected work list. Others go in the Other projects list.' }
       - { name: order, label: Order, type: number }
       - { name: summary, label: Summary, component: i18nText }
       - { name: role, label: Role, component: i18nString, description: 'Hidden on the site while empty or [PLACEHOLDER].' }
-      - { name: status, label: Status, component: i18nString, description: 'e.g. In production. Hidden while empty.' }
+      - { name: status, label: Status, component: i18nString, description: 'e.g. In production. Kept, not shown in the current design.' }
       - { name: tech, label: Tech stack, type: string, list: true }
-      - { name: demoUrl, label: Live site URL, type: string, description: 'Its domain is shown in the browser frame.' }
+      - { name: demoUrl, label: Live site URL, type: string, description: 'Its domain is shown in the preview bar.' }
       - { name: repoUrl, label: Source code URL, type: string }
-      - { name: image, label: Screenshot, type: image, description: 'Fills the browser or phone frame. Until set, the frame says Screenshot: <title>.' }
+      - { name: image, label: Screenshot, type: image, description: 'Fills the preview frame. Until set, the frame says Screenshot: <title>.' }
       - name: panel
         label: Frame
         type: object

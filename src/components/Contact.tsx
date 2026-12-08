@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { isPlaceholder, profile, ui, usableUrl } from '../lib/content'
 import { useT } from '../lib/i18n'
-import { GitHubIcon, LinkedInIcon } from './ui/Icons'
 import { Reveal } from './ui/Reveal'
 import { SmartLink } from './ui/SmartLink'
 
@@ -26,7 +25,7 @@ async function copyText(text: string): Promise<boolean> {
 
 type CopyState = 'idle' | 'copied' | 'failed'
 
-/** The one full colour block on the page: closing call to action. */
+/** Dark panel with two amber lights; a glass box holds the email (click to copy) and the links. */
 export function Contact() {
   const { pick, real } = useT()
   const { contact } = profile
@@ -44,68 +43,60 @@ export function Contact() {
     timer.current = window.setTimeout(() => setState('idle'), ok ? 1800 : 4000)
   }
 
-  const github = usableUrl(contact.github)
-  const linkedin = usableUrl(contact.linkedin)
-  const cv = usableUrl(contact.cv)
+  const links = [
+    { href: usableUrl(contact.github), label: pick(ui.buttons.github) },
+    { href: usableUrl(contact.linkedin), label: pick(ui.buttons.linkedin) },
+    { href: usableUrl(contact.cv), label: pick(ui.nav.resume) },
+  ].filter((l): l is { href: string; label: string } => Boolean(l.href))
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="container-x pt-[72px] pb-16 lg:pt-24 lg:pb-24">
+    <section id="contact" aria-labelledby="contact-title" className="container-x pt-28 pb-20 d:pt-40 d:pb-28">
       <Reveal>
-        <div className="contact-panel grid grid-cols-1 gap-x-6 gap-y-10 px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-12 lg:px-14 lg:py-16">
-          <div className="lg:col-span-6">
-            <p className="t-meta m-0 flex items-center gap-3">
-              <span aria-hidden="true">04</span>
-              <span aria-hidden="true" className="tick" style={{ background: 'var(--accent-ink)' }} />
-              {pick(ui.sections.contact.title)}
-            </p>
-            <h2 id="contact-title" className="t-h2 mt-5 mb-0">
+        <div className="contact-panel grid grid-cols-1 items-center gap-10 rounded-[28px] px-6 py-12 sm:px-10 d:grid-cols-[minmax(0,1fr)_440px] d:gap-14 d:px-14 d:py-[72px]">
+          <div>
+            <p className="sec-label m-0">{pick(ui.sections.contact.label)}</p>
+            <h2 id="contact-title" className="t-contact mt-5 mb-0">
               {pick(contact.title)}
             </h2>
-            {text && <p className="t-body-lg mt-4 mb-0 max-w-[28em]">{text}</p>}
+            {text && <p className="t-body-lg mt-5 mb-0 text-text-2">{text}</p>}
           </div>
 
-          <div className="flex flex-col gap-6 lg:col-span-6 lg:items-end lg:text-right">
-            {email && (
-              <div className="flex w-full flex-col gap-3 lg:items-end">
-                <a href={`mailto:${email}`} className="ink-link t-h3 self-start [overflow-wrap:anywhere] lg:self-end">
-                  {email.split('@')[0]}
-                  <wbr />@{email.split('@').slice(1).join('@')}
-                </a>
-                <button type="button" onClick={onCopy} className="ink-btn t-ui self-start lg:self-end" aria-label={`${pick(ui.buttons.copyEmail)}: ${email}`}>
-                  {state === 'copied' ? pick(ui.buttons.copied) : pick(ui.buttons.copy)}
-                </button>
-                <span role="status" aria-live="polite" className={state === 'failed' ? 't-meta' : 'sr-only'}>
-                  {state === 'copied' ? pick(ui.buttons.copied) : state === 'failed' ? pick(ui.buttons.copyFailed) : ''}
-                </span>
-              </div>
-            )}
-
-            <ul className="t-ui m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 lg:justify-end">
-              {github && (
-                <li>
-                  <SmartLink href={github} className="hit gap-2">
-                    <GitHubIcon size={18} />
-                    <span className="ink-link">{pick(ui.buttons.github)}</span>
-                  </SmartLink>
-                </li>
+          {(email || links.length > 0) && (
+            <div className="glass flex flex-col gap-3 rounded-[20px] p-4 sm:p-5">
+              {email && (
+                <>
+                  <button
+                    type="button"
+                    onClick={onCopy}
+                    aria-label={`${pick(ui.buttons.copyEmail)}: ${email}`}
+                    className="btn btn-solid w-full justify-between gap-4 rounded-[14px] px-5 py-[18px] text-left"
+                  >
+                    <span className="min-w-0 text-[15px] [overflow-wrap:anywhere] sm:text-base">
+                      {email.split('@')[0]}
+                      <wbr />@{email.split('@').slice(1).join('@')}
+                    </span>
+                    <span aria-hidden="true" className="t-meta shrink-0" style={{ color: 'var(--copy-label)' }}>
+                      {state === 'copied' ? pick(ui.buttons.copied) : pick(ui.buttons.copy)}
+                    </span>
+                  </button>
+                  <span role="status" aria-live="polite" className={state === 'failed' ? 't-meta px-1 text-text-2' : 'sr-only'}>
+                    {state === 'copied' ? pick(ui.buttons.copied) : state === 'failed' ? pick(ui.buttons.copyFailed) : ''}
+                  </span>
+                </>
               )}
-              {linkedin && (
-                <li>
-                  <SmartLink href={linkedin} className="hit gap-2">
-                    <LinkedInIcon size={18} />
-                    <span className="ink-link">{pick(ui.buttons.linkedin)}</span>
-                  </SmartLink>
-                </li>
+              {links.length > 0 && (
+                <ul className="m-0 grid list-none gap-3 p-0" style={{ gridTemplateColumns: `repeat(${links.length}, minmax(0, 1fr))` }}>
+                  {links.map((l) => (
+                    <li key={l.label}>
+                      <SmartLink href={l.href} className="btn btn-secondary w-full rounded-[12px] bg-[var(--tint)] px-3 text-sm">
+                        {l.label}
+                      </SmartLink>
+                    </li>
+                  ))}
+                </ul>
               )}
-              {cv && (
-                <li>
-                  <a href={cv} className="hit">
-                    <span className="ink-link">{pick(ui.nav.resume)}</span>
-                  </a>
-                </li>
-              )}
-            </ul>
-          </div>
+            </div>
+          )}
         </div>
       </Reveal>
     </section>

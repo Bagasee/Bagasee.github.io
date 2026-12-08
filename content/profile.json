@@ -14,8 +14,8 @@
   "headline": {
     "en": {
       "before": "I build the web systems a car dealer group ",
-      "highlight": "runs on every day",
-      "after": "."
+      "highlight": "runs on",
+      "after": " every day."
     },
     "id": {
       "before": "Saya membangun sistem web yang ",
@@ -31,22 +31,22 @@
     {
       "value": { "en": "3", "id": "3" },
       "label": {
-        "en": "company websites in production",
-        "id": "website perusahaan yang sudah live"
+        "en": "company websites in production for a Ford and Baic dealer group",
+        "id": "website perusahaan yang sudah live untuk grup dealer Ford dan Baic"
       }
     },
     {
       "value": { "en": "2 → 1", "id": "2 → 1" },
       "label": {
-        "en": "database servers merged by a tool I built at Infomedia",
-        "id": "server database digabung oleh tool buatan saya di Infomedia"
+        "en": "database servers merged by a tool I built at Infomedia, adopted by the team",
+        "id": "server database digabung oleh tool buatan saya di Infomedia, lalu dipakai tim"
       }
     },
     {
       "value": { "en": "22.3K", "id": "22,3K" },
       "label": {
-        "en": "organic followers across the dealer group's accounts",
-        "id": "pengikut organik di akun grup dealer"
+        "en": "organic followers grown across the dealer group's accounts",
+        "id": "pengikut organik di seluruh akun grup dealer"
       }
     }
   ],
