@@ -17,8 +17,8 @@
     "menuClose": { "en": "Close", "id": "Tutup" }
   },
   "buttons": {
-    "viewWork": { "en": "See selected work", "id": "Lihat karya pilihan" },
-    "emailMe": { "en": "Email me", "id": "Kirim email" },
+    "viewWork": { "en": "See my work", "id": "Lihat karya saya" },
+    "emailMe": { "en": "Get in touch", "id": "Hubungi saya" },
     "github": { "en": "GitHub", "id": "GitHub" },
     "linkedin": { "en": "LinkedIn", "id": "LinkedIn" },
     "visitSite": { "en": "Visit site", "id": "Kunjungi situs" },

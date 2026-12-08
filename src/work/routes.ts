@@ -45,7 +45,7 @@ export function metaFor(pathname: string): PageMeta {
     description: en(ui.work.intro),
     url: `${SITE}/work`,
     image: `${SITE}/og-image.png`,
-    imageAlt: 'Bagas Setya Nugraha · Full-Stack Web Developer',
+    imageAlt: 'Bagas Setya Nugraha · Software Engineer',
   }
 }
 

@@ -42,10 +42,10 @@ content:
       - name: photo
         label: Profile photo
         type: image
-        description: Square image, shown as a 64px circle. Leave empty to show the initials BS. Use a file name without spaces.
+        description: Portrait photo, shown at 4:5 beside the hero on desktop and as a small square on mobile. Leave empty to show the initials BS. Use a file name without spaces.
       - name: headline
         label: Hero headline
-        description: The highlight is the phrase between before and after, shown in the accent colour.
+        description: 'Before is plain text, highlight is the phrase shown in the accent gradient, after is optional text that follows it. Keep a space at the end of before.'
         type: object
         fields:
           - name: en
