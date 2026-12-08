@@ -2,7 +2,7 @@
 
 Portfolio of **Bagas Setya Nugraha**, full-stack web developer: https://bagasee.github.io
 
-Built with Vite, React, TypeScript, Tailwind CSS v4, Motion and Lenis. It is a static single page: there is no backend or database. All text lives in `content/*.json`, in English and Bahasa Indonesia.
+Built with Vite, React, TypeScript, Tailwind CSS v4 and Lenis. It is a static single page: there is no backend or database. All text lives in `content/*.json`, in English and Bahasa Indonesia.
 
 ## Run locally
 
@@ -21,10 +21,10 @@ npm run typecheck  # tsc --noEmit
 
 ```
 content/          all site content (JSON), also edited through Pages CMS
-  profile.json      hero, about, facts, contact
+  profile.json      hero, hero facts, about, contact
   experience.json   timeline
   projects.json     featured + other projects
-  skills.json       marquee, toolkit groups, "beyond code"
+  skills.json       toolkit rows, "beyond code" paragraph
   education.json    education & certifications
   ui.json           interface text: menu, buttons, section headings
 public/
@@ -50,22 +50,20 @@ src/
 3. Open the repository. Profile, Experience, Projects, Skills and Education each have a form. Interface text opens as raw JSON.
 4. Save. Each save is a commit to `master`, and the deploy workflow publishes it automatically in about a minute.
 
-Images (profile photo, project screenshots) are uploaded to `public/uploads/`. Set the project's **Screenshot** field and it replaces the visual panel.
+Images (profile photo, project screenshots) are uploaded to `public/uploads/`. Set a project's **Screenshot** field and it fills the browser or phone frame. Use file names without spaces.
 
 ### Option B: edit the JSON directly
 
 Edit the files in `content/`, then commit and push to `master`.
 
 - Translatable text is `{ "en": "...", "id": "..." }`. If `id` is empty, English is shown.
-- Values written like `[LINKEDIN URL]` are **placeholders**. They count as empty: no link or button is rendered until a real value is filled in. The `[YOUR ROLE]` text is shown on purpose, as a reminder.
-- `projects.json`: `featured: true` shows a large sticky card, otherwise the project appears under "More projects". `order` sets the order. `accent` is one of `amber`, `tangerine`, `coral`, `sky`, `mint`.
-- A featured project with no `image` shows the panel described by `panel.type`: `flow` (numbered steps), `pipeline` (sources, then engine, then target) or `placeholder` (set `device: "phone"` for a phone frame).
+- Values written like `[LINKEDIN URL]` are **placeholders**. They count as empty: nothing is shown for them (no link, no role line) until a real value is filled in.
+- `projects.json`: `featured: true` puts a project under Selected work (the first is the full-width flagship, the second sits beside its diagram, the rest are shown side by side); the others go in the Other projects list. `order` sets the order.
+- `panel.type` picks the frame: `browser`, `phone` or `diagram` (`sources`, then `via`, then `target`). Without an `image`, a frame says "Screenshot: <title>" instead of pretending to be UI.
 
-## Theme and colours
+## Design
 
-Every colour is a CSS variable in `src/styles/index.css`. Components only use tokens. To switch the primary accent (for example from amber to tangerine), change `--acc` (and `--g1`) for the dark and light themes in that one file.
-
-The light-theme accents are slightly darker than the original spec, so that small 11–12px labels on card surfaces keep a contrast of at least 4.5:1.
+The visual direction lives in `DESIGN.md`. Every colour is a CSS variable in `src/styles/index.css` (DESIGN.md section 4); components only use tokens. Fonts are self-hosted through @fontsource: Bricolage Grotesque (display), Instrument Sans (body), IBM Plex Mono (data).
 
 ## Deploy
 

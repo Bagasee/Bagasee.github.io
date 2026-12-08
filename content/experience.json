@@ -3,7 +3,7 @@
     "company": "TOM Dealers Group",
     "companyNote": { "en": "Ford & Baic authorized dealer", "id": "Dealer resmi Ford & Baic" },
     "role": "Head IT & Digital",
-    "period": { "en": "NOV 2024 — PRESENT", "id": "NOV 2024 — SEKARANG" },
+    "period": { "en": "Nov 2024 to now", "id": "Nov 2024 sampai sekarang" },
     "current": true,
     "points": [
       { "en": "Built and maintain three company websites (TOM, Ford, Baic) in PHP Native, WordPress and TypeScript, including a CRM for test-drive bookings and inquiries.", "id": "Membangun dan merawat tiga website perusahaan (TOM, Ford, Baic) dengan PHP Native, WordPress, dan TypeScript, termasuk CRM untuk booking test drive dan inquiry." },
@@ -16,7 +16,7 @@
     "company": "Infomedia Nusantara",
     "companyNote": { "en": "Telkom subsidiary", "id": "Anak perusahaan Telkom" },
     "role": "IT Infrastructure & Core Development Intern",
-    "period": { "en": "MAY — NOV 2024", "id": "MEI — NOV 2024" },
+    "period": { "en": "May to Nov 2024", "id": "Mei sampai Nov 2024" },
     "current": false,
     "points": [
       { "en": "Built a prototype engine merging two database servers into one, later adopted by the internal team, and extended it to TiDB.", "id": "Membangun prototipe engine yang menggabungkan dua server database menjadi satu, kemudian dipakai tim internal, lalu dikembangkan untuk TiDB." },
@@ -28,7 +28,7 @@
     "company": "Panento (Panen Crypto)",
     "companyNote": { "en": "Crypto aggregator startup", "id": "Startup crypto aggregator" },
     "role": "UI/UX Designer",
-    "period": { "en": "JAN — APR 2023", "id": "JAN — APR 2023" },
+    "period": { "en": "Jan to Apr 2023", "id": "Jan sampai Apr 2023" },
     "current": false,
     "points": [
       { "en": "Designed the company website UI in Figma, translating the startup's branding into wireframes and a functional layout.", "id": "Mendesain UI website perusahaan di Figma, menerjemahkan branding startup menjadi wireframe dan layout yang fungsional." }

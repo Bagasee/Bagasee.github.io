@@ -1,35 +1,31 @@
-import { accentOf, education, ui } from '../lib/content'
+import { education, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { Reveal } from './ui/Reveal'
 
+/** Three plain rows under the toolkit: year · institution · what it was. */
 export function Education() {
   const { pick } = useT()
+  if (education.length === 0) return null
   return (
-    <section id="education" aria-labelledby="education-title" className="border-t border-ol bg-lo">
-      <div className="container-x py-16 md:py-24">
-        <Reveal>
-          <div className="eyebrow">{pick(ui.sections.education.eyebrow)}</div>
-          <h2 id="education-title" className="sr-only">
-            {pick(ui.sections.education.title)}
-          </h2>
-        </Reveal>
-        <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {education.map((item, i) => {
-            const color = accentOf(item.accent)
-            return (
-              <Reveal as="li" key={item.title} delay={i * 0.06}>
-                <div style={{ borderTop: `2px solid ${color}` }} className="py-6">
-                  <div className="mono text-xs uppercase" style={{ color }}>
-                    {pick(item.period)}
-                  </div>
-                  <h3 className="mt-2.5 font-display text-xl font-semibold">{item.title}</h3>
-                  <p className="mt-1.5 mb-0 text-[15px] leading-6 text-var">{pick(item.desc)}</p>
-                </div>
-              </Reveal>
-            )
-          })}
+    <div className="mt-16 grid grid-cols-1 gap-x-6 gap-y-6 lg:grid-cols-12">
+      <Reveal className="lg:col-span-4">
+        <h3 id="education-title" className="t-h3 m-0">
+          {pick(ui.sections.education.title)}
+        </h3>
+      </Reveal>
+      <Reveal className="lg:col-span-8">
+        <ul aria-labelledby="education-title" className="m-0 list-none border-t border-line p-0">
+          {education.map((item) => (
+            <li key={item.title} className="grid grid-cols-1 gap-x-6 gap-y-1 border-b border-line py-4 sm:grid-cols-[11rem_1fr]">
+              <span className="t-meta pt-0.5 text-text-3">{pick(item.period)}</span>
+              <span>
+                <span className="t-ui block font-semibold text-text">{item.title}</span>
+                <span className="t-body block text-text-2">{pick(item.desc)}</span>
+              </span>
+            </li>
+          ))}
         </ul>
-      </div>
-    </section>
+      </Reveal>
+    </div>
   )
 }

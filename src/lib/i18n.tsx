@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { Lang, Localized } from './content'
+import { isPlaceholder, type Lang, type Localized } from './content'
 import { pickLang } from './pick'
 
 const STORAGE_KEY = 'lang'
@@ -19,6 +19,8 @@ interface LanguageContextValue {
   lang: Lang
   setLang: (lang: Lang) => void
   pick: <T = string>(field: Localized<T> | undefined | null) => T
+  /** pick, but returns null for empty and [placeholder] values (DESIGN.md 12) */
+  real: (field: Localized | undefined | null) => string | null
   /** pick + simple `{name}` interpolation */
   fmt: (field: Localized | undefined, vars: Record<string, string | number>) => string
 }
@@ -45,7 +47,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const pick = <T,>(field: Localized<T> | undefined | null) => pickLang<T>(field, lang)
     const fmt = (field: Localized | undefined, vars: Record<string, string | number>) =>
       pickLang<string>(field, lang).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''))
-    return { lang, setLang, pick, fmt }
+    const real = (field: Localized | undefined | null) => {
+      const value = pickLang<string>(field, lang)
+      return isPlaceholder(value) ? null : value
+    }
+    return { lang, setLang, pick, real, fmt }
   }, [lang, setLang])
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>

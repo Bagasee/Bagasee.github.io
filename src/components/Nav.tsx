@@ -1,33 +1,42 @@
-import { Download, Menu, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { profile, ui } from '../lib/content'
+import { profile, ui, usableUrl } from '../lib/content'
+import { useActiveSection, useScrolled } from '../lib/hooks'
 import { useT } from '../lib/i18n'
 import { useTheme } from '../lib/theme'
+import { MoonIcon, SunIcon } from './ui/Icons'
 
 const links = [
-  { href: '#work', label: ui.nav.work },
-  { href: '#experience', label: ui.nav.experience },
-  { href: '#toolkit', label: ui.nav.toolkit },
-  { href: '#contact', label: ui.nav.contact },
+  { id: 'work', label: ui.nav.work },
+  { id: 'experience', label: ui.nav.experience },
+  { id: 'toolkit', label: ui.nav.toolkit },
+  { id: 'contact', label: ui.nav.contact },
 ] as const
+
+const sectionIds = links.map((l) => l.id)
 
 export function LanguageToggle() {
   const { lang, setLang, pick } = useT()
   return (
-    <div role="group" aria-label={pick(ui.nav.language)} className="flex rounded-lg border border-ol bg-low p-[3px]">
-      {(['en', 'id'] as const).map((code) => (
-        <button
-          key={code}
-          type="button"
-          lang={code}
-          aria-pressed={lang === code}
-          onClick={() => setLang(code)}
-          className={`mono cursor-pointer rounded-md px-2.5 py-1.5 text-xs leading-4 uppercase transition-colors ${
-            lang === code ? 'seg-on' : 'text-var hover:text-on'
-          }`}
-        >
-          {code}
-        </button>
+    <div role="group" aria-label={pick(ui.nav.language)} className="t-ui flex items-center">
+      {(['en', 'id'] as const).map((code, i) => (
+        <span key={code} className="flex items-center">
+          {i > 0 && (
+            <span aria-hidden="true" className="text-text-3">
+              /
+            </span>
+          )}
+          <button
+            type="button"
+            lang={code}
+            aria-pressed={lang === code}
+            onClick={() => setLang(code)}
+            className="hit group min-w-11 justify-center px-1.5"
+          >
+            <span className={`quiet-link ${lang === code ? '' : 'text-text-3 group-hover:text-text'}`} data-on={lang === code}>
+              {code.toUpperCase()}
+            </span>
+          </button>
+        </span>
       ))}
     </div>
   )
@@ -38,25 +47,25 @@ export function ThemeToggle() {
   const { pick } = useT()
   const isDark = theme === 'dark'
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={pick(isDark ? ui.nav.themeToLight : ui.nav.themeToDark)}
-      className="btn flex size-10 cursor-pointer items-center justify-center rounded-lg border border-ol bg-low text-acc"
-    >
-      {isDark ? <Sun size={18} strokeWidth={1.8} aria-hidden /> : <Moon size={18} strokeWidth={1.8} aria-hidden />}
+    <button type="button" onClick={toggle} aria-label={pick(isDark ? ui.nav.themeToLight : ui.nav.themeToDark)} className="icon-btn">
+      {isDark ? <SunIcon /> : <MoonIcon />}
     </button>
   )
 }
 
-export function Logo() {
+export function Logo({ href = '#top' }: { href?: string }) {
   const { pick } = useT()
   return (
-    <a href="#top" aria-label={pick(ui.nav.home)} className="flex items-center gap-2.5 font-display text-lg font-semibold text-on">
-      <span aria-hidden className="logo-mark mono flex size-8 items-center justify-center rounded-[9px] text-[13px] font-bold">
-        B/
+    // Name comes from content (sr-only text that starts with the visible name),
+    // so it always contains what sighted voice-control users see.
+    <a href={href} className="flex min-h-11 min-w-11 items-center gap-3">
+      <span className="sr-only">{pick(ui.nav.home)}</span>
+      <span aria-hidden="true" className="font-display text-[26px] leading-none font-semibold tracking-[-0.02em] text-text">
+        B<span className="text-accent">.</span>
       </span>
-      <span aria-hidden className="hidden whitespace-nowrap min-[400px]:inline">{profile.shortName}</span>
+      <span aria-hidden="true" className="t-ui hidden whitespace-nowrap text-text sm:inline">
+        {profile.name}
+      </span>
     </a>
   )
 }
@@ -64,10 +73,13 @@ export function Logo() {
 export function Nav() {
   const { pick } = useT()
   const [open, setOpen] = useState(false)
-  const drawerRef = useRef<HTMLDivElement>(null)
+  const sheetRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const active = useActiveSection(sectionIds)
+  const scrolled = useScrolled(8)
+  const cv = usableUrl(profile.contact.cv)
 
-  // Close the drawer on Escape, on resize to desktop, and move focus into it when opened.
+  // Sheet: Escape closes and returns focus; widening to desktop closes; focus moves in on open.
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
@@ -76,11 +88,11 @@ export function Nav() {
         buttonRef.current?.focus()
       }
     }
-    const mql = window.matchMedia('(min-width: 821px)')
+    const mql = window.matchMedia('(min-width: 1024px)')
     const onChange = () => mql.matches && setOpen(false)
     document.addEventListener('keydown', onKey)
     mql.addEventListener('change', onChange)
-    drawerRef.current?.querySelector<HTMLElement>('a')?.focus()
+    sheetRef.current?.querySelector<HTMLElement>('a')?.focus()
     return () => {
       document.removeEventListener('keydown', onKey)
       mql.removeEventListener('change', onChange)
@@ -88,74 +100,64 @@ export function Nav() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-30 border-b border-ol bg-[color-mix(in_srgb,var(--bg)_78%,transparent)] backdrop-blur-[14px] backdrop-saturate-[1.4]">
-      <a href="#main" className="sr-only-focusable absolute left-4 top-3 z-50 rounded-lg bg-on px-4 py-2 text-sm font-semibold text-bg">
+    <header className="nav-bar sticky top-0 z-30" data-scrolled={scrolled || open}>
+      <a href="#main" className="sr-only-focusable t-ui absolute top-2 left-4 z-50 rounded-md bg-text px-4 py-3 text-bg">
         {pick(ui.meta.skip)}
       </a>
-      <div className="container-x flex h-16 items-center justify-between gap-4">
+      <div className="container-x flex h-[60px] items-center justify-between gap-4">
         <Logo />
 
-        <nav aria-label={pick(ui.nav.label)} className="hidden gap-8 text-sm font-semibold md:flex">
+        <nav aria-label={pick(ui.nav.label)} className="t-ui hidden items-center gap-7 lg:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="lnk text-var">
-              {pick(l.label)}
+            <a key={l.id} href={`#${l.id}`} className="hit" aria-current={active === l.id ? 'true' : undefined}>
+              <span className="quiet-link" data-on={active === l.id}>
+                {pick(l.label)}
+              </span>
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <LanguageToggle />
           <ThemeToggle />
-          <a
-            href={profile.contact.cv}
-            target="_blank"
-            rel="noopener"
-            className="btn hidden items-center gap-2 rounded-lg bg-on px-4 py-2.5 text-sm font-semibold text-bg md:flex"
-          >
-            <Download size={16} strokeWidth={2} aria-hidden />
-            {pick(ui.nav.resume)}
-          </a>
+          {cv && (
+            <a href={cv} className="btn btn-secondary hidden lg:inline-flex" style={{ paddingBlock: 8, minHeight: 40 }}>
+              {pick(ui.nav.resume)}
+            </a>
+          )}
           <button
             ref={buttonRef}
             type="button"
-            className="btn flex size-10 cursor-pointer items-center justify-center rounded-lg border border-ol bg-low text-on md:hidden"
+            className="btn btn-secondary ml-1 lg:hidden"
+            style={{ paddingInline: 14 }}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={pick(open ? ui.nav.menuClose : ui.nav.menuOpen)}
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <X size={18} strokeWidth={1.8} aria-hidden /> : <Menu size={18} strokeWidth={1.8} aria-hidden />}
+            {pick(open ? ui.nav.menuClose : ui.nav.menu)}
           </button>
         </div>
       </div>
 
-      <div
-        id="mobile-menu"
-        ref={drawerRef}
-        hidden={!open}
-        className="absolute inset-x-0 top-full border-t border-b border-ol bg-bg shadow-[0_24px_48px_-24px_var(--sh)] md:hidden"
-      >
-        <nav aria-label={pick(ui.nav.label)} className="container-x flex flex-col py-3">
+      <div id="mobile-menu" ref={sheetRef} hidden={!open} className="absolute inset-x-0 top-full border-b border-line bg-bg lg:hidden">
+        <nav aria-label={pick(ui.nav.label)} className="container-x flex flex-col pt-2 pb-5">
           {links.map((l) => (
             <a
-              key={l.href}
-              href={l.href}
+              key={l.id}
+              href={`#${l.id}`}
               onClick={() => setOpen(false)}
-              className="lnk border-b border-ol py-3.5 font-display text-lg font-semibold text-on last:border-b-0"
+              aria-current={active === l.id ? 'true' : undefined}
+              className="t-h3 flex min-h-14 items-center gap-3 border-b border-line text-text last:border-b-0"
             >
+              {active === l.id && <span aria-hidden="true" className="tick" />}
               {pick(l.label)}
             </a>
           ))}
-          <a
-            href={profile.contact.cv}
-            target="_blank"
-            rel="noopener"
-            onClick={() => setOpen(false)}
-            className="btn mt-3 mb-2 flex items-center justify-center gap-2 rounded-lg bg-on px-4 py-3 text-sm font-semibold text-bg"
-          >
-            <Download size={16} strokeWidth={2} aria-hidden />
-            {pick(ui.nav.resume)}
-          </a>
+          {cv && (
+            <a href={cv} onClick={() => setOpen(false)} className="btn btn-secondary mt-4">
+              {pick(ui.nav.resume)}
+            </a>
+          )}
         </nav>
       </div>
     </header>

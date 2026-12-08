@@ -1,28 +1,44 @@
-import { motion, useReducedMotion } from 'motion/react'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 interface RevealProps {
   children: ReactNode
   className?: string
-  delay?: number
-  as?: 'div' | 'li' | 'article'
+  as?: 'div' | 'li' | 'article' | 'figure'
+  /** 'rise' marks a new section; 'lift' is reserved for the flagship screenshot. */
+  variant?: 'rise' | 'lift'
 }
 
-/** Fade + rise once when the element scrolls into view. */
-export function Reveal({ children, className, delay = 0, as = 'div' }: RevealProps) {
-  const reduce = useReducedMotion()
-  const Tag = motion[as]
-  if (reduce) {
-    const Plain = as
-    return <Plain className={className}>{children}</Plain>
-  }
+/**
+ * Plays once when the element enters the viewport (DESIGN.md 10).
+ * The motion itself lives in CSS (.reveal), so prefers-reduced-motion
+ * shows everything at once without any script involvement.
+ */
+export function Reveal({ children, className = '', as: Tag = 'div', variant = 'rise' }: RevealProps) {
+  const ref = useRef<HTMLElement>(null)
+  const [shown, setShown] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true)
+          io.disconnect()
+        }
+      },
+      { threshold: 0.15 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   return (
     <Tag
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, ease: [0.2, 0, 0, 1], delay }}
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ref={ref as any}
+      className={`reveal reveal-${variant} ${className}`}
+      data-shown={shown}
     >
       {children}
     </Tag>
