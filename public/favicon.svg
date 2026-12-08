@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#12100E"/>
-  <text x="27" y="46" text-anchor="middle" font-family="'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="600" fill="#F2ECE6">B</text>
-  <rect x="43" y="40" width="7" height="7" rx="1" fill="#FFA54A"/>
+  <rect width="64" height="64" rx="14" fill="#0D0B0A"/>
+  <text x="25" y="45" text-anchor="middle" font-family="'Archivo Variable', ui-sans-serif, system-ui, sans-serif" font-size="38" font-weight="800" fill="#F2ECE6">B</text>
+  <path d="M41 46 50 17" stroke="#FFA54A" stroke-width="5" stroke-linecap="round"/>
 </svg>

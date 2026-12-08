@@ -6,7 +6,7 @@
     <title>Page not found · Bagas Setya Nugraha</title>
     <meta name="description" content="Bagas Setya Nugraha is a full-stack web developer in South Tangerang, Indonesia, building company websites, a test-drive booking CRM and data dashboards for a Ford and Baic dealer group." />
     <meta name="author" content="Bagas Setya Nugraha" />
-    <meta name="theme-color" content="#12100E" />
+    <meta name="theme-color" content="#0D0B0A" />
     <meta name="color-scheme" content="dark light" />
     <meta name="robots" content="noindex" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -35,7 +35,7 @@
         try {
           var t = localStorage.getItem('theme')
           if (t === 'light' || t === 'dark') { d.classList.remove('dark', 'light'); d.classList.add(t) }
-          if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F7F3EE')
+          if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F5F1EC')
           var l = localStorage.getItem('lang')
           if (l !== 'en' && l !== 'id') l = (navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en'
           d.lang = l
