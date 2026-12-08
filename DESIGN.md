@@ -14,7 +14,7 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 3
 
 ## 1. Design Read
 
-> Reading this as: personal portfolio of a full-stack web developer for tech recruiters and engineering leads, in a modern, futuristic but restrained "glass instrument panel" language with one warm amber signal color, dial ENERGY 2 / RHYTHM 2 / MOTION 3.
+> Reading this as: personal portfolio of a software engineer for tech recruiters and engineering leads, in a modern, futuristic but restrained "glass instrument panel" language with one warm amber signal color, dial ENERGY 2 / RHYTHM 2 / MOTION 3.
 
 | Dial | Nilai | Artinya |
 |---|---|---|
@@ -151,9 +151,9 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 ## 7. Komposisi per section
 
 ### 7.1 Hero (direvisi 2026-12-08 atas permintaan pemilik: lebih umum, lebih sederhana, satu layar)
-- **Satu layar penuh**: tinggi minimal `100svh - 72px` (navbar mengambang), konten di tengah secara vertikal. Ukuran H1 (`.t-hero`) mengikuti lebar **dan** tinggi layar: `clamp(34px, min(5.4vw, 8.2svh), 76px)`, sehingga tombol tetap terlihat di layar 1280×720 sampai 1920×1080 dan ponsel 375×812.
-- Grid dua kolom: kiri konten, kanan potret lebar 260 sampai 340px, sejajar tengah.
-- Kiri: status (titik hijau statis), H1 umum berbasis peran ("Full-stack developer, from database to interface.") dengan frasa kunci bergradasi amber, paragraf intro (siapa, apa yang sudah dibangun, apa yang dicari), satu baris stack (Plex Mono, `Works with PHP / TypeScript / ...`, dari `profile.stack`), tombol utama + tombol sekunder.
+- **Satu layar penuh**: tinggi minimal `100svh - 72px` (navbar mengambang), konten di tengah secara vertikal. Ukuran H1 (`.t-hero`) mengikuti lebar **dan** tinggi layar: `clamp(30px, min(4.8vw, 8.2svh), 68px)`, cukup kecil agar "Software engineer." muat satu baris di desktop dan ponsel 375px, sehingga tombol tetap terlihat di layar 1280×720 sampai 1920×1080 dan ponsel 375×812.
+- Grid dua kolom: kiri konten, kanan potret lebar 240 sampai 300px, sejajar tengah.
+- Kiri: status (titik hijau statis), H1 umum berbasis peran ("Software engineer. I build, ship and maintain.") dengan frasa kunci bergradasi amber, paragraf intro (siapa, latar belakang, cara kerja), satu baris stack (Plex Mono, `Works with PHP / TypeScript / ...`, dari `profile.stack`), tombol utama + tombol sekunder.
 - Panjang headline EN dan ID sengaja dibuat hampir sama agar jumlah barisnya sama di kedua bahasa.
 - Kanan: **potret sederhana**: foto 4:5 dalam bingkai radius 24px dengan border tipis, tanpa kaca dan tanpa tilt. Di bawahnya: garis amber 24px, nama (Archivo 112%), peran, lalu `Kota · HH:MM WIB` (jam real-time, zona `Asia/Jakarta`).
 - Mobile (< 860px): potret besar disembunyikan; identitas tampil sebagai satu baris ringkas di atas (foto 56px + nama + kota/jam).
@@ -192,7 +192,7 @@ Daftar baris (bukan kartu) di bawah Selected work: nomor · nama · satu kalimat
 
 ### 7.7 Contact
 - Panel radius 28px berlatar `--surface-2` dengan dua cahaya radial amber (kanan atas dan kiri bawah).
-- Kiri: label `04 / Contact`, H2 "Hiring a full-stack developer?", satu kalimat.
+- Kiri: label `04 / Contact`, H2 "Hiring a software engineer?", satu kalimat.
 - Kanan: kotak kaca berisi tombol email terang (klik untuk menyalin, label berubah "Copied ✓" selama 1.8 detik) dan tiga tombol: GitHub ↗, LinkedIn ↗, Resume.
 
 ### 7.8 Footer
@@ -245,7 +245,7 @@ Sama seperti sebelumnya: kalimat pendek, konkret, orang pertama, tanpa em dash, 
 | Work | Systems in real use | Sistem yang benar-benar dipakai |
 | Experience | Where I've shipped | Tempat saya berkarya |
 | Toolkit | What I work with | Yang saya pakai |
-| Contact | Hiring a full-stack developer? | Sedang mencari full-stack developer? |
+| Contact | Hiring a software engineer? | Sedang mencari software engineer? |
 
 ---
 

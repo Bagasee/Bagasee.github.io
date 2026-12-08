@@ -96,8 +96,10 @@ export function Hero() {
   const stack = (profile.stack ?? []).filter((s) => !isPlaceholder(s))
   const email = isPlaceholder(profile.contact.email) ? null : profile.contact.email
   // Punctuation right after the key phrase ("." or ",") stays on its line instead of wrapping alone
-  const glued = headline.highlight && !/^\s/.test(headline.after) ? (headline.after.match(/^\S+/)?.[0] ?? '') : ''
-  const rest = headline.after.slice(glued.length)
+  // The CMS may save an empty "after" as null
+  const after = headline.after ?? ''
+  const glued = headline.highlight && !/^\s/.test(after) ? (after.match(/^\S+/)?.[0] ?? '') : ''
+  const rest = after.slice(glued.length)
   let i = 0
   const step = () => at(0.05 + 0.05 * i++)
 
@@ -105,7 +107,7 @@ export function Hero() {
     <>
       <section
         aria-labelledby="hero-title"
-        className="hero-screen container-x grid grid-cols-1 content-center gap-12 py-6 d:grid-cols-[minmax(0,1fr)_minmax(260px,340px)] d:items-center d:gap-16 d:py-12"
+        className="hero-screen container-x grid grid-cols-1 content-center gap-12 py-6 d:grid-cols-[minmax(0,1fr)_minmax(240px,300px)] d:items-center d:gap-16 d:py-12"
       >
         <div>
           <IdentityRow />

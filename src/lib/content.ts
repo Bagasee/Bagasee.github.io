@@ -24,7 +24,7 @@ export interface Fact {
 export interface Headline {
   before: string
   highlight: string
-  after: string
+  after?: string | null
 }
 
 export interface Profile {

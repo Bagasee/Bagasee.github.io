@@ -2,30 +2,30 @@
   "name": "Bagas Setya Nugraha",
   "shortName": "Bagas Setya",
   "role": {
-    "en": "Full-Stack Web Developer",
-    "id": "Full-Stack Web Developer"
+    "en": "Software Engineer",
+    "id": "Software Engineer"
   },
   "location": "South Tangerang, Indonesia",
   "status": {
-    "en": "Open to full-stack roles",
-    "id": "Terbuka untuk posisi full-stack"
+    "en": "Open to software engineering roles",
+    "id": "Terbuka untuk posisi software engineer"
   },
   "photo": "/uploads/bagas-profile.webp",
   "headline": {
     "en": {
-      "before": "Full-stack developer, ",
-      "highlight": "from database to interface",
-      "after": "."
+      "before": "Software engineer. ",
+      "highlight": "I build, ship and maintain.",
+      "after": ""
     },
     "id": {
-      "before": "Full-stack developer, ",
-      "highlight": "dari database hingga tampilan",
-      "after": "."
+      "before": "Software engineer. ",
+      "highlight": "Saya membangun, merilis, dan merawat.",
+      "after": ""
     }
   },
   "intro": {
-    "en": "I'm Bagas, based in South Tangerang. I've built company websites, a test-drive booking CRM and internal data tools, and I'm looking for a team where I can own features end to end.",
-    "id": "Saya Bagas, tinggal di Tangerang Selatan. Saya sudah membangun website perusahaan, CRM booking test drive, dan tool data internal, dan sedang mencari tim tempat saya bisa memegang fitur dari awal sampai akhir."
+    "en": "I'm Bagas. I studied Informatics Engineering and have since worked on web apps, databases, servers and mobile apps. I like understanding a problem fully before writing code, then building the simplest solution that solves it well.",
+    "id": "Saya Bagas. Saya belajar Teknik Informatika dan sejak itu mengerjakan aplikasi web, database, server, hingga aplikasi mobile. Saya suka memahami masalah secara utuh sebelum menulis kode, lalu membangun solusi paling sederhana yang menyelesaikannya dengan baik."
   },
   "stack": ["PHP", "TypeScript", "JavaScript", "Java", "MySQL", "Linux"],
   "metrics": [
@@ -97,8 +97,8 @@
   ],
   "contact": {
     "title": {
-      "en": "Hiring a full-stack developer?",
-      "id": "Sedang mencari full-stack developer?"
+      "en": "Hiring a software engineer?",
+      "id": "Sedang mencari software engineer?"
     },
     "text": {
       "en": "Email is the fastest way to reach me.",

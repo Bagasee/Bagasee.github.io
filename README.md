@@ -1,6 +1,6 @@
 # bagasee.github.io
 
-Portfolio of **Bagas Setya Nugraha**, full-stack web developer: https://bagasee.github.io
+Portfolio of **Bagas Setya Nugraha**, software engineer: https://bagasee.github.io
 
 Built with Vite, React, TypeScript, Tailwind CSS v4 and Lenis. It is a static site with no backend or database: the home page, plus `/work` and one case study page per project at `/work/<slug>`, which are prerendered to plain HTML at build time. All text lives in `content/`, in English and Bahasa Indonesia.
 
