@@ -42,10 +42,10 @@ stack:
   - CSS
   - CKEditor
   - Swiper
-cover: /uploads/projects/baic-dealers/product.webp
+cover: /uploads/projects/baic-dealers/home-models.webp
 cover_caption:
-  en: "The BJ40 Plus page, with Forest Green picked and the photos for that colour below. Local copy, December 2026."
-  id: "Halaman BJ40 Plus, dengan warna Forest Green dipilih dan foto untuk warna itu di bawahnya. Salinan lokal, Desember 2026."
+  en: "Explore your Baic on the home page, with the BJ40 Plus tab open. Local copy, December 2026."
+  id: "Explore your Baic di beranda, dengan tab BJ40 Plus terbuka. Salinan lokal, Desember 2026."
 
 # ===== Display =====
 hidden: false
@@ -141,13 +141,6 @@ gallery:
     caption:
       en: "The top of the home page: a full-width banner slider, with shortcuts to WhatsApp, dealer locations, test drive and service on every page."
       id: "Bagian atas beranda: slider banner selebar layar, dengan pintasan ke WhatsApp, lokasi dealer, test drive, dan servis di setiap halaman."
-  - image: /uploads/projects/baic-dealers/home-models.webp
-    group:
-      en: "Home page"
-      id: "Beranda"
-    caption:
-      en: "Explore your Baic: a tab per model, BJ40 Plus, X55 II and BJ30."
-      id: "Explore your Baic: tab untuk setiap model, BJ40 Plus, X55 II, dan BJ30."
   - image: /uploads/projects/baic-dealers/home-news.webp
     group:
       en: "Home page"
@@ -169,6 +162,13 @@ gallery:
     caption:
       en: "Dealer locations with Google Maps embeds, then the footer with the head office contact and site links."
       id: "Lokasi dealer dengan peta Google Maps, lalu footer berisi kontak kantor pusat dan tautan halaman."
+  - image: /uploads/projects/baic-dealers/product.webp
+    group:
+      en: "Model pages"
+      id: "Halaman model"
+    caption:
+      en: "The BJ40 Plus page, with Forest Green picked and the photos for that colour below."
+      id: "Halaman BJ40 Plus, dengan warna Forest Green dipilih dan foto untuk warna itu di bawahnya."
   - image: /uploads/projects/baic-dealers/video.webp
     group:
       en: "Model pages"
