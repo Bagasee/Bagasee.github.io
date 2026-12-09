@@ -11,6 +11,10 @@
 # and the test-drive form, empty. The owner chose the Raptor; it has no specification rows in the
 # local database, so the highlights stand in for the specification table. No admin page,
 # test-drive or contact data is shown.
+# A second set was taken the same day for the grouped gallery: the home page section by section,
+# one model page, News & Event, one article, the gallery and one album, dealers, contact and the
+# TOM Dealers Group page. Ford home: the model-tabs section is left out because its panel image
+# file is missing from the local copy.
 
 # ===== Identity =====
 slug: ford-dealers
@@ -137,16 +141,109 @@ improvements:
   en: ""
   id: ""
 gallery:
-  - image: /uploads/projects/ford-dealers/home.webp
+  - image: /uploads/projects/ford-dealers/home-hero.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
     caption:
-      en: The home page, with a banner slider and shortcuts to WhatsApp, dealer locations, test drive and service.
-      id: Beranda, dengan slider banner dan pintasan ke WhatsApp, lokasi dealer, test drive, dan servis.
+      en: "The top of the home page: a banner slider, with shortcuts to WhatsApp, dealer locations, test drive and service on every page."
+      id: "Bagian atas beranda: slider banner, dengan pintasan ke WhatsApp, lokasi dealer, test drive, dan servis di setiap halaman."
+  - image: /uploads/projects/ford-dealers/home-testdrive.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "The test-drive form on the home page, so a visitor can book without leaving it."
+      id: "Form test drive di beranda, supaya pengunjung bisa memesan tanpa pindah halaman."
+  - image: /uploads/projects/ford-dealers/home-news.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "Latest news and events, with the newest story in a slider and the next ones below it."
+      id: "Berita dan event terbaru, dengan berita terbaru di slider dan berita berikutnya di bawahnya."
+  - image: /uploads/projects/ford-dealers/home-dealers.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "Dealer locations, each with a Google Maps embed, a photo and a directions button."
+      id: "Lokasi dealer, masing-masing dengan peta Google Maps, foto, dan tombol petunjuk arah."
+  - image: /uploads/projects/ford-dealers/home-footer.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "The footer, with the head office contact, site links and social media."
+      id: "Footer, berisi kontak kantor pusat, tautan halaman, dan media sosial."
   - image: /uploads/projects/ford-dealers/highlights.webp
+    group:
+      en: "Model pages"
+      id: "Halaman model"
     caption:
-      en: Ranger Raptor highlights, grouped into Design, Interior, Performance and Technology, all managed in the admin panel.
-      id: Highlight Ranger Raptor, dikelompokkan ke Design, Interior, Performance, dan Technology, semuanya diatur di panel admin.
+      en: "Ranger Raptor highlights, grouped into Design, Interior, Performance and Technology, all managed in the admin panel."
+      id: "Highlight Ranger Raptor, dikelompokkan ke Design, Interior, Performance, dan Technology, semuanya diatur di panel admin."
+  - image: /uploads/projects/ford-dealers/page-model.webp
+    group:
+      en: "Model pages"
+      id: "Halaman model"
+    caption:
+      en: "The Everest page: a button per variant above a slider of product banners."
+      id: "Halaman Everest: tombol untuk setiap varian di atas slider banner produk."
   - image: /uploads/projects/ford-dealers/test-drive.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
     caption:
-      en: The test-drive form, where a visitor picks a model, a dealer and a date.
-      id: Form test drive, tempat pengunjung memilih model, dealer, dan tanggal.
+      en: "The test-drive page, where a visitor picks a model, a dealer and a date."
+      id: "Halaman test drive, tempat pengunjung memilih model, dealer, dan tanggal."
+  - image: /uploads/projects/ford-dealers/page-news.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "News & Event, filtered by category: Community, Event, Industry and Product."
+      id: "News & Event, bisa difilter per kategori: Community, Event, Industry, dan Product."
+  - image: /uploads/projects/ford-dealers/page-article.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "A news article, with its photos in a slider under the title."
+      id: "Halaman berita, dengan foto-fotonya dalam slider di bawah judul."
+  - image: /uploads/projects/ford-dealers/page-gallery.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "The gallery, one album per catalogue."
+      id: "Halaman galeri, satu album untuk setiap katalog."
+  - image: /uploads/projects/ford-dealers/page-album.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "One album: the Ranger Raptor in orange, shown as a photo grid."
+      id: "Satu album: Ranger Raptor warna oranye, ditampilkan sebagai grid foto."
+  - image: /uploads/projects/ford-dealers/page-dealers.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "Dealers Info: address, phone, email and opening hours for each branch, then the maps."
+      id: "Dealers Info: alamat, telepon, email, dan jam buka tiap cabang, lalu petanya."
+  - image: /uploads/projects/ford-dealers/page-contact.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "The contact page: branch contacts and a message form."
+      id: "Halaman kontak: kontak tiap cabang dan form pesan."
+  - image: /uploads/projects/ford-dealers/page-group.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "About TOM Dealers Group, the company that runs both the Ford and the Baic dealers."
+      id: "Tentang TOM Dealers Group, perusahaan yang menaungi dealer Ford dan Baic."
 ---

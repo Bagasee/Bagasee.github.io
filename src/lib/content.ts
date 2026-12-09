@@ -129,7 +129,8 @@ export interface Project {
   challenges?: { challenge: Localized; solution: Localized }[]
   results?: { value?: string; text: Localized }[]
   improvements?: Localized
-  gallery?: { image: string; caption?: Localized }[]
+  /** group: optional heading the image is filed under, e.g. "Home page"; images with the same group sit together. */
+  gallery?: { image: string; caption?: Localized; group?: Localized }[]
 }
 
 export interface SkillGroup {

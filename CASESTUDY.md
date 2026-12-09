@@ -120,6 +120,7 @@ improvements: { en: "", id: "" }     # 06: opsional
 gallery:                             # 07: opsional
   - image: ""
     caption: { en: "", id: "" }
+    group: { en: "", id: "" }      # opsional: judul kelompok, mis. Home page / Beranda
 ---
 ```
 
@@ -159,7 +160,7 @@ Mengikuti mockup `reference-casestudy.dc.html` dan token `DESIGN.md` v2:
    - 04 Challenges: panel kaca berisi baris dua kolom "Challenge" | "Solution".
    - 05 Results: kartu kaca dengan angka amber besar (kalau ada `value`) + teks.
    - 06 Next time: paragraf.
-   - 07 Gallery: grid 3 kolom gambar 4:3; klik membuka lightbox (dialog yang bisa ditutup dengan Escape, fokus kembali ke gambar).
+   - 07 Gallery: grid 3 kolom gambar 16:9, dipotong dari atas. Gambar dengan `group` yang sama tampil bersama di bawah judul kecil, urut sesuai kemunculan pertama (judul baru muncul kalau ada lebih dari satu grup). Klik membuka lightbox dengan tombol Sebelumnya/Berikutnya dan panah kiri/kanan untuk semua gambar, ditutup dengan Escape, fokus kembali ke gambar.
 8. **Kartu "Next case study"** ke proyek `case_study: true` berikutnya menurut `order` (berputar ke awal).
 9. Footer sama dengan beranda.
 

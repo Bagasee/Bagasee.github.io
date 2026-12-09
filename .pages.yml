@@ -230,6 +230,7 @@ content:
         fields:
           - { name: image, label: Image, type: image, options: { path: public/uploads/projects } }
           - { name: caption, label: Caption, component: i18nString }
+          - { name: group, label: Group heading, component: i18nString, description: 'Optional, e.g. "Home page" / "Beranda", "Other pages" / "Halaman lain", "Admin panel" / "Panel admin". Images with the same group are shown together under it.' }
       # ===== Home preview (only the merge engine uses the diagram) =====
       - name: panel
         label: Home preview frame

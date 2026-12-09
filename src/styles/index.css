@@ -855,6 +855,7 @@
       0 50px 120px -40px color-mix(in srgb, var(--accent-fill) calc(35% * var(--orb)), transparent);
   }
   .lightbox {
+    margin: auto;
     max-width: min(1100px, 100vw - 32px);
     padding: 16px;
     border: 1px solid var(--glass-border);
