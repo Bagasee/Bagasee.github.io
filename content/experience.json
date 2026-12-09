@@ -19,7 +19,7 @@
       { "icon": "wordpress", "label": "WordPress" },
       { "icon": "mysql", "label": "MySQL" }
     ],
-    "projects": ["ford-baic-crm", "tom-dealers-group"]
+    "projects": ["ford-dealers", "baic-dealers", "tom-dealers-group"]
   },
   {
     "company": "Infomedia Nusantara",

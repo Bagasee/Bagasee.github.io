@@ -49,7 +49,7 @@ cover_caption:
 hidden: false
 featured: false
 case_study: true
-order: 6
+order: 7
 status: coming-soon
 links:
   live: ""

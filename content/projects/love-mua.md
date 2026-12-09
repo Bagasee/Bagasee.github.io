@@ -48,7 +48,7 @@ cover_caption:
 hidden: false
 featured: false
 case_study: true
-order: 7
+order: 8
 status: coming-soon
 links:
   live: ""
