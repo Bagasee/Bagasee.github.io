@@ -11,6 +11,8 @@
 # page (hero, then the category section), the Unisex catalogue and the help page. The contact details
 # on the help page are the store's placeholders, not a person's. Product detail, cart, checkout and
 # order pages need a sign-in and were not captured.
+# The cover was retaken on 2026-12-09 at the owner's request: All Products, scrolled to the rows
+# whose product photos exist in the local copy (most products there have no photo file).
 
 # ===== Identity =====
 slug: nikestreetair
@@ -40,10 +42,10 @@ stack:
   - JavaScript
   - CSS
   - Chart.js
-cover: /uploads/projects/nikestreetair/home.webp
+cover: /uploads/projects/nikestreetair/catalog-all.webp
 cover_caption:
-  en: "The store's home page, local copy, December 2026. A client project, not affiliated with Nike."
-  id: "Beranda toko, salinan lokal, Desember 2026. Proyek klien, tidak berafiliasi dengan Nike."
+  en: "The All Products catalogue, with gender, category and price filters beside the shoe grid. Local copy, December 2026. A client project, not affiliated with Nike."
+  id: "Katalog All Products, dengan filter gender, kategori, dan harga di samping grid sepatu. Salinan lokal, Desember 2026. Proyek klien, tidak berafiliasi dengan Nike."
 
 # ===== Display =====
 hidden: false
@@ -132,6 +134,10 @@ improvements:
   en: ""
   id: ""
 gallery:
+  - image: /uploads/projects/nikestreetair/home.webp
+    caption:
+      en: The home page, with the banner at the top.
+      id: Beranda, dengan banner di bagian atas.
   - image: /uploads/projects/nikestreetair/categories.webp
     caption:
       en: Shop by gender, the first section under the home page banner.
