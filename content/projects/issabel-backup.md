@@ -26,7 +26,7 @@ cover: ""
 hidden: true
 featured: false
 case_study: false
-order: 10
+order: 11
 links:
   live: ""
   repo: ""
