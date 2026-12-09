@@ -83,6 +83,8 @@ export interface Panel {
   steps?: Localized[]
 }
 
+export type ProjectStatus = 'live' | 'demo' | 'internal'
+
 /**
  * One project = one file, content/projects/<slug>.md (YAML frontmatter only),
  * edited through the Projects collection in Pages CMS. Schema: CASESTUDY.md section 3.
@@ -107,9 +109,14 @@ export interface Project {
   hidden?: boolean
   case_study?: boolean
   order: number
-  links?: { live?: string; repo?: string }
-  /** Kept from the old format; not shown in the current design. */
-  status?: Localized
+  /** live: public site; demo: a working copy with sample content; internal: built but never released. Shown in the info strip. */
+  status?: ProjectStatus | ''
+  /** demo: a working copy of a project that has no public site; download: a file to download, such as an APK. */
+  links?: { live?: string; demo?: string; repo?: string; download?: string }
+  /** One line under the buttons, e.g. what the demo can and cannot do. */
+  demo_note?: Localized
+  /** Walkthrough video file under /uploads/projects/<slug>/ (MP4 or WebM), shown under the cover. */
+  video?: string
   /** Home page preview: architecture diagram for the merge engine. */
   panel?: Panel
   context_problem?: Localized

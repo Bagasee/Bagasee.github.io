@@ -164,12 +164,22 @@ content:
       - { name: featured, label: Featured on the home page, type: boolean }
       - { name: case_study, label: Has a case study page (/work/<slug>), type: boolean }
       - { name: order, label: Order, type: number, required: true, description: 'Lower numbers come first, on the home page and in /work.' }
+      - name: status
+        label: Status
+        type: select
+        description: 'Shown in the info strip of the case study. live = public site, demo = working copy with sample content, internal = built but not released. Leave empty to hide.'
+        options:
+          values: [live, demo, internal]
       - name: links
         label: Links
         type: object
         fields:
           - { name: live, label: Live site URL, type: string }
+          - { name: demo, label: Demo URL, type: string, description: 'A working copy for a project without a public site. Becomes the main button when there is no live URL.' }
           - { name: repo, label: Source code URL, type: string, description: 'Leave empty for a private repository.' }
+          - { name: download, label: Download URL, type: string, description: 'A file to download, such as an APK, under /uploads/projects/<slug>/ or a full URL.' }
+      - { name: demo_note, label: Demo note, component: i18nString, description: 'One line under the buttons, e.g. what the demo can and cannot do.' }
+      - { name: video, label: Walkthrough video (MP4 or WebM), type: file, options: { path: public/uploads/projects, extensions: [mp4, webm] }, description: 'Shown under the cover with play controls. Save under public/uploads/projects/<slug>/.' }
       # ===== Case study (an empty section is hidden, numbering follows) =====
       - { name: context_problem, label: '01 · Context & problem', component: i18nText, description: 'Before, who uses it, and the main problem.' }
       - name: features
@@ -220,8 +230,7 @@ content:
         fields:
           - { name: image, label: Image, type: image, options: { path: public/uploads/projects } }
           - { name: caption, label: Caption, component: i18nString }
-      # ===== Kept from the old format =====
-      - { name: status, label: Status (kept, not shown), component: i18nString }
+      # ===== Home preview (only the merge engine uses the diagram) =====
       - name: panel
         label: Home preview frame
         type: object
