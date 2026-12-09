@@ -10,6 +10,9 @@
 # the home page, the BJ40 Plus page (Forest Green picked, a frame of the model video, the Engine &
 # Drivetrain specifications) and the test-drive form, empty. No admin page, test-drive or contact
 # data is shown.
+# A second set was taken the same day for the grouped gallery: the home page section by section,
+# one model page, News & Event, one article, the gallery and one album, dealers, contact and the
+# TOM Dealers Group page.
 
 # ===== Identity =====
 slug: baic-dealers
@@ -131,20 +134,116 @@ improvements:
   en: ""
   id: ""
 gallery:
-  - image: /uploads/projects/baic-dealers/home.webp
+  - image: /uploads/projects/baic-dealers/home-hero.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
     caption:
-      en: The home page, with a full-width banner slider and shortcuts to WhatsApp, dealer locations, test drive and service.
-      id: Beranda, dengan slider banner selebar layar dan pintasan ke WhatsApp, lokasi dealer, test drive, dan servis.
+      en: "The top of the home page: a full-width banner slider, with shortcuts to WhatsApp, dealer locations, test drive and service on every page."
+      id: "Bagian atas beranda: slider banner selebar layar, dengan pintasan ke WhatsApp, lokasi dealer, test drive, dan servis di setiap halaman."
+  - image: /uploads/projects/baic-dealers/home-models.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "Explore your Baic: a tab per model, BJ40 Plus, X55 II and BJ30."
+      id: "Explore your Baic: tab untuk setiap model, BJ40 Plus, X55 II, dan BJ30."
+  - image: /uploads/projects/baic-dealers/home-news.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "Latest news and events, with the newest story in a slider and the next ones below it."
+      id: "Berita dan event terbaru, dengan berita terbaru di slider dan berita berikutnya di bawahnya."
+  - image: /uploads/projects/baic-dealers/home-testdrive.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "The test-drive form on the home page, so a visitor can book without leaving it."
+      id: "Form test drive di beranda, supaya pengunjung bisa memesan tanpa pindah halaman."
+  - image: /uploads/projects/baic-dealers/home-footer.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "Dealer locations with Google Maps embeds, then the footer with the head office contact and site links."
+      id: "Lokasi dealer dengan peta Google Maps, lalu footer berisi kontak kantor pusat dan tautan halaman."
   - image: /uploads/projects/baic-dealers/video.webp
+    group:
+      en: "Model pages"
+      id: "Halaman model"
     caption:
-      en: A frame of the BJ40 Plus video, which plays muted and on a loop on the model page.
-      id: Cuplikan video BJ40 Plus, yang diputar tanpa suara dan berulang di halaman model.
+      en: "A frame of the BJ40 Plus video, which plays muted and on a loop on the model page."
+      id: "Cuplikan video BJ40 Plus, yang diputar tanpa suara dan berulang di halaman model."
   - image: /uploads/projects/baic-dealers/specs.webp
+    group:
+      en: "Model pages"
+      id: "Halaman model"
     caption:
-      en: BJ40 Plus specifications, grouped by category and loaded from the database when a group opens.
-      id: Spesifikasi BJ40 Plus, dikelompokkan per kategori dan diambil dari database saat grupnya dibuka.
+      en: "BJ40 Plus specifications, grouped by category and loaded from the database when a group opens."
+      id: "Spesifikasi BJ40 Plus, dikelompokkan per kategori dan diambil dari database saat grupnya dibuka."
+  - image: /uploads/projects/baic-dealers/page-model.webp
+    group:
+      en: "Model pages"
+      id: "Halaman model"
+    caption:
+      en: "The BJ30 page: a tab per variant (4x2 and 4x4) above a slider of product banners."
+      id: "Halaman BJ30: tab untuk setiap varian (4x2 dan 4x4) di atas slider banner produk."
   - image: /uploads/projects/baic-dealers/test-drive.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
     caption:
-      en: The test-drive form, where a visitor picks a model, a dealer and a date.
-      id: Form test drive, tempat pengunjung memilih model, dealer, dan tanggal.
+      en: "The test-drive page, where a visitor picks a model, a dealer and a date."
+      id: "Halaman test drive, tempat pengunjung memilih model, dealer, dan tanggal."
+  - image: /uploads/projects/baic-dealers/page-news.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "News & Event, filtered by category: Community, Event, Industry and Product."
+      id: "News & Event, bisa difilter per kategori: Community, Event, Industry, dan Product."
+  - image: /uploads/projects/baic-dealers/page-article.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "A news article, with its photos in a slider under the title."
+      id: "Halaman berita, dengan foto-fotonya dalam slider di bawah judul."
+  - image: /uploads/projects/baic-dealers/page-gallery.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "The gallery, one album per model and colour, plus wallpapers."
+      id: "Halaman galeri, satu album untuk setiap model dan warna, ditambah wallpaper."
+  - image: /uploads/projects/baic-dealers/page-album.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "One album: the BJ40 Plus in red, with a description and a photo credit line."
+      id: "Satu album: BJ40 Plus warna merah, dengan deskripsi dan keterangan pemilik foto."
+  - image: /uploads/projects/baic-dealers/page-dealers.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "Dealer locations, filtered by branch, with the map and the address of each one."
+      id: "Lokasi dealer, bisa difilter per cabang, dengan peta dan alamat masing-masing."
+  - image: /uploads/projects/baic-dealers/page-contact.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "The contact page: head office and branch contacts, and a message form."
+      id: "Halaman kontak: kontak kantor pusat dan cabang, serta form pesan."
+  - image: /uploads/projects/baic-dealers/page-group.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "About TOM Dealers Group, the company that runs both the Ford and the Baic dealers."
+      id: "Tentang TOM Dealers Group, perusahaan yang menaungi dealer Ford dan Baic."
 ---

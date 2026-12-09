@@ -112,6 +112,9 @@
     "nextCase": { "en": "Next case study", "id": "Studi kasus berikutnya" },
     "openImage": { "en": "Open larger image", "id": "Buka gambar lebih besar" },
     "closeImage": { "en": "Close image", "id": "Tutup gambar" },
+    "prevImage": { "en": "Previous", "id": "Sebelumnya" },
+    "nextImage": { "en": "Next", "id": "Berikutnya" },
+    "imageCount": { "en": "{n} of {total}", "id": "{n} dari {total}" },
     "metaSuffix": { "en": "Case study · Bagas Setya Nugraha", "id": "Studi kasus · Bagas Setya Nugraha" },
     "metaIndex": { "en": "Work · Bagas Setya Nugraha", "id": "Karya · Bagas Setya Nugraha" }
   },
