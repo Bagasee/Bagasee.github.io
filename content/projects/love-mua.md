@@ -4,10 +4,13 @@
 # read on 2026-12-09, and the owner's answers (2026-12-09): a freelance project for a client.
 # The owner built it alone, and the client allows a public demo and
 # being named; the portfolio does not name the client.
-# Screenshots: not taken yet. Every page except sign-in and registration needs a sign-in, and no
-# account was created for this. Until then the cover stays empty and the page shows no image.
-# When taken: avoid images whose file names name a real makeup artist and the WhatsApp images in
-# uploads/mua_packages/.
+# Screenshots were taken on 2026-12-09 from the local copy served by Laragon. With the owner's
+# permission, a temporary file set a session (user id 0, name "Demo") so the pages behind the
+# sign-in could load; no account was created and nothing was written to the database. The file was
+# deleted afterwards and every project file was checked unchanged against its hash. Shown: the
+# home page banner, the package list (first row only) and the top of the "Soft Corporate Glam"
+# package. Left out: the artist section (photos of people), the artist contact block, reviews,
+# the package with the Philomena image, and the real-MUA and WhatsApp images in uploads/.
 
 # ===== Identity =====
 slug: love-mua
@@ -36,10 +39,10 @@ stack:
   - JavaScript
   - CSS
   - Chart.js
-cover: ""
+cover: /uploads/projects/love-mua/packages.webp
 cover_caption:
-  en: ""
-  id: ""
+  en: "The package list with category, artist and price filters. Local copy, December 2026."
+  id: "Daftar paket dengan filter kategori, artist, dan harga. Salinan lokal, Desember 2026."
 
 # ===== Display =====
 hidden: false
@@ -113,5 +116,13 @@ results: []
 improvements:
   en: ""
   id: ""
-gallery: []
+gallery:
+  - image: /uploads/projects/love-mua/home.webp
+    caption:
+      en: The home page banner, with a Book Now button and social links on the right.
+      id: Banner beranda, dengan tombol Book Now dan tautan media sosial di kanan.
+  - image: /uploads/projects/love-mua/package.webp
+    caption:
+      en: A package page, opened from the list, with its category in the breadcrumb.
+      id: Halaman paket yang dibuka dari daftar, dengan kategorinya di breadcrumb.
 ---

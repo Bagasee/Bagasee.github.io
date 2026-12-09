@@ -4,9 +4,15 @@
 # read on 2026-12-09, and the owner's answers (2026-12-09): a freelance project for a client.
 # The owner built it alone, and the client allows a public demo and
 # being named; the portfolio does not name the client.
-# Screenshots: not taken yet. The database runs on XAMPP, not Laragon, and every page except
-# sign-in and registration needs a sign-in; no account was created for this. Until then the cover
-# stays empty and the page shows no image.
+# Screenshots were taken on 2026-12-09 from the XAMPP copy (C:\xampp\htdocs\gotix\gotix, identical
+# to the Laragon copy) with its XAMPP database. With the owner's permission, a temporary file set a
+# session (user id 0, name "Demo") so the pages behind the sign-in could load; no account was
+# created and nothing was written to the database. The file was deleted afterwards and every
+# project file was checked unchanged against its hash. Shown: the home page with the search form,
+# the "how to book" steps, and a search for Jakarta to Yogyakarta on 20 Dec 2026, 2 passengers,
+# framed on the 20:00 trains. Not shown: booking, payment, tickets and profile pages.
+# Found while capturing: search-schedule.php marks a train "Sudah Berangkat" by comparing its
+# departure time with the current clock only, ignoring the chosen date.
 
 # ===== Identity =====
 slug: gotix
@@ -34,10 +40,10 @@ stack:
   - MySQL
   - JavaScript
   - CSS
-cover: ""
+cover: /uploads/projects/gotix/schedules.webp
 cover_caption:
-  en: ""
-  id: ""
+  en: "Search results for Jakarta to Yogyakarta, two passengers: free seats, the price per person and the total. Local copy, December 2026."
+  id: "Hasil pencarian Jakarta ke Yogyakarta untuk dua penumpang: kursi tersedia, harga per orang, dan totalnya. Salinan lokal, Desember 2026."
 
 # ===== Display =====
 hidden: false
@@ -111,5 +117,13 @@ results: []
 improvements:
   en: ""
   id: ""
-gallery: []
+gallery:
+  - image: /uploads/projects/gotix/home.webp
+    caption:
+      en: The home page, with the search form for origin, destination, date and passengers.
+      id: Beranda, dengan form pencarian untuk stasiun asal, tujuan, tanggal, dan jumlah penumpang.
+  - image: /uploads/projects/gotix/how-to-book.webp
+    caption:
+      en: The four booking steps shown on the home page, from search to e-ticket.
+      id: Empat langkah pemesanan di beranda, dari pencarian sampai e-ticket.
 ---
