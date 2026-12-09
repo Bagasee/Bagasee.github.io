@@ -2,6 +2,7 @@ import { pad2, type Project, projects, ui, usableUrl } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { Reveal } from '../components/ui/Reveal'
 import { SmartLink } from '../components/ui/SmartLink'
+import { StatusChip } from '../components/ui/StatusChip'
 
 /** One row: number, name (links to the case study when there is one), sentence, stack. */
 function Row({ project, index }: { project: Project; index: number }) {
@@ -25,6 +26,7 @@ function Row({ project, index }: { project: Project; index: number }) {
           ) : (
             name
           )}
+          <StatusChip status={project.status} className="mt-2 flex w-fit" />
         </span>
         <span className="col-start-2 d:col-start-auto">
           <span className="t-body block text-text-2">{pick(project.summary)}</span>

@@ -164,12 +164,22 @@ content:
       - { name: featured, label: Featured on the home page, type: boolean }
       - { name: case_study, label: Has a case study page (/work/<slug>), type: boolean }
       - { name: order, label: Order, type: number, required: true, description: 'Lower numbers come first, on the home page and in /work.' }
+      - name: status
+        label: Status
+        type: select
+        description: 'Shown as a small chip in the case study info strip and on the /work list. live = public site (no chip), demo = "Live demo", internal = "Internal project, not released", coming-soon = "Client project, live demo coming soon". Leave empty to hide.'
+        options:
+          values: [live, demo, internal, coming-soon]
       - name: links
         label: Links
         type: object
         fields:
           - { name: live, label: Live site URL, type: string }
+          - { name: demo, label: Demo URL, type: string, description: 'A working copy for a project without a public site. Shown as the "Try demo" button, the main one when there is no live URL.' }
           - { name: repo, label: Source code URL, type: string, description: 'Leave empty for a private repository.' }
+          - { name: download, label: Download URL, type: string, description: 'A file to download, such as an APK, under /uploads/projects/<slug>/ or a full URL.' }
+      - { name: demo_note, label: Demo note, component: i18nString, description: 'One line under the buttons, e.g. what the demo can and cannot do.' }
+      - { name: video, label: Walkthrough video (YouTube URL), type: string, description: 'An unlisted YouTube link (youtube.com/watch?v=..., youtu.be/... or /shorts/...). Embedded under the cover through youtube-nocookie.com and loaded only when scrolled near. Leave empty to hide.' }
       # ===== Case study (an empty section is hidden, numbering follows) =====
       - { name: context_problem, label: '01 · Context & problem', component: i18nText, description: 'Before, who uses it, and the main problem.' }
       - name: features
@@ -220,8 +230,7 @@ content:
         fields:
           - { name: image, label: Image, type: image, options: { path: public/uploads/projects } }
           - { name: caption, label: Caption, component: i18nString }
-      # ===== Kept from the old format =====
-      - { name: status, label: Status (kept, not shown), component: i18nString }
+      # ===== Home preview (only the merge engine uses the diagram) =====
       - name: panel
         label: Home preview frame
         type: object

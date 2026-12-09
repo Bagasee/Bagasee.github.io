@@ -83,6 +83,8 @@ export interface Panel {
   steps?: Localized[]
 }
 
+export type ProjectStatus = 'live' | 'demo' | 'internal' | 'coming-soon'
+
 /**
  * One project = one file, content/projects/<slug>.md (YAML frontmatter only),
  * edited through the Projects collection in Pages CMS. Schema: CASESTUDY.md section 3.
@@ -107,9 +109,17 @@ export interface Project {
   hidden?: boolean
   case_study?: boolean
   order: number
-  links?: { live?: string; repo?: string }
-  /** Kept from the old format; not shown in the current design. */
-  status?: Localized
+  /**
+   * live: public site (no chip); demo: a working copy to try; internal: built but never released;
+   * coming-soon: client project whose live demo is not up yet. Shown as a chip in the info strip and on /work.
+   */
+  status?: ProjectStatus | ''
+  /** demo: a working copy of a project that has no public site; download: a file to download, such as an APK. */
+  links?: { live?: string; demo?: string; repo?: string; download?: string }
+  /** One line under the buttons, e.g. what the demo can and cannot do. */
+  demo_note?: Localized
+  /** Unlisted YouTube link for a walkthrough, embedded under the cover through youtube-nocookie.com. */
+  video?: string
   /** Home page preview: architecture diagram for the merge engine. */
   panel?: Panel
   context_problem?: Localized
@@ -179,6 +189,18 @@ export const usableUrl = (value: string | undefined | null): string | null =>
   isPlaceholder(value) ? null : (value as string).trim()
 
 export const isExternal = (href: string): boolean => /^https?:\/\//.test(href)
+
+/** The 11-character id of a YouTube link (watch, youtu.be, shorts, embed), or null for anything else. */
+export const youtubeId = (url: string | undefined | null): string | null => {
+  const href = usableUrl(url)
+  if (!href) return null
+  const m = href.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})(?:[?&#/]|$)/)
+  return m ? m[1] : null
+}
+
+/** Statuses that get a chip; live has none because the Visit site button already says it. */
+export const statusChip = (status: Project['status']): Exclude<ProjectStatus, 'live'> | null =>
+  status === 'demo' || status === 'internal' || status === 'coming-soon' ? status : null
 
 /** Hostname shown in a browser frame, e.g. "www.example.co.id" -> "example.co.id". */
 export const hostOf = (url: string | null): string | null => {
