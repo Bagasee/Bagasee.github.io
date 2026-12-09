@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { caseStudies, hostOf, isExternal, isPlaceholder, pad2, type Project, ui, usableUrl } from '../lib/content'
+import { caseStudies, hostOf, isExternal, isPlaceholder, pad2, type Project, statusChip, ui, usableUrl, youtubeId } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { Reveal } from '../components/ui/Reveal'
 import { SmartLink } from '../components/ui/SmartLink'
+import { StatusChip } from '../components/ui/StatusChip'
 
 const at = (s: number) => ({ animationDelay: `${s}s` })
 
@@ -40,13 +41,12 @@ function useActiveId(ids: string[]): string | null {
 
 function InfoStrip({ project }: { project: Project }) {
   const { pick, real } = useT()
-  const status = project.status && project.status in ui.work.status ? project.status : null
   const rows = (['role', 'period', 'team', 'context'] as const)
-    .map((k) => ({ k: k as string, label: pick(ui.work.info[k]), value: real(project[k]) }))
-    .concat(status ? [{ k: 'status', label: pick(ui.work.info.status), value: pick(ui.work.status[status]) }] : [])
-    .filter((r): r is { k: string; label: string; value: string } => r.value !== null)
+    .map((k) => ({ k, label: pick(ui.work.info[k]), value: real(project[k]) }))
+    .filter((r): r is { k: typeof r.k; label: string; value: string } => r.value !== null)
+  const status = statusChip(project.status)
   const stack = project.stack.length > 0 ? project.stack.join(' · ') : null
-  const count = rows.length + (stack ? 1 : 0)
+  const count = rows.length + (status ? 1 : 0) + (stack ? 1 : 0)
   if (count === 0) return null
   return (
     <dl
@@ -60,6 +60,14 @@ function InfoStrip({ project }: { project: Project }) {
           <dd className="m-0 mt-1.5 text-[15px]">{r.value}</dd>
         </div>
       ))}
+      {status && (
+        <div className="info-cell px-[18px] py-4">
+          <dt className="t-meta-sm text-text-3">{pick(ui.work.info.status)}</dt>
+          <dd className="m-0 mt-1.5">
+            <StatusChip status={status} />
+          </dd>
+        </div>
+      )}
       {stack && (
         <div className="info-cell px-[18px] py-4">
           <dt className="t-meta-sm text-text-3">{pick(ui.work.info.stack)}</dt>
@@ -102,25 +110,27 @@ function Cover({ project }: { project: Project }) {
   )
 }
 
-/** A walkthrough for projects without a public site. Plays only on request, with the browser's own controls. */
+/**
+ * An unlisted YouTube walkthrough for projects without a public site. Uses the no-cookie domain and
+ * loads lazily, so nothing is fetched from YouTube until the visitor scrolls near it.
+ */
 function Video({ project }: { project: Project }) {
   const { pick, fmt } = useT()
-  const src = isPlaceholder(project.video) ? null : project.video
-  if (!src) return null
-  const poster = isPlaceholder(project.cover) ? undefined : project.cover
+  const id = youtubeId(project.video)
+  if (!id) return null
   return (
     <Reveal as="div" className="mt-10">
       <div className="glass rounded-3xl p-2.5">
-        <video
-          src={src}
-          poster={poster}
-          controls
-          preload="metadata"
-          playsInline
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
+          title={fmt(ui.work.video, { title: pick(project.title) })}
           width={1600}
           height={900}
-          aria-label={fmt(ui.work.video, { title: pick(project.title) })}
-          className="block aspect-video w-full rounded-2xl bg-bg object-contain"
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowFullScreen
+          className="block aspect-video h-auto w-full rounded-2xl border-0 bg-bg"
         />
       </div>
     </Reveal>

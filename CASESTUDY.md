@@ -25,7 +25,7 @@ Acuan visual: `_bahan/reference-casestudy.dc.html` (mockup yang sudah disetujui 
 ## 2. Penyimpanan konten
 
 - Satu file per proyek: `content/projects/<slug>.md` (YAML frontmatter, tanpa body; semua isi ada di frontmatter agar terstruktur). Acuan format: `content/projects/togean-ticket.md`, `togean-cruises.md`, dan `sulawesi-travel.md`.
-- Gambar dan video disimpan di `public/uploads/projects/<slug>/`, dalam format WebP untuk gambar. Nama file menyebut isinya, misalnya `home.webp`, `trip.webp`, `route.webp`, bukan `cover.webp`. Sampul 16:9 (1600x900).
+- Gambar disimpan di `public/uploads/projects/<slug>/` dalam format WebP (kualitas sekitar 80). Video tidak disimpan di repo: unggah ke YouTube sebagai unlisted dan isi `video` dengan link-nya. Nama file menyebut isinya, misalnya `home.webp`, `trip.webp`, `route.webp`, bukan `cover.webp`. Sampul 16:9 (1600x900).
 - Semua teks yang tampil di halaman memakai objek dua bahasa `{ en, id }`, dan keduanya diisi lengkap.
 
 ### Blok komentar sumber fakta
@@ -86,14 +86,14 @@ hidden: false                        # true = tidak tampil di beranda, /work, ha
 featured: true                       # tampil besar di beranda
 case_study: true                     # punya halaman /work/<slug>
 order: 1                             # 1 sampai 3 dipakai Togean Ticket, Togean Cruises, Sulawesi Travel
-status: ""                           # opsional: live / demo / internal, tampil di strip info
+status: ""                           # opsional: live / demo / internal / coming-soon, tampil sebagai chip
 links:
   live: ""                           # opsional: situs publik, tombol utama "Visit site"
-  demo: ""                           # opsional: salinan yang bisa dicoba, tombol "Open demo"
+  demo: ""                           # opsional: salinan yang bisa dicoba, tombol "Try demo"
   repo: ""                           # opsional, kosongkan kalau repo privat
   download: ""                       # opsional: file unduhan (APK, zip), tombol "Download"
 demo_note: { en: "", id: "" }        # opsional: satu baris di bawah tombol, misalnya batasan demo
-video: ""                            # opsional: /uploads/projects/<slug>/<isi>.mp4 atau .webm
+video: ""                            # opsional: link YouTube unlisted (watch?v=, youtu.be/, shorts/)
 
 # ===== Case study =====
 context_problem: { en: "", id: "" }  # 01: kondisi sebelum, siapa pengguna, masalah utama
@@ -126,8 +126,18 @@ gallery:                             # 07: opsional
 Aturan:
 - Field kosong tidak dirender, termasuk judul section-nya. Daftar isi (TOC) hanya menampilkan section yang ada isinya, dan penomoran section menyesuaikan. Hal yang sama berlaku untuk `status`, `links.*`, `demo_note`, dan `video`.
 - `results` hanya berisi fakta yang bisa dibuktikan. Tidak boleh ada angka perkiraan. `value` boleh kosong untuk hasil yang berupa kalimat.
-- Proyek yang belum punya isi dan gambar lengkap tetap `hidden: true`.
-- Field lama `status` berbentuk teks dua bahasa dan `panel` dengan `steps` tidak dipakai lagi. `status` sekarang salah satu dari `live`, `demo`, `internal`. `panel` hanya dipakai untuk pratinjau beranda (diagram `db-merge-engine`), bukan untuk halaman studi kasus.
+- Proyek yang belum siap ditampilkan tetap `hidden: true`. Proyek boleh tampil tanpa sampul dan galeri; bagian itu kosong sampai screenshot-nya ada.
+- Field lama `status` berbentuk teks dua bahasa dan `panel` dengan `steps` tidak dipakai lagi. `status` sekarang salah satu dari `live`, `demo`, `internal`, `coming-soon` (lihat tabel di bawah). `panel` hanya dipakai untuk pratinjau beranda (diagram `db-merge-engine`), bukan untuk halaman studi kasus.
+
+Nilai `status` dan teks chip-nya (chip yang sama tampil di daftar `/work`):
+
+| Nilai | EN | ID |
+|---|---|---|
+| `live` | tanpa chip, tombol "Visit site" sudah menjelaskannya | tanpa chip |
+| `demo` | Live demo | Demo live |
+| `internal` | Internal project · not released | Proyek internal · belum dirilis |
+| `coming-soon` | Client project · live demo coming soon | Proyek klien · demo live segera hadir |
+| kosong | tanpa chip | tanpa chip |
 
 ---
 
@@ -138,10 +148,10 @@ Mengikuti mockup `reference-casestudy.dc.html` dan token `DESIGN.md` v2:
 1. **Navbar kaca** sama dengan beranda; item "Work" aktif.
 2. **Breadcrumb** mono: `Work / <judul pendek>`.
 3. **Label** `Case study 0N` (amber, mono), **H1** Archivo 125% (72px desktop, 40px mobile), **summary** 19px `text-2`.
-4. **Strip info kaca** sampai 6 kolom: Role, Period, Team, Context, Status, Stack (stack dalam mono). Kolom yang kosong tidak tampil. Mobile: 2 kolom lalu 1 kolom.
-5. **Tombol link**: `live` = tombol utama amber "Visit site ↗"; `demo` = "Open demo", tombol utama kalau tidak ada `live`, tombol kaca kalau ada; `repo` = tombol kaca "Source ↗"; `download` = tombol kaca "Download". Tidak ada link kosong. `demo_note` tampil satu baris di bawah tombol.
+4. **Strip info kaca** sampai 6 kolom: Role, Period, Team, Context, Status, Stack (stack dalam mono). Status tampil sebagai chip kecil. Kolom yang kosong tidak tampil. Mobile: 2 kolom lalu 1 kolom.
+5. **Tombol link**: `live` = tombol utama amber "Visit site ↗"; `demo` = "Try demo ↗" / "Coba demo ↗", tombol utama kalau tidak ada `live`, tombol kaca kalau ada; `repo` = tombol kaca "Source ↗"; `download` = tombol kaca "Download" / "Unduh" (panah ↗ hanya muncul untuk URL luar; file di `/uploads/` diunduh langsung tanpa panah). Tidak ada link kosong. `demo_note` tampil satu baris di bawah tombol.
 6. **Sampul**: bingkai browser kaca (bilah domain dengan titik amber + domain dari `links.live`, atau `links.demo` kalau tidak ada live), gambar 16:9, bayangan amber lembut. `fetchpriority="high"`.
-6a. **Video** (kalau ada `video`): di bawah sampul, bingkai kaca 16:9, kontrol bawaan browser, poster = sampul, hanya diputar saat diminta.
+6a. **Video** (kalau `video` berisi link YouTube yang valid): di bawah sampul, bingkai kaca 16:9, iframe `youtube-nocookie.com/embed/<id>` dengan `loading="lazy"`, sehingga tidak ada yang dimuat dari YouTube sebelum pengunjung menggulir ke dekatnya. Link yang bukan YouTube tidak dirender.
 7. **Isi dua kolom**: kiri TOC sticky 220px (item aktif = teks terang + garis amber 16px, mengikuti posisi scroll lewat IntersectionObserver); kanan artikel maks. 760px dengan section:
    - 01 Context & problem: paragraf.
    - 02 What I built: grid kartu kaca 2 kolom (nomor, judul, 1 kalimat).

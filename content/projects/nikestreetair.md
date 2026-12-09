@@ -4,8 +4,13 @@
 # The owner's answers (2026-12-09): a freelance project for a client; product photos come from the
 # brand's official material; the payment QR is a placeholder, because the client declined a payment
 # gateway and the owner built the flow a gateway would follow. The owner built it alone, and the client allows
-# a public demo and being named. [PERLU KONFIRMASI: client name.]
-# Not affiliated with Nike: a public demo carries that notice on every page and noindex.
+# a public demo and being named; the portfolio does not name the client.
+# Not affiliated with Nike: the cover caption says so, and a public demo will carry that notice on
+# every page and noindex.
+# Screenshots were taken on 2026-12-09 from the local copy served by Laragon, signed out: the home
+# page (hero, then the category section), the Unisex catalogue and the help page. The contact details
+# on the help page are the store's placeholders, not a person's. Product detail, cart, checkout and
+# order pages need a sign-in and were not captured.
 
 # ===== Identity =====
 slug: nikestreetair
@@ -35,17 +40,17 @@ stack:
   - JavaScript
   - CSS
   - Chart.js
-cover: /uploads/projects/nikestreetair/product.webp
+cover: /uploads/projects/nikestreetair/home.webp
 cover_caption:
-  en: "A product page with colour and size choices, from the local copy."
-  id: "Halaman produk dengan pilihan warna dan ukuran, dari salinan lokal."
+  en: "The store's home page, local copy, December 2026. A client project, not affiliated with Nike."
+  id: "Beranda toko, salinan lokal, Desember 2026. Proyek klien, tidak berafiliasi dengan Nike."
 
 # ===== Display =====
-hidden: true
+hidden: false
 featured: false
 case_study: true
 order: 6
-status: ""
+status: coming-soon
 links:
   live: ""
   demo: ""
@@ -126,5 +131,17 @@ results: []
 improvements:
   en: ""
   id: ""
-gallery: []
+gallery:
+  - image: /uploads/projects/nikestreetair/categories.webp
+    caption:
+      en: Shop by gender, the first section under the home page banner.
+      id: Belanja per gender, bagian pertama di bawah banner beranda.
+  - image: /uploads/projects/nikestreetair/catalog.webp
+    caption:
+      en: The Unisex catalogue, with gender and category filters on the left and sale badges on discounted shoes.
+      id: Katalog Unisex, dengan filter gender dan kategori di kiri serta label sale pada sepatu yang didiskon.
+  - image: /uploads/projects/nikestreetair/help.webp
+    caption:
+      en: The help centre, with contact options and help topics for orders, shipping and returns.
+      id: Pusat bantuan, dengan pilihan kontak dan topik bantuan untuk pesanan, pengiriman, dan retur.
 ---

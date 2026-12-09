@@ -3,8 +3,11 @@
 # 2025, index.php changed on 31 Mar 2026) and the table counts of lovemua-3.sql (28 Feb 2026),
 # read on 2026-12-09, and the owner's answers (2026-12-09): a freelance project for a client.
 # The owner built it alone, and the client allows a public demo and
-# being named. [PERLU KONFIRMASI: client name.] Screenshots come from the local copy, signed in with a demo account
-# instead of the owner's own.
+# being named; the portfolio does not name the client.
+# Screenshots: not taken yet. Every page except sign-in and registration needs a sign-in, and no
+# account was created for this. Until then the cover stays empty and the page shows no image.
+# When taken: avoid images whose file names name a real makeup artist and the WhatsApp images in
+# uploads/mua_packages/.
 
 # ===== Identity =====
 slug: love-mua
@@ -33,17 +36,17 @@ stack:
   - JavaScript
   - CSS
   - Chart.js
-cover: /uploads/projects/love-mua/package.webp
+cover: ""
 cover_caption:
-  en: "A package page, from the local copy."
-  id: "Halaman paket, dari salinan lokal."
+  en: ""
+  id: ""
 
 # ===== Display =====
-hidden: true
+hidden: false
 featured: false
 case_study: true
 order: 7
-status: ""
+status: coming-soon
 links:
   live: ""
   demo: ""

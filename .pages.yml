@@ -167,19 +167,19 @@ content:
       - name: status
         label: Status
         type: select
-        description: 'Shown in the info strip of the case study. live = public site, demo = working copy with sample content, internal = built but not released. Leave empty to hide.'
+        description: 'Shown as a small chip in the case study info strip and on the /work list. live = public site (no chip), demo = "Live demo", internal = "Internal project, not released", coming-soon = "Client project, live demo coming soon". Leave empty to hide.'
         options:
-          values: [live, demo, internal]
+          values: [live, demo, internal, coming-soon]
       - name: links
         label: Links
         type: object
         fields:
           - { name: live, label: Live site URL, type: string }
-          - { name: demo, label: Demo URL, type: string, description: 'A working copy for a project without a public site. Becomes the main button when there is no live URL.' }
+          - { name: demo, label: Demo URL, type: string, description: 'A working copy for a project without a public site. Shown as the "Try demo" button, the main one when there is no live URL.' }
           - { name: repo, label: Source code URL, type: string, description: 'Leave empty for a private repository.' }
           - { name: download, label: Download URL, type: string, description: 'A file to download, such as an APK, under /uploads/projects/<slug>/ or a full URL.' }
       - { name: demo_note, label: Demo note, component: i18nString, description: 'One line under the buttons, e.g. what the demo can and cannot do.' }
-      - { name: video, label: Walkthrough video (MP4 or WebM), type: file, options: { path: public/uploads/projects, extensions: [mp4, webm] }, description: 'Shown under the cover with play controls. Save under public/uploads/projects/<slug>/.' }
+      - { name: video, label: Walkthrough video (YouTube URL), type: string, description: 'An unlisted YouTube link (youtube.com/watch?v=..., youtu.be/... or /shorts/...). Embedded under the cover through youtube-nocookie.com and loaded only when scrolled near. Leave empty to hide.' }
       # ===== Case study (an empty section is hidden, numbering follows) =====
       - { name: context_problem, label: '01 · Context & problem', component: i18nText, description: 'Before, who uses it, and the main problem.' }
       - name: features

@@ -5,7 +5,10 @@
 # sites are internal TOM Dealers Group projects that were never released, so there is no live
 # link. The owner built both alone. The TOM company profile site is a separate project and is not
 # described here. The test-drive and contact rows are test data; the company allows its logos,
-# product photos and dealer addresses in the portfolio. Screenshots come from the local copy.
+# product photos and dealer addresses in the portfolio.
+# Screenshots were taken on 2026-12-09 from the local copies served by Laragon, public pages only:
+# the Ford home page, the Next-Gen Ranger Wildtrak page (colour picker, then the Engine
+# specifications), and the Baic home page. No admin page, test-drive or contact data is shown.
 
 # ===== Identity =====
 slug: ford-baic-crm
@@ -37,12 +40,12 @@ stack:
   - Swiper
 cover: /uploads/projects/ford-baic-crm/product.webp
 cover_caption:
-  en: "A Ford model page with colour choices and specifications, from the local build in 2025."
-  id: "Halaman model Ford dengan pilihan warna dan spesifikasi, dari build lokal tahun 2025."
+  en: "The Ranger Wildtrak page on the Ford site, with Luxe Yellow picked in the colour choices. Local copy, December 2026."
+  id: "Halaman Ranger Wildtrak di situs Ford, dengan warna Luxe Yellow dipilih. Salinan lokal, Desember 2026."
 
 # ===== Display =====
-hidden: true
-featured: false
+hidden: false
+featured: true
 case_study: true
 order: 4
 status: internal
@@ -132,5 +135,17 @@ results:
 improvements:
   en: ""
   id: ""
-gallery: []
+gallery:
+  - image: /uploads/projects/ford-baic-crm/home.webp
+    caption:
+      en: The Ford site's home page, with a banner slider and shortcuts to WhatsApp, dealer locations, test drive and service.
+      id: Beranda situs Ford, dengan slider banner dan pintasan ke WhatsApp, lokasi dealer, test drive, dan servis.
+  - image: /uploads/projects/ford-baic-crm/specs.webp
+    caption:
+      en: Ranger Wildtrak specifications, grouped by category and loaded from the database when a group opens.
+      id: Spesifikasi Ranger Wildtrak, dikelompokkan per kategori dan diambil dari database saat grupnya dibuka.
+  - image: /uploads/projects/ford-baic-crm/baic-home.webp
+    caption:
+      en: The Baic site's home page, built from the same codebase with its own database and branding.
+      id: Beranda situs Baic, dibangun dari basis kode yang sama dengan database dan identitas mereknya sendiri.
 ---

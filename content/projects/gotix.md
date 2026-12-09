@@ -3,7 +3,10 @@
 # 2025), its database in the owner's XAMPP MySQL (C:\xampp\mysql\data\gotix, 8 tables, 28 Feb 2026),
 # read on 2026-12-09, and the owner's answers (2026-12-09): a freelance project for a client.
 # The owner built it alone, and the client allows a public demo and
-# being named. [PERLU KONFIRMASI: client name.] Screenshots will come from the local copy.
+# being named; the portfolio does not name the client.
+# Screenshots: not taken yet. The database runs on XAMPP, not Laragon, and every page except
+# sign-in and registration needs a sign-in; no account was created for this. Until then the cover
+# stays empty and the page shows no image.
 
 # ===== Identity =====
 slug: gotix
@@ -31,17 +34,17 @@ stack:
   - MySQL
   - JavaScript
   - CSS
-cover: /uploads/projects/gotix/search.webp
+cover: ""
 cover_caption:
-  en: "Schedule search, from the local copy."
-  id: "Pencarian jadwal, dari salinan lokal."
+  en: ""
+  id: ""
 
 # ===== Display =====
-hidden: true
+hidden: false
 featured: false
 case_study: true
 order: 8
-status: ""
+status: coming-soon
 links:
   live: ""
   demo: ""
@@ -54,8 +57,8 @@ video: ""
 
 # ===== Case study =====
 context_problem:
-  en: "[PERLU KONFIRMASI] Why this was built, for example a course brief."
-  id: "[PERLU KONFIRMASI] Alasan proyek ini dibuat, misalnya tugas mata kuliah."
+  en: "[PERLU KONFIRMASI] Why the client needed this and who uses it."
+  id: "[PERLU KONFIRMASI] Alasan klien membutuhkan ini dan siapa penggunanya."
 features:
   - title:
       en: Search by route and date
