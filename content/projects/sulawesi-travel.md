@@ -5,7 +5,7 @@
 # the Sulawesi merge into webdesk (22 Oct, phases 0 to 7) and the dashboard port, made under the
 # shared company account. The sulawesi.com front end the site started from, the 14 language files
 # it already had, the 21 Oct redesign branch and the backend/DevOps work were not his.
-# Screenshots were taken from the live public site; the dashboard is not shown because the local
+# Screenshots were taken from the owner's local build (20 Nov 2026), at his request; the dashboard is not shown because the local
 # database is a copy of production.
 
 # ===== Identity =====
@@ -42,8 +42,8 @@ stack:
   - Cloudflare Pages
 cover: /uploads/projects/sulawesi-travel/home.webp
 cover_caption:
-  en: "The home page with its search panel, from the live site in December 2026."
-  id: "Halaman utama dengan panel pencarian, dari situs live pada Desember 2026."
+  en: "The home page with its search panel, from the local build in November 2026."
+  id: "Halaman utama dengan panel pencarian, dari build lokal pada November 2026."
 
 # ===== Display =====
 featured: true
@@ -182,8 +182,8 @@ gallery:
     caption:
       en: Transfers by car or boat, with five vehicle classes
       id: Transfer dengan mobil atau kapal, dengan lima kelas kendaraan
-  - image: /uploads/projects/sulawesi-travel/route.webp
+  - image: /uploads/projects/sulawesi-travel/destinations.webp
     caption:
-      en: One page per car route, with distance, time and the price per vehicle further down
-      id: Satu halaman per rute mobil, dengan jarak, waktu, dan harga per kendaraan di bawahnya
+      en: The destinations index, with 25 places in six provinces, each with its own guide
+      id: Indeks destinasi, dengan 25 tempat di enam provinsi, masing-masing dengan panduannya sendiri
 ---
