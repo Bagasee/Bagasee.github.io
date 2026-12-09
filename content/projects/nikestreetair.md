@@ -13,6 +13,9 @@
 # order pages need a sign-in and were not captured.
 # The cover was retaken on 2026-12-09 at the owner's request: All Products, scrolled to the rows
 # whose product photos exist in the local copy (most products there have no photo file).
+# A full set was taken the same day for the grouped gallery, public pages only (no sign-in): the
+# home page section by section, two product pages, How to Order, FAQ, return policy, contact,
+# about, sign-in and sign-up. Cart, wishlist, checkout and order pages need a sign-in and are left out.
 
 # ===== Identity =====
 slug: nikestreetair
@@ -134,20 +137,123 @@ improvements:
   en: ""
   id: ""
 gallery:
-  - image: /uploads/projects/nikestreetair/home.webp
+  - image: /uploads/projects/nikestreetair/home-hero.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
     caption:
-      en: The home page, with the banner at the top.
-      id: Beranda, dengan banner di bagian atas.
-  - image: /uploads/projects/nikestreetair/categories.webp
+      en: "The home page banner slider, with a Check It Out button."
+      id: "Slider banner beranda, dengan tombol Check It Out."
+  - image: /uploads/projects/nikestreetair/home-brand.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
     caption:
-      en: Shop by gender, the first section under the home page banner.
-      id: Belanja per gender, bagian pertama di bawah banner beranda.
+      en: "The brand intro under the banner."
+      id: "Perkenalan toko di bawah banner."
+  - image: /uploads/projects/nikestreetair/home-catfilter.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "Shop by gender: Men, Women, Kids and Unisex."
+      id: "Belanja per gender: Men, Women, Kids, dan Unisex."
+  - image: /uploads/projects/nikestreetair/home-catpfilter.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "Shop by category, with a photo for each one."
+      id: "Belanja per kategori, dengan foto untuk setiap kategori."
+  - image: /uploads/projects/nikestreetair/home-products.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "New Product, the latest shoes with price, sale badge, Buy Now and add to cart."
+      id: "New Product, sepatu terbaru dengan harga, label sale, Buy Now, dan tambah ke keranjang."
+  - image: /uploads/projects/nikestreetair/home-footer.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "The footer, with a newsletter form, shop and help links and the payment methods."
+      id: "Footer, dengan form newsletter, tautan belanja dan bantuan, serta metode pembayaran."
   - image: /uploads/projects/nikestreetair/catalog.webp
+    group:
+      en: "Catalogue & products"
+      id: "Katalog & produk"
     caption:
-      en: The Unisex catalogue, with gender and category filters on the left and sale badges on discounted shoes.
-      id: Katalog Unisex, dengan filter gender dan kategori di kiri serta label sale pada sepatu yang didiskon.
+      en: "The Unisex catalogue, with gender and category filters on the left and sale badges on discounted shoes."
+      id: "Katalog Unisex, dengan filter gender dan kategori di kiri serta label sale pada sepatu yang didiskon."
+  - image: /uploads/projects/nikestreetair/page-detail.webp
+    group:
+      en: "Catalogue & products"
+      id: "Katalog & produk"
+    caption:
+      en: "A product page: photos, price, colour and size, then add to cart or buy now."
+      id: "Halaman produk: foto, harga, warna, dan ukuran, lalu tambah ke keranjang atau beli langsung."
+  - image: /uploads/projects/nikestreetair/page-detail2.webp
+    group:
+      en: "Catalogue & products"
+      id: "Katalog & produk"
+    caption:
+      en: "Another product page, the LeBron Witness 8, with its own colour and size options."
+      id: "Halaman produk lain, LeBron Witness 8, dengan pilihan warna dan ukurannya sendiri."
   - image: /uploads/projects/nikestreetair/help.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
     caption:
-      en: The help centre, with contact options and help topics for orders, shipping and returns.
-      id: Pusat bantuan, dengan pilihan kontak dan topik bantuan untuk pesanan, pengiriman, dan retur.
+      en: "The help centre, with contact options and help topics for orders, shipping and returns."
+      id: "Pusat bantuan, dengan pilihan kontak dan topik bantuan untuk pesanan, pengiriman, dan retur."
+  - image: /uploads/projects/nikestreetair/page-howto.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "How to Order, the steps from browsing the catalogue to paying."
+      id: "How to Order, langkah dari melihat katalog sampai membayar."
+  - image: /uploads/projects/nikestreetair/page-faq.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "FAQ, grouped by account, orders and payment, and shipping."
+      id: "FAQ, dikelompokkan per akun, pesanan dan pembayaran, serta pengiriman."
+  - image: /uploads/projects/nikestreetair/page-policy.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "The return policy: return window, conditions and non-returnable items."
+      id: "Kebijakan retur: batas waktu, syarat, dan barang yang tidak bisa diretur."
+  - image: /uploads/projects/nikestreetair/page-contact.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "Contact Us, with email, phone, opening hours and a message form."
+      id: "Contact Us, dengan email, telepon, jam buka, dan form pesan."
+  - image: /uploads/projects/nikestreetair/page-about.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "Our Story, the about page."
+      id: "Our Story, halaman tentang toko."
+  - image: /uploads/projects/nikestreetair/page-login.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "Sign in."
+      id: "Halaman masuk."
+  - image: /uploads/projects/nikestreetair/page-register.webp
+    group:
+      en: "Other pages"
+      id: "Halaman lain"
+    caption:
+      en: "Join Us, the sign-up form."
+      id: "Join Us, form pendaftaran."
 ---

@@ -11,6 +11,11 @@
 # home page banner, the package list (first row only) and the top of the "Soft Corporate Glam"
 # package. Left out: the artist section (photos of people), the artist contact block, reviews,
 # the package with the Philomena image, and the real-MUA and WhatsApp images in uploads/.
+# A second set for the grouped gallery was taken the same way (temporary session file again
+# approved by the owner, deleted afterwards, all 90 project files checked unchanged against their
+# hashes): home sections, the package list, three package pages (top only), the empty booking form,
+# sign-in and sign-up. Left out again: the artist section, the artist card with phone and email on
+# package pages, the booking summary with the artist contact, and my-bookings.
 
 # ===== Identity =====
 slug: love-mua
@@ -117,12 +122,81 @@ improvements:
   en: ""
   id: ""
 gallery:
-  - image: /uploads/projects/love-mua/home.webp
+  - image: /uploads/projects/love-mua/home-hero.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
     caption:
-      en: The home page banner, with a Book Now button and social links on the right.
-      id: Banner beranda, dengan tombol Book Now dan tautan media sosial di kanan.
+      en: "The home page banner, with a Book Now button and social links on the right."
+      id: "Banner beranda, dengan tombol Book Now dan tautan media sosial di kanan."
+  - image: /uploads/projects/love-mua/home-categories.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "Package categories, from party and graduation makeup to fashion shows."
+      id: "Kategori paket, dari makeup pesta dan wisuda sampai fashion show."
+  - image: /uploads/projects/love-mua/home-packages.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "Popular packages, each with its artist, duration and price."
+      id: "Paket populer, masing-masing dengan artis, durasi, dan harganya."
+  - image: /uploads/projects/love-mua/home-footer.webp
+    group:
+      en: "Home page"
+      id: "Beranda"
+    caption:
+      en: "The footer, with quick links, services and contact."
+      id: "Footer, dengan tautan cepat, layanan, dan kontak."
+  - image: /uploads/projects/love-mua/page-packages-top.webp
+    group:
+      en: "Packages & booking"
+      id: "Paket & booking"
+    caption:
+      en: "All Makeup Packages: category tabs, a search box, and filters by artist, price range and sort order."
+      id: "All Makeup Packages: tab kategori, kotak pencarian, dan filter per artis, rentang harga, dan urutan."
+  - image: /uploads/projects/love-mua/page-pkg12-top.webp
+    group:
+      en: "Packages & booking"
+      id: "Paket & booking"
+    caption:
+      en: "The Bridal Soft Glam Classic package page, opened from the list."
+      id: "Halaman paket Bridal Soft Glam Classic, dibuka dari daftar."
   - image: /uploads/projects/love-mua/package.webp
+    group:
+      en: "Packages & booking"
+      id: "Paket & booking"
     caption:
-      en: A package page, opened from the list, with its category in the breadcrumb.
-      id: Halaman paket yang dibuka dari daftar, dengan kategorinya di breadcrumb.
+      en: "The Soft Corporate Glam package page, with its category in the breadcrumb."
+      id: "Halaman paket Soft Corporate Glam, dengan kategorinya di breadcrumb."
+  - image: /uploads/projects/love-mua/page-pkg15-top.webp
+    group:
+      en: "Packages & booking"
+      id: "Paket & booking"
+    caption:
+      en: "The Natural Event Glam package page."
+      id: "Halaman paket Natural Event Glam."
+  - image: /uploads/projects/love-mua/page-booking.webp
+    group:
+      en: "Packages & booking"
+      id: "Paket & booking"
+    caption:
+      en: "Book Your Appointment: the package on the left, date, start time and location on the right."
+      id: "Book Your Appointment: paket di kiri, tanggal, jam mulai, dan lokasi di kanan."
+  - image: /uploads/projects/love-mua/page-login.webp
+    group:
+      en: "Sign-in"
+      id: "Masuk & daftar"
+    caption:
+      en: "Sign in."
+      id: "Halaman masuk."
+  - image: /uploads/projects/love-mua/page-register.webp
+    group:
+      en: "Sign-in"
+      id: "Masuk & daftar"
+    caption:
+      en: "Create Your Account, the sign-up form."
+      id: "Create Your Account, form pendaftaran."
 ---
