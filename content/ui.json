@@ -23,6 +23,8 @@
     "linkedin": { "en": "LinkedIn", "id": "LinkedIn" },
     "visitSite": { "en": "Visit site", "id": "Kunjungi situs" },
     "source": { "en": "Source", "id": "Kode sumber" },
+    "openDemo": { "en": "Open demo", "id": "Buka demo" },
+    "download": { "en": "Download", "id": "Unduh" },
     "copy": { "en": "Copy", "id": "Salin" },
     "copied": { "en": "Copied ✓", "id": "Tersalin ✓" },
     "copyFailed": { "en": "Copy failed, select the address instead", "id": "Gagal menyalin, pilih alamatnya secara manual" },
@@ -86,6 +88,7 @@
       "period": { "en": "Period", "id": "Periode" },
       "team": { "en": "Team", "id": "Tim" },
       "context": { "en": "Context", "id": "Konteks" },
+      "status": { "en": "Status", "id": "Status" },
       "stack": { "en": "Stack", "id": "Stack" }
     },
     "sections": {
@@ -97,6 +100,12 @@
       "next": { "label": { "en": "Next time", "id": "Lain kali" }, "title": { "en": "What I'd improve", "id": "Yang akan saya perbaiki" } },
       "gallery": { "label": { "en": "Gallery", "id": "Galeri" }, "title": { "en": "Screens", "id": "Tampilan" } }
     },
+    "status": {
+      "live": { "en": "Live", "id": "Live" },
+      "demo": { "en": "Demo with sample content", "id": "Demo dengan konten contoh" },
+      "internal": { "en": "Built, internal, not yet released", "id": "Dibangun, proyek internal, belum dirilis publik" }
+    },
+    "video": { "en": "Video walkthrough of {title}", "id": "Video penelusuran {title}" },
     "flow": { "en": "Flow: {steps}", "id": "Alur: {steps}" },
     "challenge": { "en": "Challenge", "id": "Tantangan" },
     "solution": { "en": "Solution", "id": "Solusi" },

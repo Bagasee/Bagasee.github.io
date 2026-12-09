@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { caseStudies, hostOf, isPlaceholder, pad2, type Project, ui, usableUrl } from '../lib/content'
+import { caseStudies, hostOf, isExternal, isPlaceholder, pad2, type Project, ui, usableUrl } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { Reveal } from '../components/ui/Reveal'
 import { SmartLink } from '../components/ui/SmartLink'
@@ -40,9 +40,11 @@ function useActiveId(ids: string[]): string | null {
 
 function InfoStrip({ project }: { project: Project }) {
   const { pick, real } = useT()
+  const status = project.status && project.status in ui.work.status ? project.status : null
   const rows = (['role', 'period', 'team', 'context'] as const)
-    .map((k) => ({ k, label: pick(ui.work.info[k]), value: real(project[k]) }))
-    .filter((r): r is { k: (typeof r)['k']; label: string; value: string } => r.value !== null)
+    .map((k) => ({ k: k as string, label: pick(ui.work.info[k]), value: real(project[k]) }))
+    .concat(status ? [{ k: 'status', label: pick(ui.work.info.status), value: pick(ui.work.status[status]) }] : [])
+    .filter((r): r is { k: string; label: string; value: string } => r.value !== null)
   const stack = project.stack.length > 0 ? project.stack.join(' · ') : null
   const count = rows.length + (stack ? 1 : 0)
   if (count === 0) return null
@@ -72,7 +74,7 @@ function Cover({ project }: { project: Project }) {
   const { pick, real } = useT()
   const cover = isPlaceholder(project.cover) ? null : project.cover
   if (!cover) return null
-  const domain = hostOf(usableUrl(project.links?.live))
+  const domain = hostOf(usableUrl(project.links?.live) ?? usableUrl(project.links?.demo))
   const caption = real(project.cover_caption)
   return (
     <Reveal as="div" className="mt-16">
@@ -96,6 +98,31 @@ function Cover({ project }: { project: Project }) {
         </div>
         {caption && <figcaption className="t-meta mt-3 text-text-3">{caption}</figcaption>}
       </figure>
+    </Reveal>
+  )
+}
+
+/** A walkthrough for projects without a public site. Plays only on request, with the browser's own controls. */
+function Video({ project }: { project: Project }) {
+  const { pick, fmt } = useT()
+  const src = isPlaceholder(project.video) ? null : project.video
+  if (!src) return null
+  const poster = isPlaceholder(project.cover) ? undefined : project.cover
+  return (
+    <Reveal as="div" className="mt-10">
+      <div className="glass rounded-3xl p-2.5">
+        <video
+          src={src}
+          poster={poster}
+          controls
+          preload="metadata"
+          playsInline
+          width={1600}
+          height={900}
+          aria-label={fmt(ui.work.video, { title: pick(project.title) })}
+          className="block aspect-video w-full rounded-2xl bg-bg object-contain"
+        />
+      </div>
     </Reveal>
   )
 }
@@ -294,13 +321,16 @@ function useSections(project: Project): Section[] {
 }
 
 export function CaseStudy({ project }: { project: Project }) {
-  const { pick, fmt } = useT()
+  const { pick, fmt, real } = useT()
   const sections = useSections(project)
   const active = useActiveId(sections.map((s) => s.id))
   const number = caseStudies.findIndex((p) => p.slug === project.slug) + 1
   const next = caseStudies[number % caseStudies.length]
   const live = usableUrl(project.links?.live)
   const repo = usableUrl(project.links?.repo)
+  const demo = usableUrl(project.links?.demo)
+  const download = usableUrl(project.links?.download)
+  const demoNote = real(project.demo_note)
   const short = project.short_title || pick(project.title)
 
   return (
@@ -328,11 +358,16 @@ export function CaseStudy({ project }: { project: Project }) {
 
       <InfoStrip project={project} />
 
-      {(live || repo) && (
+      {(live || demo || repo || download) && (
         <div className="wd mt-5 flex flex-wrap gap-2.5" style={at(0.38)}>
           {live && (
             <SmartLink href={live} className="btn btn-primary">
               {pick(ui.buttons.visitSite)}
+            </SmartLink>
+          )}
+          {demo && (
+            <SmartLink href={demo} className={live ? 'btn btn-secondary glass' : 'btn btn-primary'}>
+              {pick(ui.buttons.openDemo)}
             </SmartLink>
           )}
           {repo && (
@@ -340,10 +375,21 @@ export function CaseStudy({ project }: { project: Project }) {
               {pick(ui.buttons.source)}
             </SmartLink>
           )}
+          {download && (
+            <SmartLink href={download} download={isExternal(download) ? undefined : ''} className="btn btn-secondary glass">
+              {pick(ui.buttons.download)}
+            </SmartLink>
+          )}
         </div>
+      )}
+      {demoNote && (
+        <p className="wd t-meta mt-3 mb-0 max-w-[680px] text-text-3" style={at(0.4)}>
+          {demoNote}
+        </p>
       )}
 
       <Cover project={project} />
+      <Video project={project} />
 
       {sections.length > 0 && (
         <div className="mt-24 grid grid-cols-1 items-start gap-16 d:mt-[120px] d:grid-cols-[220px_minmax(0,1fr)]">
