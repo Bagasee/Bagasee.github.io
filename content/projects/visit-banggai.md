@@ -44,7 +44,7 @@ cover_caption:
 
 # ===== Display =====
 hidden: false
-featured: false
+featured: true
 case_study: true
 order: 4
 links:

@@ -47,7 +47,7 @@ cover_caption:
 
 # ===== Display =====
 hidden: false
-featured: true
+featured: false
 case_study: true
 order: 13
 status: coming-soon

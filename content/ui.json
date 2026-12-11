@@ -110,8 +110,6 @@
     "label": { "en": "Work", "id": "Karya" },
     "title": { "en": "All projects", "id": "Semua proyek" },
     "intro": { "en": "Everything I have built, from production systems to coursework. Projects with a case study open on their own page.", "id": "Semua yang pernah saya bangun, dari sistem produksi sampai tugas kuliah. Proyek dengan studi kasus punya halaman sendiri." },
-    "featured": { "en": "Selected work", "id": "Karya pilihan" },
-    "others": { "en": "Other projects", "id": "Proyek lainnya" },
     "readCase": { "en": "Read case study", "id": "Baca studi kasus" },
     "allProjects": { "en": "All projects", "id": "Semua proyek" },
     "breadcrumb": { "en": "Breadcrumb", "id": "Breadcrumb" },
