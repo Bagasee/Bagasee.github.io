@@ -1,37 +1,141 @@
 [
   {
+    "company": "PT Canard Money Indonesia",
+    "slug": "canard-money-indonesia",
+    "companyNote": {
+      "en": "B2B travel and software company",
+      "id": "Perusahaan travel dan software B2B"
+    },
+    "role": "Software Engineer (Full Stack & Frontend)",
+    "period": {
+      "en": "Sep 2026 to Present",
+      "id": "Sep 2026 sampai sekarang"
+    },
+    "current": true,
+    "location": "South Jakarta",
+    "summary": {
+      "en": "A B2B travel and software company: boat, cruise and ferry bookings with partner operators, hotels and resorts, plus websites and systems for partners. I build and maintain the websites and systems of its travel and hospitality brands.",
+      "id": "Perusahaan travel dan software B2B: pemesanan kapal, cruise, dan feri bersama operator mitra, hotel, dan resort, serta website dan sistem untuk mitra. Saya membangun dan merawat website dan sistem brand travel dan hospitality-nya."
+    },
+    "points": [
+      {
+        "en": "Built and maintain websites and systems for 7 travel and hospitality brands, most from scratch, in up to 14 languages with SEO and GEO built in: full stack on booking platforms and CMS, frontend on tour, cruise and villa websites.",
+        "id": "Membangun dan merawat website dan sistem untuk 7 brand travel dan hospitality, sebagian besar dari nol, dalam hingga 14 bahasa dengan SEO dan GEO sejak awal: full stack di platform booking dan CMS, frontend di website tur, cruise, dan villa."
+      },
+      {
+        "en": "Built Togean Ticket solo from scratch as product owner and sole developer: booking site, API and admin, operator and agent dashboards in Next.js, TypeScript, Prisma and PostgreSQL with Xendit payments, coordinating all route, schedule and vessel content with partner boat operators. Processing real orders since October 2026 across 10 routes and 6 ports; I also manage its Tripadvisor listing.",
+        "id": "Membangun Togean Ticket sendirian dari nol sebagai product owner dan satu-satunya developer: situs booking, API dan admin, dashboard operator dan agen dengan Next.js, TypeScript, Prisma, dan PostgreSQL dengan pembayaran Xendit, sambil mengoordinasikan semua konten rute, jadwal, dan kapal bersama operator kapal mitra. Memproses pesanan nyata sejak Oktober 2026 di 10 rute dan 6 pelabuhan; saya juga mengelola listing Tripadvisor-nya."
+      },
+      {
+        "en": "Approach every project with the company's business in mind: since most customers are international travellers, I shape features, booking flows and pricing to win more bookings and support partners. On Togean Ticket I designed the partner model myself: boat operators manage their own routes and content, and booking agents earn commission through an auto-generated flyer and referral link tracked in their own dashboard, now used by 2 operators and 6 agents.",
+        "id": "Mengerjakan setiap proyek dengan memikirkan bisnis perusahaan: karena sebagian besar pelanggan adalah wisatawan mancanegara, saya membentuk fitur, alur booking, dan harga supaya booking bertambah dan mitra terbantu. Di Togean Ticket saya merancang sendiri model mitranya: operator kapal mengelola rute dan kontennya sendiri, dan agen booking mendapat komisi lewat flyer dan link referral yang dibuat otomatis dan dilacak di dashboard mereka sendiri, sekarang dipakai 2 operator dan 6 agen."
+      },
+      {
+        "en": "Integrated 3 brands (Sulawesi Travel, Explore Togean, Visit Banggai) into the company's central CMS: each brand keeps its own database and the central platform reads them through APIs, so staff manage every brand from one dashboard.",
+        "id": "Mengintegrasikan 3 brand (Sulawesi Travel, Explore Togean, Visit Banggai) ke CMS pusat perusahaan: setiap brand tetap punya database sendiri dan platform pusat membacanya lewat API, sehingga staf mengelola semua brand dari satu dashboard."
+      },
+      {
+        "en": "Integrated third-party services: Xendit payments confirmed by webhooks, SMTP emails for bookings, payment confirmations and other key actions, and PostHog and Google Analytics 4 on every brand site, loaded after cookie consent, to guide future development.",
+        "id": "Mengintegrasikan layanan pihak ketiga: pembayaran Xendit yang dikonfirmasi lewat webhook, email SMTP untuk booking, konfirmasi pembayaran, dan aksi penting lainnya, serta PostHog dan Google Analytics 4 di setiap situs brand, dimuat setelah persetujuan cookie, sebagai dasar pengembangan berikutnya."
+      }
+    ],
+    "stack": [
+      {
+        "icon": "nextdotjs",
+        "label": "Next.js"
+      },
+      {
+        "icon": "typescript",
+        "label": "TypeScript"
+      },
+      {
+        "icon": "react",
+        "label": "React"
+      },
+      {
+        "icon": "tailwindcss",
+        "label": "Tailwind CSS"
+      },
+      {
+        "icon": "prisma",
+        "label": "Prisma"
+      },
+      {
+        "icon": "postgresql",
+        "label": "PostgreSQL"
+      },
+      {
+        "icon": "nodedotjs",
+        "label": "Node.js"
+      },
+      {
+        "icon": "xendit",
+        "label": "Xendit"
+      },
+      {
+        "icon": "posthog",
+        "label": "PostHog"
+      },
+      {
+        "icon": "googleanalytics",
+        "label": "Google Analytics"
+      }
+    ],
+    "projects": [
+      "togean-ticket",
+      "togean-cruises",
+      "sulawesi-travel",
+      "visit-banggai",
+      "explore-togean",
+      "komodo-backpackers",
+      "the-cliff-edge-villa"
+    ]
+  },
+  {
     "company": "TOM Dealers Group",
     "slug": "tom-dealers-group",
     "companyNote": {
-      "en": "Ford & Baic authorized dealer",
-      "id": "Dealer resmi Ford & Baic"
+      "en": "Ford & Baic authorized dealer group",
+      "id": "Grup dealer resmi Ford & Baic"
     },
-    "role": "Head IT & Digital",
+    "role": "Head of IT & Digital",
     "period": {
       "en": "Nov 2024 to Sep 2026",
       "id": "Nov 2024 sampai Sep 2026"
     },
-    "current": true,
+    "current": false,
     "summary": {
-      "en": "I own everything software and digital for a car dealer group: three company websites, the dealer management system, data reporting and social media.",
-      "id": "Saya memegang seluruh urusan software dan digital di sebuah grup dealer mobil: tiga website perusahaan, dealer management system, pelaporan data, dan media sosial."
+      "en": "An authorized dealer group managing the Ford and Baic car dealer network in Indonesia. I owned everything software and digital there: three company websites, the dealer management system, data reporting and social media.",
+      "id": "Grup dealer resmi yang mengelola jaringan dealer mobil Ford dan Baic di Indonesia. Saya memegang seluruh urusan software dan digital di sana: tiga website perusahaan, dealer management system, pelaporan data, dan media sosial."
     },
     "points": [
       {
-        "en": "Built three company websites (TOM, Ford, Baic) in PHP Native, WordPress and TypeScript, including a CRM for test-drive bookings and inquiries. All three are internal projects, not yet released to the public.",
-        "id": "Membangun tiga website perusahaan (TOM, Ford, Baic) dengan PHP Native, WordPress, dan TypeScript, termasuk CRM untuk booking test drive dan inquiry. Ketiganya proyek internal yang belum dirilis publik."
+        "en": "Led IT infrastructure and digital initiatives as one of two members of the IT team: a colleague focused on hardware and support while I led all software and digital operations.",
+        "id": "Memimpin infrastruktur IT dan inisiatif digital sebagai salah satu dari dua anggota tim IT: rekan saya fokus pada hardware dan support, sementara saya memimpin seluruh operasional software dan digital."
       },
       {
-        "en": "Super administrator of the Dealer Management System across the full sales and service transaction lifecycle.",
-        "id": "Super administrator Dealer Management System untuk seluruh siklus transaksi penjualan dan servis."
+        "en": "Built and maintained three company websites (TOM Dealers Group, Ford and Baic) solo using PHP Native, WordPress and TypeScript, featuring dealer information, product catalogs, news and blog content, and a CRM for test-drive bookings and enquiries.",
+        "id": "Membangun dan merawat tiga website perusahaan (TOM Dealers Group, Ford, dan Baic) sendirian dengan PHP Native, WordPress, dan TypeScript, berisi informasi dealer, katalog produk, berita dan blog, serta CRM untuk booking test drive dan pertanyaan pelanggan."
       },
       {
-        "en": "Validate DMS data against team submissions and build dashboards for sales and service decisions.",
-        "id": "Memvalidasi data DMS terhadap laporan tim dan membangun dashboard untuk keputusan penjualan dan servis."
+        "en": "Served as Super Administrator of the Dealer Management System (DMS), managing the full lifecycle of sales and service transactions.",
+        "id": "Menjadi Super Administrator Dealer Management System (DMS), mengelola seluruh siklus transaksi penjualan dan servis."
       },
       {
-        "en": "Lead social media strategy across all company accounts, growing an organic following to 22.3K.",
-        "id": "Memimpin strategi media sosial di seluruh akun perusahaan hingga mencapai 22,3K pengikut organik."
+        "en": "Extracted and validated DMS data against team submissions, then built dashboards and lightweight analysis, updated alongside management reporting needs, to support sales and service decisions.",
+        "id": "Mengambil dan memvalidasi data DMS terhadap laporan tim, lalu membangun dashboard dan analisis ringan, diperbarui mengikuti kebutuhan laporan manajemen, untuk mendukung keputusan penjualan dan servis."
+      },
+      {
+        "en": "Led social media strategy and content across all company accounts, growing an organic following to 22.3K through consistent content creation, scheduling, audience engagement and performance analysis.",
+        "id": "Memimpin strategi dan konten media sosial di seluruh akun perusahaan, menumbuhkan pengikut organik hingga 22,3K lewat pembuatan konten yang konsisten, penjadwalan, interaksi dengan audiens, dan analisis performa."
+      },
+      {
+        "en": "Managed all print and digital design assets for dealer and operational needs, and served as digital PIC for the Ford and Baic grand opening.",
+        "id": "Mengelola semua aset desain cetak dan digital untuk kebutuhan dealer dan operasional, serta menjadi PIC digital untuk grand opening Ford dan Baic."
+      },
+      {
+        "en": "Oversaw security surveillance systems (CCTV, DVR/NVR) across two dealer locations (Head Office and Ford PIK 2).",
+        "id": "Mengawasi sistem keamanan CCTV (DVR/NVR) di dua lokasi dealer (Head Office dan Ford PIK 2)."
       }
     ],
     "stack": [
@@ -85,14 +189,15 @@
       {
         "image": "/uploads/experience/WhatsApp Image 2026-12-11 at 5.54.15 PM2.jpeg"
       }
-    ]
+    ],
+    "location": "Jakarta"
   },
   {
     "company": "Infomedia Nusantara",
     "slug": "infomedia-nusantara",
     "companyNote": {
-      "en": "Telkom subsidiary",
-      "id": "Anak perusahaan Telkom"
+      "en": "Telkom Group subsidiary",
+      "id": "Anak perusahaan Telkom Group"
     },
     "role": "IT Infrastructure & Core Development Intern",
     "period": {
@@ -106,16 +211,24 @@
     },
     "points": [
       {
-        "en": "Built a prototype engine merging two database servers into one, later adopted by the internal team, and extended it to TiDB.",
-        "id": "Membangun prototipe engine yang menggabungkan dua server database menjadi satu, kemudian dipakai tim internal, lalu dikembangkan untuk TiDB."
+        "en": "Built a prototype database engine to merge data from two separate database servers into a single server, later adopted for internal team use.",
+        "id": "Membangun prototipe engine database untuk menggabungkan data dari dua server database terpisah ke satu server, yang kemudian dipakai tim internal."
       },
       {
-        "en": "Developed a PHP web app to back up and restore selected databases and tables across all Issabel servers.",
-        "id": "Mengembangkan aplikasi web PHP untuk backup dan restore database serta tabel pilihan di seluruh server Issabel."
+        "en": "Extended the prototype to integrate with TiDB as the target server, adding custom API parameters for cross-database data handling.",
+        "id": "Mengembangkan prototipe itu agar terhubung ke TiDB sebagai server tujuan, dengan parameter API khusus untuk mengolah data lintas database."
       },
       {
-        "en": "Set up and managed Linux VMs for testing and production; researched Issabel 5, Asterisk and TiDB for IP PBX and VoIP systems.",
-        "id": "Menyiapkan dan mengelola VM Linux untuk testing dan produksi; meriset Issabel 5, Asterisk, dan TiDB untuk sistem IP PBX dan VoIP."
+        "en": "Independently developed a PHP web application to back up and restore databases across all Issabel servers, letting users select specific databases and tables for backup.",
+        "id": "Mengembangkan sendiri aplikasi web PHP untuk backup dan restore database di seluruh server Issabel, tempat pengguna bisa memilih database dan tabel tertentu untuk dibackup."
+      },
+      {
+        "en": "Set up and managed multiple Linux virtual machines (VMs) for testing and production environments.",
+        "id": "Menyiapkan dan mengelola beberapa virtual machine (VM) Linux untuk lingkungan testing dan produksi."
+      },
+      {
+        "en": "Independently researched and worked with telephony infrastructure technologies (Issabel 5, Asterisk, TiDB) to support IP PBX, VoIP gateway and conference server systems.",
+        "id": "Meriset dan bekerja sendiri dengan teknologi infrastruktur telepon (Issabel 5, Asterisk, TiDB) untuk mendukung sistem IP PBX, VoIP gateway, dan server konferensi."
       }
     ],
     "stack": [
@@ -139,7 +252,8 @@
     "projects": [
       "db-merge-engine",
       "issabel-backup"
-    ]
+    ],
+    "location": "Jakarta"
   },
   {
     "company": "Panento (Panen Crypto)",
@@ -160,8 +274,12 @@
     },
     "points": [
       {
-        "en": "Designed the company website UI in Figma, translating the startup's branding into wireframes and a functional layout.",
-        "id": "Mendesain UI website perusahaan di Figma, menerjemahkan branding startup menjadi wireframe dan layout yang fungsional."
+        "en": "Designed the UI/UX for the company website in Figma, collaborating closely with a fellow team member on the platform's visual direction.",
+        "id": "Mendesain UI/UX website perusahaan di Figma, bekerja sama erat dengan seorang rekan tim dalam arah visual platform."
+      },
+      {
+        "en": "Developed wireframes and design concepts translating the startup's branding into a functional website layout over a 3-month design cycle.",
+        "id": "Membuat wireframe dan konsep desain yang menerjemahkan branding startup menjadi layout website yang fungsional, dalam siklus desain 3 bulan."
       }
     ],
     "stack": [
@@ -170,6 +288,7 @@
         "label": "Figma"
       }
     ],
-    "projects": []
+    "projects": [],
+    "location": "Remote"
   }
 ]

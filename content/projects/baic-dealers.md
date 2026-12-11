@@ -51,7 +51,7 @@ cover_caption:
 hidden: false
 featured: true
 case_study: true
-order: 5
+order: 9
 status: internal
 links:
   live: ""
