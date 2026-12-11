@@ -1,27 +1,28 @@
 ---
 # Facts come from the explore-togean repository (README, package.json, git history 2 Oct to
-# 23 Oct 2026), read on 2026-12-11. Only the owner's part is described: his 8 commits from 5 to
-# 23 Oct (itineraries managed in the admin with their PDF sent by email, the itinerary pages, the
-# public site's header and cards on phones, the editor's [TODO] warning, CI fixes). Not his: the
-# Cloudflare Pages deploy (another engineer). The 21 commits under the shared company account
-# (the blog admin, API and static publisher, stays, transport, destinations, cruises, the admin
-# assistant, and the 20 Oct return to the earlier public design) are not described until the
-# owner confirms which are his. The live site uses that earlier design, so the screenshots do not
-# show the owner's public-site work.
+# 23 Oct 2026), read on 2026-12-11, and the owner's answers (2026-12-11). Described as the
+# owner's: his 8 commits from 5 to 23 Oct (itineraries managed in the admin with their PDF sent
+# by email, the itinerary pages, the public site's header and cards on phones, the editor's
+# [TODO] warning, CI fixes) and, by his confirmation, the commits under the shared company account
+# for the blog admin, the API, the static publisher and the admin assistant (2, 7 and 21 Oct).
+# Not claimed: the other shared-account commits (public design changes, deploy over the
+# guide-tables database, README) and the 20 Oct return to the earlier public design, which the
+# company restored; the live site uses that design, so the screenshots do not show the owner's
+# public-site work. Not his: the Cloudflare Pages deploy (another engineer, deploy and CI).
 # Screenshots were taken from the public site exploretogean.com on 2026-12-11 at 1440 px.
 
 # ===== Identity =====
 slug: explore-togean
 title:
-  en: "Explore Togean, itineraries for a travel guide"
-  id: "Explore Togean, itinerary untuk panduan wisata"
+  en: "Explore Togean, a travel guide with its own admin"
+  id: "Explore Togean, panduan wisata dengan admin sendiri"
 short_title: Explore Togean
 summary:
-  en: A travel guide and encyclopedia of the Togean Islands, published as static pages from its own admin. I added day-by-day itineraries that editors manage in the admin and readers can receive as a PDF by email.
-  id: Panduan wisata dan ensiklopedia Kepulauan Togean, yang diterbitkan sebagai halaman statis dari admin miliknya sendiri. Saya menambahkan itinerary harian yang dikelola editor di admin dan bisa diterima pembaca sebagai PDF lewat email.
+  en: A travel guide and encyclopedia of the Togean Islands. I built its admin, API and static publisher, an assistant inside the admin, and day-by-day itineraries that readers can receive as a PDF by email.
+  id: Panduan wisata dan ensiklopedia Kepulauan Togean. Saya membangun admin, API, dan publisher statisnya, asisten di dalam admin, serta itinerary harian yang bisa diterima pembaca sebagai PDF lewat email.
 role:
-  en: "Full-stack developer: itineraries, from the admin to the PDF email"
-  id: "Full-stack developer: itinerary, dari admin sampai email PDF"
+  en: "Full-stack developer: admin, API, static publisher, assistant and itineraries"
+  id: "Full-stack developer: admin, API, publisher statis, asisten, dan itinerary"
 period:
   en: "Oct 2026"
   id: "Okt 2026"
@@ -56,21 +57,33 @@ links:
 
 # ===== Case study =====
 context_problem:
-  en: "Explore Togean reads like a guidebook and sends readers on to Togean Cruise and Togean Ticket. Its pages are written as static files when an editor publishes, so the site keeps working with the admin switched off. Readers planning a trip needed a way to see a route day by day and take it with them. My part was itineraries: a place for editors to build them in the admin, pages that show them, and a PDF a reader can ask for by email. The live site currently runs an older design restored by the company, not my version, so the screenshots here do not show my itinerary pages."
-  id: "Explore Togean dibaca seperti buku panduan dan mengarahkan pembaca ke Togean Cruise dan Togean Ticket. Halamannya ditulis sebagai file statis saat editor menerbitkan, sehingga situs tetap berjalan walaupun admin dimatikan. Pembaca yang merencanakan perjalanan butuh cara melihat rute per hari dan membawanya. Bagian saya adalah itinerary: tempat editor menyusunnya di admin, halaman yang menampilkannya, dan PDF yang bisa diminta pembaca lewat email. Situs live saat ini memakai desain lama yang dikembalikan oleh perusahaan, bukan versi saya, sehingga screenshot di sini tidak menampilkan halaman itinerary buatan saya."
+  en: "Explore Togean reads like a guidebook and sends readers on to Togean Cruise and Togean Ticket. Its pages are written as static files when an editor publishes, so the site keeps working with the admin switched off. I built the admin and its API, where editors manage posts, places to stay, transport routes, destinations and cruises, the publisher that writes the static pages, and an assistant inside the admin. Then I added itineraries: editors build them day by day, and a reader can ask for one as a PDF by email. The live site currently runs an older design restored by the company, not my version, so the screenshots here do not show my itinerary pages."
+  id: "Explore Togean dibaca seperti buku panduan dan mengarahkan pembaca ke Togean Cruise dan Togean Ticket. Halamannya ditulis sebagai file statis saat editor menerbitkan, sehingga situs tetap berjalan walaupun admin dimatikan. Saya membangun admin dan API-nya, tempat editor mengelola tulisan, penginapan, rute transportasi, destinasi, dan cruise, publisher yang menulis halaman statis, dan asisten di dalam admin. Lalu saya menambahkan itinerary: editor menyusunnya per hari, dan pembaca bisa memintanya sebagai PDF lewat email. Situs live saat ini memakai desain lama yang dikembalikan oleh perusahaan, bukan versi saya, sehingga screenshot di sini tidak menampilkan halaman itinerary buatan saya."
 features:
   - title:
-      en: Itineraries in the admin
-      id: Itinerary di admin
+      en: A blog admin and its API
+      id: Admin blog dan API-nya
     text:
-      en: Editors build day-by-day trips in the admin, next to the posts, stays and routes they already manage there.
-      id: Editor menyusun perjalanan per hari di admin, di samping tulisan, penginapan, dan rute yang sudah mereka kelola di sana.
+      en: Posts, pages, categories, tags, authors and media, plus places to stay, transport routes, destinations and cruises, each with its own screen.
+      id: Tulisan, halaman, kategori, tag, penulis, dan media, ditambah penginapan, rute transportasi, destinasi, dan cruise, masing-masing dengan layarnya sendiri.
   - title:
-      en: Itinerary pages
-      id: Halaman itinerary
+      en: A static publisher
+      id: Publisher statis
     text:
-      en: A comparison table of the itineraries, timeline cards for each day, and a popup to ask for the PDF.
-      id: Tabel perbandingan itinerary, kartu timeline untuk setiap hari, dan popup untuk meminta PDF.
+      en: A page's HTML file is written when an editor publishes it, so the public site keeps working with the admin and database switched off.
+      id: File HTML sebuah halaman ditulis saat editor menerbitkannya, sehingga situs publik tetap berjalan walaupun admin dan database dimatikan.
+  - title:
+      en: An assistant in the admin
+      id: Asisten di admin
+    text:
+      en: It proposes a new order for the places to stay, drafts articles with an article maker that draws on fact cards, and can look things up on the web.
+      id: Asisten ini mengusulkan urutan baru untuk penginapan, menyusun draf artikel lewat article maker yang memakai kartu fakta, dan bisa mencari informasi di web.
+  - title:
+      en: Itineraries day by day
+      id: Itinerary per hari
+    text:
+      en: Editors build trips day by day in the admin; the pages show a comparison table and timeline cards for each day.
+      id: Editor menyusun perjalanan per hari di admin; halamannya menampilkan tabel perbandingan dan kartu timeline untuk setiap hari.
   - title:
       en: The PDF by email
       id: PDF lewat email
@@ -95,6 +108,12 @@ architecture:
       note: public site
   image: ""
 decisions:
+  - title:
+      en: Pages written at publish time
+      id: Halaman ditulis saat diterbitkan
+    reason:
+      en: Nothing is rendered per request. Publishing writes the page's file, so the guide stays up even when the admin or the database is down.
+      id: Tidak ada yang dirender per request. Menerbitkan berarti menulis file halamannya, sehingga panduan tetap bisa dibuka walaupun admin atau database mati.
   - title:
       en: Itineraries as content, not code
       id: Itinerary sebagai konten, bukan kode
