@@ -108,6 +108,7 @@ export function ExperienceDetail({ job }: { job: Job }) {
   const facts = [
     { label: pick(text.info.company), value: note ? `${job.company} · ${note}` : job.company },
     { label: pick(text.info.period), value: pick(job.period) },
+    ...(job.location?.trim() ? [{ label: pick(text.info.location), value: job.location.trim() }] : []),
     { label: pick(text.info.status), value: pick(job.current ? text.info.current : text.info.past) },
   ]
 

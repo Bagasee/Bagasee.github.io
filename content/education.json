@@ -1,5 +1,5 @@
 [
-  { "period": { "en": "2024 to 2026", "id": "2024 sampai 2026" }, "title": "Universitas Trilogi", "desc": { "en": "Bachelor's in Informatics Engineering (S.Kom)", "id": "S1 Teknik Informatika (S.Kom)" } },
-  { "period": { "en": "2022 to 2024", "id": "2022 sampai 2024" }, "title": "CCIT FTUI, Universitas Indonesia", "desc": { "en": "International certification in Software Engineering", "id": "Sertifikasi internasional Software Engineering" } },
-  { "period": { "en": "Certified", "id": "Tersertifikasi" }, "title": "NIIT", "desc": { "en": "Information Technology certification", "id": "Sertifikasi Teknologi Informasi" } }
+  { "period": { "en": "Sep 2024 to Aug 2026", "id": "Sep 2024 sampai Agu 2026" }, "title": "Universitas Trilogi", "desc": { "en": "Bachelor of Computer Science (S.Kom), Informatics Engineering", "id": "Sarjana Komputer (S.Kom), Teknik Informatika" } },
+  { "period": { "en": "Sep 2022 to Nov 2024", "id": "Sep 2022 sampai Nov 2024" }, "title": "CCIT FTUI, Universitas Indonesia", "desc": { "en": "International Certification in Software Engineering", "id": "Sertifikasi Internasional Software Engineering" } },
+  { "period": { "en": "Certified", "id": "Tersertifikasi" }, "title": "NIIT", "desc": { "en": "Information Technology Certification", "id": "Sertifikasi Teknologi Informasi" } }
 ]

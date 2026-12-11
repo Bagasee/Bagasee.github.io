@@ -24,27 +24,43 @@
     }
   },
   "intro": {
-    "en": "I'm Bagas. I studied Informatics Engineering and have since worked on web apps, databases, servers and mobile apps. I like understanding a problem fully before writing code, then building the simplest solution that solves it well.",
-    "id": "Saya Bagas. Saya belajar Teknik Informatika dan sejak itu mengerjakan aplikasi web, database, server, hingga aplikasi mobile. Saya suka memahami masalah secara utuh sebelum menulis kode, lalu membangun solusi paling sederhana yang menyelesaikannya dengan baik."
+    "en": "I'm Bagas, a full stack software engineer with a Bachelor's in Informatics Engineering and an international software engineering certification from CCIT FTUI, Universitas Indonesia. I build web applications end to end, from front end and APIs to database design and CMS, mainly with Next.js, React, TypeScript, Node.js, PHP, PostgreSQL and MySQL, and I design features around user needs and company goals.",
+    "id": "Saya Bagas, full stack software engineer lulusan S1 Teknik Informatika dengan sertifikasi internasional software engineering dari CCIT FTUI, Universitas Indonesia. Saya membangun aplikasi web dari ujung ke ujung, dari front end dan API sampai desain database dan CMS, terutama dengan Next.js, React, TypeScript, Node.js, PHP, PostgreSQL, dan MySQL, dan saya merancang fitur berdasarkan kebutuhan pengguna dan tujuan perusahaan."
   },
-  "stack": ["PHP", "TypeScript", "JavaScript", "Java", "MySQL", "Linux"],
+  "stack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Node.js",
+    "PHP",
+    "PostgreSQL"
+  ],
   "metrics": [
     {
-      "value": { "en": "3", "id": "3" },
+      "value": {
+        "en": "7",
+        "id": "7"
+      },
       "label": {
-        "en": "company websites built for a Ford and Baic dealer group, internal and not yet released",
-        "id": "website perusahaan yang dibangun untuk grup dealer Ford dan Baic, proyek internal yang belum dirilis publik"
+        "en": "travel brands",
+        "id": "brand travel"
       }
     },
     {
-      "value": { "en": "2 → 1", "id": "2 → 1" },
+      "value": {
+        "en": "2 → 1",
+        "id": "2 → 1"
+      },
       "label": {
         "en": "database servers merged by a tool I built at Infomedia, adopted by the team",
         "id": "server database digabung oleh tool buatan saya di Infomedia, lalu dipakai tim"
       }
     },
     {
-      "value": { "en": "22.3K", "id": "22,3K" },
+      "value": {
+        "en": "22.3K",
+        "id": "22,3K"
+      },
       "label": {
         "en": "organic followers grown across the dealer group's accounts",
         "id": "pengikut organik di seluruh akun grup dealer"
@@ -61,8 +77,8 @@
       "id": "Saya lulusan S1 Teknik Informatika Universitas Trilogi dan memegang sertifikasi internasional Software Engineering dari CCIT FTUI."
     },
     {
-      "en": "On a two-person IT team, I own everything software and digital: web development, the dealer management system, data reporting and the company's online presence. Before that I built database tooling at a Telkom subsidiary and designed UI for a crypto startup.",
-      "id": "Di tim IT yang hanya beranggotakan dua orang, saya memegang seluruh urusan software dan digital: pengembangan web, dealer management system, pelaporan data, dan kehadiran online perusahaan. Sebelumnya saya membangun tool database di anak perusahaan Telkom dan mendesain UI untuk startup crypto."
+      "en": "At PT Canard Money Indonesia I build and maintain the websites and systems of seven travel and hospitality brands, including Togean Ticket, which I built solo. Before that I led all software and digital work on a two-person IT team at a Ford and Baic dealer group, built database tooling at a Telkom subsidiary and designed UI for a crypto startup.",
+      "id": "Di PT Canard Money Indonesia saya membangun dan merawat website serta sistem tujuh brand travel dan hospitality, termasuk Togean Ticket yang saya bangun sendirian. Sebelumnya saya memimpin seluruh pekerjaan software dan digital di tim IT dua orang pada grup dealer Ford dan Baic, membangun tool database di anak perusahaan Telkom, dan mendesain UI untuk startup crypto."
     },
     {
       "en": "I'm comfortable across the full lifecycle (frontend, backend, database design and deployment) and I want to bring that to a team building products at scale.",
@@ -72,27 +88,63 @@
   "facts": [
     {
       "key": "now",
-      "label": { "en": "Now", "id": "Saat ini" },
-      "title": { "en": "Head IT & Digital", "id": "Head IT & Digital" },
-      "sub": { "en": "TOM Dealers Group", "id": "TOM Dealers Group" }
+      "label": {
+        "en": "Now",
+        "id": "Saat ini"
+      },
+      "title": {
+        "en": "Software Engineer",
+        "id": "Software Engineer"
+      },
+      "sub": {
+        "en": "PT Canard Money Indonesia",
+        "id": "PT Canard Money Indonesia"
+      }
     },
     {
       "key": "location",
-      "label": { "en": "Based in", "id": "Domisili" },
-      "title": { "en": "South Tangerang", "id": "Tangerang Selatan" },
-      "sub": { "en": "Indonesia · UTC+7", "id": "Indonesia · UTC+7" }
+      "label": {
+        "en": "Based in",
+        "id": "Domisili"
+      },
+      "title": {
+        "en": "South Tangerang",
+        "id": "Tangerang Selatan"
+      },
+      "sub": {
+        "en": "Indonesia · UTC+7",
+        "id": "Indonesia · UTC+7"
+      }
     },
     {
       "key": "education",
-      "label": { "en": "Education", "id": "Pendidikan" },
-      "title": { "en": "S.Kom, 2026", "id": "S.Kom, 2026" },
-      "sub": { "en": "Universitas Trilogi", "id": "Universitas Trilogi" }
+      "label": {
+        "en": "Education",
+        "id": "Pendidikan"
+      },
+      "title": {
+        "en": "S.Kom, 2026",
+        "id": "S.Kom, 2026"
+      },
+      "sub": {
+        "en": "Universitas Trilogi",
+        "id": "Universitas Trilogi"
+      }
     },
     {
       "key": "languages",
-      "label": { "en": "Languages", "id": "Bahasa" },
-      "title": { "en": "Indonesian, English", "id": "Indonesia, Inggris" },
-      "sub": { "en": "Work-ready in both", "id": "Siap kerja di keduanya" }
+      "label": {
+        "en": "Languages",
+        "id": "Bahasa"
+      },
+      "title": {
+        "en": "Indonesian, English",
+        "id": "Indonesia, Inggris"
+      },
+      "sub": {
+        "en": "Work-ready in both",
+        "id": "Siap kerja di keduanya"
+      }
     }
   ],
   "contact": {

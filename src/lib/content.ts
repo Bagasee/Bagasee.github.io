@@ -60,6 +60,8 @@ export interface Experience {
   role: string
   period: Localized
   current: boolean
+  /** City or "Remote", shown on the detail page. */
+  location?: string | null
   /** One sentence, first line inside the opened card. */
   summary?: Localized
   /** Achievements, listed under the summary. */

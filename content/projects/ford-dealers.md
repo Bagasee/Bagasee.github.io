@@ -52,7 +52,7 @@ cover_caption:
 hidden: false
 featured: true
 case_study: true
-order: 4
+order: 8
 status: internal
 links:
   live: ""

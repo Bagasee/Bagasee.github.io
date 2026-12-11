@@ -110,6 +110,7 @@ content:
       - { name: role, label: Role, type: string }
       - { name: period, label: Period, component: i18nString, description: 'Written as "Nov 2024 to now" / "Nov 2024 sampai sekarang".' }
       - { name: current, label: Current position, type: boolean }
+      - { name: location, label: Location, type: string, description: 'City, or Remote. Shown in the detail page facts.' }
       - { name: summary, label: Summary (one sentence), component: i18nText, description: 'First line inside the opened card. Leave empty to show only the bullet points.' }
       - { name: points, label: Bullet points (achievements), component: i18nText, list: true }
       - name: stack
@@ -118,7 +119,7 @@ content:
         type: object
         list: true
         fields:
-          - { name: icon, label: Icon, type: string, description: 'Simple Icons slug, same list as the Stack rail: php, javascript, typescript, wordpress, mysql, tidb, linux, figma, html5, css, openjdk, hibernate, androidstudio. For any other tool (e.g. Canva, CapCut) leave this empty and upload a Logo image instead. Leave both empty to show { }.' }
+          - { name: icon, label: Icon, type: string, description: 'Simple Icons slug, same list as the Stack rail: php, javascript, typescript, wordpress, mysql, tidb, linux, figma, html5, css, openjdk, hibernate, androidstudio, nextdotjs, react, tailwindcss, prisma, postgresql, nodedotjs, xendit, posthog, googleanalytics. For any other tool (e.g. Canva, CapCut) leave this empty and upload a Logo image instead. Leave both empty to show { }.' }
           - { name: image, label: Logo image (optional), type: image, options: { path: public/uploads/logos }, description: 'For tools not in the Icon list, e.g. Canva or CapCut. Upload a transparent PNG or an SVG of the logo shape; it is shown in one colour like the other logos. Wins over Icon.' }
           - { name: label, label: Name, type: string, required: true }
       - name: projects

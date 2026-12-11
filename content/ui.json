@@ -83,6 +83,7 @@
         "label": { "en": "Position facts", "id": "Fakta posisi" },
         "company": { "en": "Company", "id": "Perusahaan" },
         "period": { "en": "Period", "id": "Periode" },
+        "location": { "en": "Location", "id": "Lokasi" },
         "status": { "en": "Status", "id": "Status" },
         "current": { "en": "Current position", "id": "Posisi saat ini" },
         "past": { "en": "Past position", "id": "Posisi sebelumnya" }
