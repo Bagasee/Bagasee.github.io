@@ -1,4 +1,4 @@
-// Prerenders /work and every /work/<slug> to static HTML (CASESTUDY.md section 1), and writes the sitemap.
+// Prerenders /work, every /work/<slug>, /experience, /toolkit and /contact to static HTML, and writes the sitemap.
 // Runs after `vite build` (client, dist/) and `vite build --ssr` (dist-ssr/).
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 const root = join(import.meta.dirname, '..')
 const dist = join(root, 'dist')
 const ssrDir = join(root, 'dist-ssr')
-const { paths, render, metaFor } = await import(pathToFileURL(join(ssrDir, 'work-ssr.js')).href)
+const { paths, render, metaFor } = await import(pathToFileURL(join(ssrDir, 'pages-ssr.js')).href)
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const head = (m) =>
@@ -30,9 +30,9 @@ const head = (m) =>
     `<meta name="twitter:image" content="${esc(m.image)}" />`,
   ].join('\n    ')
 
-const template = await readFile(join(dist, 'work.html'), 'utf8')
+const template = await readFile(join(dist, 'pages.html'), 'utf8')
 for (const marker of ['<!--app-head-->', '<!--app-html-->']) {
-  if (!template.includes(marker)) throw new Error(`work.html is missing ${marker}`)
+  if (!template.includes(marker)) throw new Error(`pages.html is missing ${marker}`)
 }
 
 const written = []
@@ -56,4 +56,6 @@ ${urls.map((u) => `  <url>\n    <loc>https://bagasee.github.io${u === '/' ? '/' 
 `
 await writeFile(join(dist, 'sitemap.xml'), sitemap)
 await rm(ssrDir, { recursive: true, force: true })
+// The shell is only a template; every real page has its own file now.
+await rm(join(dist, 'pages.html'), { force: true })
 console.log(`prerendered ${written.length} pages: ${written.join(', ')}`)

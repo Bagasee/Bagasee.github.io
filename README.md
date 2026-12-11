@@ -35,14 +35,14 @@ public/
 src/
   components/       one component per section + ui/ helpers
   lib/content.ts    content imports + TypeScript types + link helpers
-  work/             /work index and the case study template (CaseStudy.tsx)
-  work-main.tsx     browser entry for /work pages
-  work-ssr.tsx      build-time entry used by scripts/prerender.mjs
+  pages/            /work, /work/<slug>, /experience, /toolkit and /contact (routes.ts lists them)
+  pages-main.tsx    browser entry for those pages
+  pages-ssr.tsx     build-time entry used by scripts/prerender.mjs
   lib/i18n.tsx      LanguageProvider, useT(), pick()
   lib/theme.tsx     ThemeProvider (dark/light, saved in localStorage)
   styles/index.css  design tokens (CSS variables), Tailwind theme, keyframes
 404.html          custom 404 page (second Vite entry)
-work.html         HTML shell for /work pages (third entry, filled in by the prerender)
+pages.html        HTML shell for those pages (third entry, filled in by the prerender)
 scripts/          frontmatter reader, prerender + sitemap
 CASESTUDY.md      case study page spec and content schema
 .pages.yml        Pages CMS configuration
