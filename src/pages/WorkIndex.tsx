@@ -43,31 +43,20 @@ function Row({ project, index }: { project: Project; index: number }) {
   )
 }
 
+/** Every visible project in one list, in CMS order. */
 export function WorkIndex() {
   const { pick } = useT()
-  const featured = projects.filter((p) => p.featured)
-  const others = projects.filter((p) => !p.featured)
   return (
     <main id="main" className="container-x">
       <PageHeader label={pick(ui.work.label)} title={pick(ui.work.title)} intro={pick(ui.work.intro)} />
 
-      {[
-        { id: 'featured', title: pick(ui.work.featured), list: featured, start: 0 },
-        { id: 'others', title: pick(ui.work.others), list: others, start: featured.length },
-      ]
-        .filter((g) => g.list.length > 0)
-        .map((g) => (
-          <Reveal as="section" key={g.id} className="mt-20">
-            <h2 id={`work-${g.id}`} className="t-h3 m-0">
-              {g.title}
-            </h2>
-            <ol aria-labelledby={`work-${g.id}`} className="m-0 mt-6 list-none border-t border-line p-0">
-              {g.list.map((p, i) => (
-                <Row key={p.slug} project={p} index={g.start + i} />
-              ))}
-            </ol>
-          </Reveal>
-        ))}
+      <Reveal as="section" className="mt-20">
+        <ol aria-label={pick(ui.work.title)} className="m-0 list-none border-t border-line p-0">
+          {projects.map((p, i) => (
+            <Row key={p.slug} project={p} index={i} />
+          ))}
+        </ol>
+      </Reveal>
     </main>
   )
 }
