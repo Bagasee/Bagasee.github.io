@@ -68,7 +68,26 @@ export interface Experience {
   stack?: LogoItem[] | null
   /** Project slugs. A visible case study links to /work/<slug>; any other project is shown as a plain name. */
   projects?: string[] | null
+  /** Address of the detail page, /experience/<slug>. Falls back to the company name in lowercase-dash form. */
+  slug?: string | null
+  /** Detail page: a longer account of the job. A blank line starts a new paragraph. */
+  about?: Localized | null
+  /** Detail page: notable pieces of work, each with a short title and a few sentences. */
+  highlights?: { title?: Localized; text?: Localized }[] | null
+  /** Detail page: screenshots, documents or photos that back the work up. */
+  evidence?: { image: string; caption?: Localized; group?: Localized }[] | null
 }
+
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^\w\s-]/g, ' ')
+    .trim()
+    .replace(/[\s_-]+/g, '-')
+
+/** The /experience/<slug> address of a position. */
+export const experienceSlug = (job: Experience) => job.slug?.trim() || slugify(job.company)
 
 /** How a featured project's evidence is framed when shown. */
 export type PanelType = 'browser' | 'phone' | 'diagram'

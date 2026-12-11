@@ -6,6 +6,7 @@ import { startSmoothScroll } from '../lib/smooth-scroll'
 import NotFound from '../NotFound'
 import { CaseStudy } from './CaseStudy'
 import { resolveRoute, sectionOf } from './routes'
+import { ExperienceDetail } from './ExperienceDetail'
 import { ContactPage, ExperiencePage, ToolkitPage } from './SectionPages'
 import { WorkIndex } from './WorkIndex'
 
@@ -21,6 +22,7 @@ export function PageApp({ path }: { path: string }) {
       {route.kind === 'work' && <WorkIndex />}
       {route.kind === 'case' && <CaseStudy key={route.project.slug} project={route.project} />}
       {route.kind === 'experience' && <ExperiencePage />}
+      {route.kind === 'job' && <ExperienceDetail key={route.job.company + route.job.role} job={route.job} />}
       {route.kind === 'toolkit' && <ToolkitPage />}
       {route.kind === 'contact' && <ContactPage />}
       <div className="mt-24">

@@ -75,7 +75,25 @@
     "experience": {
       "label": { "en": "Experience", "id": "Pengalaman" },
       "intro": { "en": "Every position so far, newest first. Open one to see what I did there, the tools I used and the projects that came out of it.", "id": "Semua posisi sejauh ini, dari yang terbaru. Buka salah satunya untuk melihat apa yang saya kerjakan di sana, alat yang saya pakai, dan proyek yang lahir dari situ." },
-      "meta": { "en": "Experience · Bagas Setya Nugraha", "id": "Pengalaman · Bagas Setya Nugraha" }
+      "meta": { "en": "Experience · Bagas Setya Nugraha", "id": "Pengalaman · Bagas Setya Nugraha" },
+      "viewDetails": { "en": "View details", "id": "Lihat detail" },
+      "position": { "en": "Position {n}", "id": "Posisi {n}" },
+      "next": { "en": "Next position", "id": "Posisi berikutnya" },
+      "info": {
+        "label": { "en": "Position facts", "id": "Fakta posisi" },
+        "company": { "en": "Company", "id": "Perusahaan" },
+        "period": { "en": "Period", "id": "Periode" },
+        "status": { "en": "Status", "id": "Status" },
+        "current": { "en": "Current position", "id": "Posisi saat ini" },
+        "past": { "en": "Past position", "id": "Posisi sebelumnya" }
+      },
+      "sections": {
+        "overview": { "label": { "en": "Overview", "id": "Gambaran" }, "title": { "en": "The job", "id": "Pekerjaannya" } },
+        "work": { "label": { "en": "What I did", "id": "Yang saya kerjakan" }, "title": { "en": "What I was responsible for", "id": "Yang menjadi tanggung jawab saya" } },
+        "highlights": { "label": { "en": "Highlights", "id": "Sorotan" }, "title": { "en": "Notable work", "id": "Pekerjaan penting" } },
+        "tools": { "label": { "en": "Tools & projects", "id": "Alat & proyek" }, "title": { "en": "What I used and what came of it", "id": "Yang saya pakai dan hasilnya" } },
+        "evidence": { "label": { "en": "Evidence", "id": "Bukti kerja" }, "title": { "en": "Proof of the work", "id": "Bukti dari pekerjaan ini" } }
+      }
     },
     "toolkit": {
       "label": { "en": "Toolkit", "id": "Toolkit" },
