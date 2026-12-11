@@ -27,8 +27,8 @@ period:
   en: "Oct to Nov 2026"
   id: "Okt sampai Nov 2026"
 team:
-  en: "[PERLU KONFIRMASI]"
-  id: "[PERLU KONFIRMASI]"
+  en: "2 people: I built the app (front end, admin, API), whygwn handled deploy and CI"
+  id: "2 orang: saya di aplikasi (front end, admin, API), whygwn di deploy dan CI"
 context:
   en: "Company project, PT Canard Money Indonesia"
   id: "Proyek perusahaan, PT Canard Money Indonesia"
@@ -57,8 +57,8 @@ links:
 
 # ===== Case study =====
 context_problem:
-  en: "Komodo Backpackers offers seats and cabins on shared boats around Komodo National Park, for travellers on a budget. The company already runs a cabin-based cruise platform. I built this brand from scratch on the same menus with a simpler model: an admin where staff enter operators, boats, destinations, meeting points, trips and departures, a read-only public API, and a static guest site in fourteen languages that reads it."
-  id: "Komodo Backpackers menawarkan kursi dan kabin di kapal bersama di sekitar Taman Nasional Komodo, untuk wisatawan berbudget hemat. Perusahaan sudah punya platform cruise berbasis kabin. Saya membangun brand ini dari nol dengan menu yang sama dan model yang lebih sederhana: admin tempat staf mengisi operator, kapal, destinasi, titik kumpul, trip, dan keberangkatan, API publik baca-saja, dan situs tamu statis dalam empat belas bahasa yang membacanya."
+  en: "Komodo Backpackers offers seats and cabins on shared boats around Komodo National Park, for travellers on a budget. The company already runs a cabin-based cruise platform. I built this brand from scratch on the same menus with a simpler model: an admin where staff enter operators, boats, destinations, meeting points, trips and departures, a read-only public API, and a static guest site in fourteen languages that reads it. The first admin and API were mine; since 12 Nov 2026 the guest site reads the company's core API instead."
+  id: "Komodo Backpackers menawarkan kursi dan kabin di kapal bersama di sekitar Taman Nasional Komodo, untuk wisatawan berbudget hemat. Perusahaan sudah punya platform cruise berbasis kabin. Saya membangun brand ini dari nol dengan menu yang sama dan model yang lebih sederhana: admin tempat staf mengisi operator, kapal, destinasi, titik kumpul, trip, dan keberangkatan, API publik baca-saja, dan situs tamu statis dalam empat belas bahasa yang membacanya. Admin dan API awal saya yang membangun; sejak 12 Nov 2026 situs tamu membaca API inti perusahaan."
 features:
   - title:
       en: An admin for the whole catalogue

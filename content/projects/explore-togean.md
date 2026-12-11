@@ -26,8 +26,8 @@ period:
   en: "Oct 2026"
   id: "Okt 2026"
 team:
-  en: "[PERLU KONFIRMASI]"
-  id: "[PERLU KONFIRMASI]"
+  en: "2 people: I built the app (front end, admin, API), whygwn handled deploy and CI"
+  id: "2 orang: saya di aplikasi (front end, admin, API), whygwn di deploy dan CI"
 context:
   en: "Company project, PT Canard Money Indonesia"
   id: "Proyek perusahaan, PT Canard Money Indonesia"
