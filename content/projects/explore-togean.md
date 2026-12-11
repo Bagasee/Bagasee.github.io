@@ -42,8 +42,8 @@ stack:
   - Cloudflare Pages
 cover: /uploads/projects/explore-togean/home.webp
 cover_caption:
-  en: "The home page of exploretogean.com in December 2026."
-  id: "Halaman utama exploretogean.com pada Desember 2026."
+  en: "The home page of exploretogean.com in December 2026. The live site runs an older design restored by the company, not my version."
+  id: "Halaman utama exploretogean.com pada Desember 2026. Situs live memakai desain lama yang dikembalikan oleh perusahaan, bukan versi saya."
 
 # ===== Display =====
 hidden: false
@@ -56,8 +56,8 @@ links:
 
 # ===== Case study =====
 context_problem:
-  en: "Explore Togean reads like a guidebook and sends readers on to Togean Cruise and Togean Ticket. Its pages are written as static files when an editor publishes, so the site keeps working with the admin switched off. Readers planning a trip needed a way to see a route day by day and take it with them. My part was itineraries: a place for editors to build them in the admin, pages that show them, and a PDF a reader can ask for by email."
-  id: "Explore Togean dibaca seperti buku panduan dan mengarahkan pembaca ke Togean Cruise dan Togean Ticket. Halamannya ditulis sebagai file statis saat editor menerbitkan, sehingga situs tetap berjalan walaupun admin dimatikan. Pembaca yang merencanakan perjalanan butuh cara melihat rute per hari dan membawanya. Bagian saya adalah itinerary: tempat editor menyusunnya di admin, halaman yang menampilkannya, dan PDF yang bisa diminta pembaca lewat email."
+  en: "Explore Togean reads like a guidebook and sends readers on to Togean Cruise and Togean Ticket. Its pages are written as static files when an editor publishes, so the site keeps working with the admin switched off. Readers planning a trip needed a way to see a route day by day and take it with them. My part was itineraries: a place for editors to build them in the admin, pages that show them, and a PDF a reader can ask for by email. The live site currently runs an older design restored by the company, not my version, so the screenshots here do not show my itinerary pages."
+  id: "Explore Togean dibaca seperti buku panduan dan mengarahkan pembaca ke Togean Cruise dan Togean Ticket. Halamannya ditulis sebagai file statis saat editor menerbitkan, sehingga situs tetap berjalan walaupun admin dimatikan. Pembaca yang merencanakan perjalanan butuh cara melihat rute per hari dan membawanya. Bagian saya adalah itinerary: tempat editor menyusunnya di admin, halaman yang menampilkannya, dan PDF yang bisa diminta pembaca lewat email. Situs live saat ini memakai desain lama yang dikembalikan oleh perusahaan, bukan versi saya, sehingga screenshot di sini tidak menampilkan halaman itinerary buatan saya."
 features:
   - title:
       en: Itineraries in the admin

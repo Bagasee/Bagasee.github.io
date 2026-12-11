@@ -1,8 +1,11 @@
 ---
 # Facts come from the the-cliff-edge repository (README, PRD.md, package.json, the messages
 # folder, git history 28 to 30 Oct 2026), read on 2026-12-11. All 8 commits are the owner's.
-# The repository marks its production domain as still to be decided, so no live link is given.
-# No screenshots yet: they wait for the owner's go-ahead on which address to use.
+# The owner confirmed cliffedgevilla.com as the official address (2026-12-11).
+# Screenshots were taken from the public site on 2026-12-11 at 1440 px, cookie notice closed.
+# The live site has changed since the last commit in the local repository (30 Oct): it shows
+# nightly rates, an availability check and a cookie notice, none of which are in that code.
+# Only the version in the repository is described as the owner's work.
 
 # ===== Identity =====
 slug: the-cliff-edge-villa
@@ -31,10 +34,10 @@ stack:
   - TypeScript
   - next-intl
   - Cloudflare Pages
-cover: ""
+cover: /uploads/projects/the-cliff-edge-villa/home.webp
 cover_caption:
-  en: ""
-  id: ""
+  en: "The home page of cliffedgevilla.com in December 2026. The live site has changed since my version: the nightly rates and availability check are not my work."
+  id: "Halaman utama cliffedgevilla.com pada Desember 2026. Situs live sudah berubah sejak versi saya: harga per malam dan cek ketersediaan bukan pekerjaan saya."
 
 # ===== Display =====
 hidden: false
@@ -42,13 +45,13 @@ featured: false
 case_study: true
 order: 7
 links:
-  live: ""
+  live: https://cliffedgevilla.com/en
   repo: ""
 
 # ===== Case study =====
 context_problem:
-  en: "The Cliff Edge Villa is a single two-bedroom villa with an infinity pool on a cliff on Malenge Island, rented by the month to guests who want to live and work on a quiet island for a while. It needed a website that explains the villa and the island and leads to one action: a WhatsApp message. There is no backend, database, analytics or cookie, and no online payment."
-  id: "The Cliff Edge Villa adalah satu villa dua kamar dengan infinity pool di tepi tebing Pulau Malenge, disewakan per bulan untuk tamu yang ingin tinggal dan bekerja di pulau yang tenang untuk sementara. Villa ini butuh website yang menjelaskan villa dan pulaunya lalu mengarah ke satu aksi: pesan WhatsApp. Tidak ada backend, database, analytics, cookie, atau pembayaran online."
+  en: "The Cliff Edge Villa is a single two-bedroom villa with an infinity pool on a cliff on Malenge Island, rented by the month to guests who want to live and work on a quiet island for a while. It needed a website that explains the villa and the island and leads to one action: a WhatsApp message. My version had no backend, database, analytics or cookie, and no online payment. The live site has changed since then, with nightly rates and an availability check that I did not build."
+  id: "The Cliff Edge Villa adalah satu villa dua kamar dengan infinity pool di tepi tebing Pulau Malenge, disewakan per bulan untuk tamu yang ingin tinggal dan bekerja di pulau yang tenang untuk sementara. Villa ini butuh website yang menjelaskan villa dan pulaunya lalu mengarah ke satu aksi: pesan WhatsApp. Versi saya tidak punya backend, database, analytics, cookie, atau pembayaran online. Situs live sudah berubah sejak itu, dengan harga per malam dan cek ketersediaan yang tidak saya bangun."
 features:
   - title:
       en: Pages for a long stay
@@ -97,5 +100,17 @@ results: []
 improvements:
   en: ""
   id: ""
-gallery: []
+gallery:
+  - image: /uploads/projects/the-cliff-edge-villa/home-2.webp
+    caption:
+      en: "The villa section of the live home page, then the whole house for one party."
+      id: "Bagian villa di halaman utama live, lalu seluruh rumah untuk satu rombongan."
+  - image: /uploads/projects/the-cliff-edge-villa/villa.webp
+    caption:
+      en: "The live villa page, opening on a photo grid."
+      id: "Halaman villa live, dibuka dengan grid foto."
+  - image: /uploads/projects/the-cliff-edge-villa/villa-2.webp
+    caption:
+      en: "The villa overview on the live site, with its facts and highlights."
+      id: "Ringkasan villa di situs live, dengan fakta dan sorotannya."
 ---
