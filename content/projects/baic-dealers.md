@@ -49,7 +49,7 @@ cover_caption:
 
 # ===== Display =====
 hidden: false
-featured: true
+featured: false
 case_study: true
 order: 9
 status: internal
