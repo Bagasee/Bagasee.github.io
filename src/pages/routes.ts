@@ -1,4 +1,4 @@
-import { caseStudies, isPlaceholder, type Localized, profile, type Project, ui } from '../lib/content'
+import { caseStudies, type Experience, experience, experienceSlug, isPlaceholder, type Localized, profile, type Project, ui } from '../lib/content'
 import { pickLang } from '../lib/pick'
 
 export const SITE = 'https://bagasee.github.io'
@@ -10,6 +10,7 @@ export type PageRoute =
   | { kind: 'work' }
   | { kind: 'case'; project: Project }
   | { kind: 'experience' }
+  | { kind: 'job'; job: Experience }
   | { kind: 'toolkit' }
   | { kind: 'contact' }
   | { kind: 'missing' }
@@ -17,22 +18,40 @@ export type PageRoute =
 const sectionPages = ['experience', 'toolkit', 'contact'] as const
 
 /** Every URL that is prerendered at build time. */
-export const pagePaths = ['/work', ...caseStudies.map((p) => `/work/${p.slug}`), ...sectionPages.map((s) => `/${s}`)]
+export const pagePaths = [
+  '/work',
+  ...caseStudies.map((p) => `/work/${p.slug}`),
+  ...sectionPages.map((s) => `/${s}`),
+  ...experience.map((job) => `/experience/${experienceSlug(job)}`),
+]
 
 export function resolveRoute(pathname: string): PageRoute {
   const path = pathname.replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/'
   if (path === '/work') return { kind: 'work' }
   const section = sectionPages.find((s) => path === `/${s}`)
   if (section) return { kind: section }
-  const slug = /^\/work\/([^/]+)$/.exec(path)?.[1]
-  const project = slug ? caseStudies.find((p) => p.slug === decodeURIComponent(slug)) : undefined
+  const [, base, raw] = /^\/(work|experience)\/([^/]+)$/.exec(path) ?? []
+  const slug = raw ? decodeURIComponent(raw) : null
+  if (base === 'experience') {
+    const job = experience.find((j) => experienceSlug(j) === slug)
+    return job ? { kind: 'job', job } : { kind: 'missing' }
+  }
+  const project = slug ? caseStudies.find((p) => p.slug === slug) : undefined
   return project ? { kind: 'case', project } : { kind: 'missing' }
 }
 
 /** Which Nav item a route belongs to. */
 export function sectionOf(route: PageRoute): Section | null {
-  if (route.kind === 'missing') return null
-  return route.kind === 'case' ? 'work' : route.kind
+  switch (route.kind) {
+    case 'missing':
+      return null
+    case 'case':
+      return 'work'
+    case 'job':
+      return 'experience'
+    default:
+      return route.kind
+  }
 }
 
 export interface PageMeta {
@@ -43,7 +62,7 @@ export interface PageMeta {
   imageAlt: string
 }
 
-const en = (v: Localized | undefined) => pickLang<string>(v, 'en')
+const en = (v: Localized | undefined | null) => pickLang<string>(v ?? undefined, 'en')
 
 /** English meta for the prerendered HTML (the page language switches on the client). */
 export function metaFor(pathname: string): PageMeta {
@@ -59,6 +78,17 @@ export function metaFor(pathname: string): PageMeta {
         url: `${SITE}/work/${p.slug}`,
         image: cover ? `${SITE}${cover}` : base.image,
         imageAlt: en(p.title),
+      }
+    }
+    case 'job': {
+      const job = route.job
+      const first = (job.evidence ?? []).find((e) => !isPlaceholder(e.image))?.image
+      return {
+        title: `${job.role}, ${job.company} · ${en(ui.pages.experience.meta)}`,
+        description: en(job.summary) || `${job.role} at ${job.company}, ${en(job.period)}.`,
+        url: `${SITE}/experience/${experienceSlug(job)}`,
+        image: first ? `${SITE}${first}` : base.image,
+        imageAlt: `${job.role}, ${job.company}`,
       }
     }
     case 'experience':

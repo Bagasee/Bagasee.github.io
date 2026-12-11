@@ -1,6 +1,7 @@
 [
   {
     "company": "TOM Dealers Group",
+    "slug": "tom-dealers-group",
     "companyNote": {
       "en": "Ford & Baic authorized dealer",
       "id": "Dealer resmi Ford & Baic"
@@ -63,6 +64,7 @@
   },
   {
     "company": "Infomedia Nusantara",
+    "slug": "infomedia-nusantara",
     "companyNote": {
       "en": "Telkom subsidiary",
       "id": "Anak perusahaan Telkom"
@@ -116,6 +118,7 @@
   },
   {
     "company": "Panento (Panen Crypto)",
+    "slug": "panento",
     "companyNote": {
       "en": "Crypto aggregator startup",
       "id": "Startup crypto aggregator"

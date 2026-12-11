@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react'
-import { type Experience as Job, experience, projectsBySlug, ui } from '../lib/content'
+import { type Experience as Job, experience, experienceSlug, projectsBySlug, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { useScrollProgress } from '../lib/useScrollProgress'
 import { BrandLogo } from './ui/BrandLogo'
@@ -9,16 +9,67 @@ import { SectionHeader } from './ui/SectionHeader'
 /** The CMS stores a slug; a full path (content/projects/x.md) is accepted too. */
 const slugOf = (value: string) => value.trim().replace(/^.*\//, '').replace(/\.md$/, '')
 
+/** Logo chips for the tools of a position. */
+export function StackChips({ job, className = '' }: { job: Job; className?: string }) {
+  const { pick } = useT()
+  const stack = (job.stack ?? []).filter((s) => s.label?.trim())
+  if (stack.length === 0) return null
+  return (
+    <ul aria-label={pick(ui.sections.experience.stack)} className={`m-0 flex list-none flex-wrap gap-2 p-0 ${className}`}>
+      {stack.map((tool) => (
+        <li key={`${tool.icon}-${tool.label}`} className="exp-tag">
+          <BrandLogo icon={tool.icon} size={14} className="exp-tag-logo" />
+          {tool.label}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** "Projects" followed by the related projects; a visible case study is a link, anything else a plain name. */
+export function ProjectChips({ job, labelId, className = '' }: { job: Job; labelId: string; className?: string }) {
+  const { pick } = useT()
+  const related = (job.projects ?? []).flatMap((value) => {
+    const project = projectsBySlug.get(slugOf(value))
+    return project ? [project] : []
+  })
+  if (related.length === 0) return null
+  return (
+    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
+      <span id={labelId} className="t-meta mr-1 text-[11px] text-text-3">
+        {pick(ui.sections.experience.projects)}
+      </span>
+      <ul aria-labelledby={labelId} className="m-0 flex list-none flex-wrap gap-2 p-0">
+        {related.map((project) => {
+          const name = project.short_title?.trim() || pick(project.title)
+          // Only a case study that is on the site has a page; anything else is named, never linked.
+          const linked = project.case_study && !project.hidden
+          return (
+            <li key={project.slug} className="flex">
+              {linked ? (
+                <a href={`/work/${project.slug}`} className="exp-project">
+                  {name}
+                  <span className="sr-only"> ({pick(ui.sections.experience.caseStudy)})</span>
+                  <span aria-hidden="true" className="text-accent">
+                    →
+                  </span>
+                </a>
+              ) : (
+                <span className="exp-tag">{name}</span>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
 function Position({ job, id, latest, open, onToggle }: { job: Job; id: string; latest: boolean; open: boolean; onToggle: () => void }) {
   const { pick, real } = useT()
   const note = real(job.companyNote)
   const summary = real(job.summary)
   const points = job.points.map((p) => real(p)).filter((p): p is string => !!p)
-  const stack = (job.stack ?? []).filter((s) => s.label?.trim())
-  const related = (job.projects ?? []).flatMap((value) => {
-    const project = projectsBySlug.get(slugOf(value))
-    return project ? [project] : []
-  })
   const period = (
     <>
       {job.current && <span className="sr-only">{pick(ui.labels.current)}: </span>}
@@ -65,45 +116,14 @@ function Position({ job, id, latest, open, onToggle }: { job: Job; id: string; l
                   ))}
                 </ul>
               )}
-              {stack.length > 0 && (
-                <ul aria-label={pick(ui.sections.experience.stack)} className="m-0 mt-4 flex list-none flex-wrap gap-2 p-0">
-                  {stack.map((tool) => (
-                    <li key={`${tool.icon}-${tool.label}`} className="exp-tag">
-                      <BrandLogo icon={tool.icon} size={14} className="exp-tag-logo" />
-                      {tool.label}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {related.length > 0 && (
-                <div className="mt-3.5 flex flex-wrap items-center gap-2">
-                  <span id={projectsId} className="t-meta mr-1 text-[11px] text-text-3">
-                    {pick(ui.sections.experience.projects)}
-                  </span>
-                  <ul aria-labelledby={projectsId} className="m-0 flex list-none flex-wrap gap-2 p-0">
-                    {related.map((project) => {
-                      const name = project.short_title?.trim() || pick(project.title)
-                      // Only a case study that is on the site has a page; anything else is named, never linked.
-                      const linked = project.case_study && !project.hidden
-                      return (
-                        <li key={project.slug} className="flex">
-                          {linked ? (
-                            <a href={`/work/${project.slug}`} className="exp-project">
-                              {name}
-                              <span className="sr-only"> ({pick(ui.sections.experience.caseStudy)})</span>
-                              <span aria-hidden="true" className="text-accent">
-                                →
-                              </span>
-                            </a>
-                          ) : (
-                            <span className="exp-tag">{name}</span>
-                          )}
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </div>
-              )}
+              <StackChips job={job} className="mt-4" />
+              <ProjectChips job={job} labelId={projectsId} className="mt-3.5" />
+              <a href={`/experience/${experienceSlug(job)}`} className="hit mt-4 text-sm">
+                <span className="nav-link font-semibold text-on">
+                  {pick(ui.pages.experience.viewDetails)}
+                  <span className="sr-only">: {job.role}, {job.company}</span>
+                </span>
+              </a>
             </div>
           </div>
         </div>
