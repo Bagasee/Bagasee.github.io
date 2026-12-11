@@ -56,12 +56,14 @@
         "label": "MySQL"
       },
       {
-        "icon": "canva",
-        "label": "Canva"
+        "icon": "",
+        "label": "Canva",
+        "image": "/uploads/logos/canva.svg"
       },
       {
-        "icon": "capcut",
-        "label": "CapCut"
+        "icon": "",
+        "label": "CapCut",
+        "image": "/uploads/logos/capcut.svg"
       }
     ],
     "projects": [

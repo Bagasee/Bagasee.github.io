@@ -18,7 +18,7 @@ export function StackChips({ job, className = '' }: { job: Job; className?: stri
     <ul aria-label={pick(ui.sections.experience.stack)} className={`m-0 flex list-none flex-wrap gap-2 p-0 ${className}`}>
       {stack.map((tool) => (
         <li key={`${tool.icon}-${tool.label}`} className="exp-tag">
-          <BrandLogo icon={tool.icon} size={14} className="exp-tag-logo" />
+          <BrandLogo icon={tool.icon} image={tool.image} size={14} className="exp-tag-logo" />
           {tool.label}
         </li>
       ))}

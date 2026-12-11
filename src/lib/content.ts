@@ -162,6 +162,8 @@ export interface LogoItem {
   /** Simple Icons slug, mapped in lib/icons.ts; empty or unknown shows "{ }" */
   icon: string
   label: string
+  /** Uploaded logo (transparent PNG or SVG) for tools Simple Icons does not have; wins over `icon`. */
+  image?: string | null
 }
 
 /** One logo in the Stack rail under the hero. */
