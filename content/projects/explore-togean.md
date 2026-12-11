@@ -9,6 +9,8 @@
 # guide-tables database, README) and the 20 Oct return to the earlier public design, which the
 # company restored; the live site uses that design, so the screenshots do not show the owner's
 # public-site work. Not his: the Cloudflare Pages deploy (another engineer, deploy and CI).
+# The integration into webdesk, the company's central CMS, is in the webdesk repository, not
+# this one; it is described on the owner's statement (2026-12-11), without numbers.
 # Screenshots were taken from the public site exploretogean.com on 2026-12-11 at 1440 px.
 
 # ===== Identity =====
@@ -57,8 +59,8 @@ links:
 
 # ===== Case study =====
 context_problem:
-  en: "Explore Togean reads like a guidebook and sends readers on to Togean Cruise and Togean Ticket. Its pages are written as static files when an editor publishes, so the site keeps working with the admin switched off. I built the admin and its API, where editors manage posts, places to stay, transport routes, destinations and cruises, the publisher that writes the static pages, and an assistant inside the admin. Then I added itineraries: editors build them day by day, and a reader can ask for one as a PDF by email. The live site currently runs an older design restored by the company, not my version, so the screenshots here do not show my itinerary pages."
-  id: "Explore Togean dibaca seperti buku panduan dan mengarahkan pembaca ke Togean Cruise dan Togean Ticket. Halamannya ditulis sebagai file statis saat editor menerbitkan, sehingga situs tetap berjalan walaupun admin dimatikan. Saya membangun admin dan API-nya, tempat editor mengelola tulisan, penginapan, rute transportasi, destinasi, dan cruise, publisher yang menulis halaman statis, dan asisten di dalam admin. Lalu saya menambahkan itinerary: editor menyusunnya per hari, dan pembaca bisa memintanya sebagai PDF lewat email. Situs live saat ini memakai desain lama yang dikembalikan oleh perusahaan, bukan versi saya, sehingga screenshot di sini tidak menampilkan halaman itinerary buatan saya."
+  en: "Explore Togean reads like a guidebook and sends readers on to Togean Cruise and Togean Ticket. Its pages are written as static files when an editor publishes, so the site keeps working with the admin switched off. I built the admin and its API, where editors manage posts, places to stay, transport routes, destinations and cruises, the publisher that writes the static pages, and an assistant inside the admin. Then I added itineraries: editors build them day by day, and a reader can ask for one as a PDF by email. I also integrated the brand into webdesk, the company's central CMS, so staff manage it from the same dashboard as the other brands. The live site currently runs an older design restored by the company, not my version, so the screenshots here do not show my itinerary pages."
+  id: "Explore Togean dibaca seperti buku panduan dan mengarahkan pembaca ke Togean Cruise dan Togean Ticket. Halamannya ditulis sebagai file statis saat editor menerbitkan, sehingga situs tetap berjalan walaupun admin dimatikan. Saya membangun admin dan API-nya, tempat editor mengelola tulisan, penginapan, rute transportasi, destinasi, dan cruise, publisher yang menulis halaman statis, dan asisten di dalam admin. Lalu saya menambahkan itinerary: editor menyusunnya per hari, dan pembaca bisa memintanya sebagai PDF lewat email. Saya juga mengintegrasikan brand ini ke webdesk, CMS pusat perusahaan, sehingga staf mengelolanya dari dashboard yang sama dengan brand lain. Situs live saat ini memakai desain lama yang dikembalikan oleh perusahaan, bukan versi saya, sehingga screenshot di sini tidak menampilkan halaman itinerary buatan saya."
 features:
   - title:
       en: A blog admin and its API
