@@ -10,7 +10,7 @@ const rows = [1, 2].map((n) => items.filter((r) => (Number(r.row) === 2 ? 2 : 1)
 function Chip({ item, hidden }: { item: RailItem; hidden: boolean }) {
   return (
     <li className={`chip${hidden ? ' rail-dup' : ''}`} aria-hidden={hidden || undefined} style={{ '--bc': item.color } as CSSProperties}>
-      <BrandLogo icon={item.icon} size={22} className="chip-logo" />
+      <BrandLogo icon={item.icon} image={item.image} size={22} className="chip-logo" />
       <span className="chip-name">{item.label}</span>
     </li>
   )

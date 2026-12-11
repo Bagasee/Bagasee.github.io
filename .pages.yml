@@ -118,7 +118,8 @@ content:
         type: object
         list: true
         fields:
-          - { name: icon, label: Icon, type: string, description: 'Simple Icons slug, same list as the Stack rail: php, javascript, typescript, wordpress, mysql, tidb, linux, figma, html5, css, openjdk, hibernate, androidstudio. Leave empty to show { }.' }
+          - { name: icon, label: Icon, type: string, description: 'Simple Icons slug, same list as the Stack rail: php, javascript, typescript, wordpress, mysql, tidb, linux, figma, html5, css, openjdk, hibernate, androidstudio. For any other tool (e.g. Canva, CapCut) leave this empty and upload a Logo image instead. Leave both empty to show { }.' }
+          - { name: image, label: Logo image (optional), type: image, options: { path: public/uploads/logos }, description: 'For tools not in the Icon list, e.g. Canva or CapCut. Upload a transparent PNG or an SVG of the logo shape; it is shown in one colour like the other logos. Wins over Icon.' }
           - { name: label, label: Name, type: string, required: true }
       - name: projects
         label: Related projects
@@ -286,7 +287,8 @@ content:
         type: object
         list: true
         fields:
-          - { name: icon, label: Icon, type: string, description: 'Simple Icons slug, e.g. php, mysql, androidstudio. Leave empty to show { }. A new slug also needs one line in src/lib/icons.ts.' }
+          - { name: icon, label: Icon, type: string, description: 'Simple Icons slug, e.g. php, mysql, androidstudio. Leave empty to show { }. A new slug also needs one line in src/lib/icons.ts. For tools Simple Icons does not have (e.g. Canva, CapCut), upload a Logo image instead.' }
+          - { name: image, label: Logo image (optional), type: image, options: { path: public/uploads/logos }, description: 'Transparent PNG or SVG of the logo shape, shown in one colour like the other logos. Wins over Icon.' }
           - { name: label, label: Name, type: string, required: true }
           - { name: color, label: Hover colour, type: string, description: 'Brand colour on hover in the dark theme, e.g. #9DA1D8. The light theme darkens it automatically.' }
           - name: row
