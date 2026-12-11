@@ -9,7 +9,7 @@
     "toolkit": { "en": "Toolkit", "id": "Toolkit" },
     "contact": { "en": "Contact", "id": "Kontak" },
     "resume": { "en": "Resume", "id": "CV" },
-    "home": { "en": "Bagas Setya Nugraha, back to top", "id": "Bagas Setya Nugraha, kembali ke atas" },
+    "home": { "en": "Bagas Setya Nugraha, home", "id": "Bagas Setya Nugraha, beranda" },
     "language": { "en": "Language", "id": "Bahasa" },
     "themeToLight": { "en": "Switch to light mode", "id": "Ganti ke mode terang" },
     "themeToDark": { "en": "Switch to dark mode", "id": "Ganti ke mode gelap" },
@@ -70,6 +70,22 @@
     "screenshotPending": { "en": "Screenshot: {title}", "id": "Screenshot: {title}" },
     "diagram": { "en": "Architecture: {sources} feed the {via}, which writes to {target}.", "id": "Arsitektur: {sources} masuk ke {via}, lalu ditulis ke {target}." },
     "opensNewTab": { "en": "(opens in a new tab)", "id": "(terbuka di tab baru)" }
+  },
+  "pages": {
+    "experience": {
+      "label": { "en": "Experience", "id": "Pengalaman" },
+      "intro": { "en": "Every position so far, newest first. Open one to see what I did there, the tools I used and the projects that came out of it.", "id": "Semua posisi sejauh ini, dari yang terbaru. Buka salah satunya untuk melihat apa yang saya kerjakan di sana, alat yang saya pakai, dan proyek yang lahir dari situ." },
+      "meta": { "en": "Experience · Bagas Setya Nugraha", "id": "Pengalaman · Bagas Setya Nugraha" }
+    },
+    "toolkit": {
+      "label": { "en": "Toolkit", "id": "Toolkit" },
+      "intro": { "en": "The languages, frameworks and tools I use, grouped by where they fit, then my education and certifications.", "id": "Bahasa, framework, dan alat yang saya pakai, dikelompokkan menurut tempatnya, lalu pendidikan dan sertifikasi saya." },
+      "meta": { "en": "Toolkit · Bagas Setya Nugraha", "id": "Toolkit · Bagas Setya Nugraha" }
+    },
+    "contact": {
+      "label": { "en": "Contact", "id": "Kontak" },
+      "meta": { "en": "Contact · Bagas Setya Nugraha", "id": "Kontak · Bagas Setya Nugraha" }
+    }
   },
   "work": {
     "label": { "en": "Work", "id": "Karya" },

@@ -25,8 +25,12 @@ async function copyText(text: string): Promise<boolean> {
 
 type CopyState = 'idle' | 'copied' | 'failed'
 
-/** Dark panel with two amber lights; a glass box holds the email (click to copy) and the links. */
-export function Contact() {
+/**
+ * Dark panel with two amber lights; a glass box holds the email (click to copy) and the links.
+ * On /contact the panel is the page itself, so its title becomes the h1.
+ */
+export function Contact({ asPage = false }: { asPage?: boolean }) {
+  const Heading = asPage ? 'h1' : 'h2'
   const { pick, real } = useT()
   const { contact } = profile
   const email = isPlaceholder(contact.email) ? null : contact.email.trim()
@@ -50,14 +54,18 @@ export function Contact() {
   ].filter((l): l is { href: string; label: string } => Boolean(l.href))
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="container-x pt-28 pb-20 d:pt-40 d:pb-28">
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className={asPage ? 'container-x pt-16 d:pt-[72px]' : 'container-x pt-28 pb-20 d:pt-40 d:pb-28'}
+    >
       <Reveal>
         <div className="contact-panel grid grid-cols-1 items-center gap-10 rounded-[28px] px-6 py-12 sm:px-10 d:grid-cols-[minmax(0,1fr)_440px] d:gap-14 d:px-14 d:py-[72px]">
           <div>
-            <p className="sec-label m-0">{pick(ui.sections.contact.label)}</p>
-            <h2 id="contact-title" className="t-contact mt-5 mb-0">
+            <p className="sec-label m-0">{pick(asPage ? ui.pages.contact.label : ui.sections.contact.label)}</p>
+            <Heading id="contact-title" className="t-contact mt-5 mb-0">
               {pick(contact.title)}
-            </h2>
+            </Heading>
             {text && <p className="t-body-lg mt-5 mb-0 text-text-2">{text}</p>}
           </div>
 

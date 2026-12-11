@@ -1,5 +1,6 @@
 import { pad2, type Project, projects, ui, usableUrl } from '../lib/content'
 import { useT } from '../lib/i18n'
+import { PageHeader } from '../components/ui/PageHeader'
 import { Reveal } from '../components/ui/Reveal'
 import { SmartLink } from '../components/ui/SmartLink'
 import { StatusChip } from '../components/ui/StatusChip'
@@ -48,13 +49,7 @@ export function WorkIndex() {
   const others = projects.filter((p) => !p.featured)
   return (
     <main id="main" className="container-x">
-      <p className="wd sec-label mt-16 mb-0 d:mt-[72px]">{pick(ui.work.label)}</p>
-      <h1 className="wd t-case mt-3.5 mb-0" style={{ animationDelay: '0.05s' }}>
-        {pick(ui.work.title)}
-      </h1>
-      <p className="wd t-body-lg mt-6 mb-0 max-w-[620px] text-text-2" style={{ animationDelay: '0.15s' }}>
-        {pick(ui.work.intro)}
-      </p>
+      <PageHeader label={pick(ui.work.label)} title={pick(ui.work.title)} intro={pick(ui.work.intro)} />
 
       {[
         { id: 'featured', title: pick(ui.work.featured), list: featured, start: 0 },

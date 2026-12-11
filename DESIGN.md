@@ -142,7 +142,8 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 
 - Kontainer `max-width: 1200px`, padding samping 20px di mobile.
 - Empat garis panduan vertikal mengikuti kontainer, di belakang seluruh konten (`--guide`).
-- Navbar kaca mengambang 16px dari atas, radius 16px, sticky.
+- Navbar kaca mengambang 16px dari atas, radius 16px, sticky. Logo `BAGAS/SN` membuka beranda; Work, Experience, Toolkit, dan Contact membuka halamannya sendiri (`/work`, `/experience`, `/toolkit`, `/contact`), dan item halaman yang sedang dibuka diberi garis amber. Di beranda tidak ada item yang aktif.
+- Halaman `/experience` dan `/toolkit` memakai kepala halaman yang sama dengan `/work` (label mono amber, judul `.t-case`, satu kalimat pengantar), lalu isi yang sama dengan section di beranda. `/contact` berisi panel kontak saja, dengan judulnya sebagai H1.
 - Jarak antar section: 160 sampai 180px di desktop, 96px di mobile.
 - Breakpoint: `< 860px` semua grid menjadi satu kolom, menu teks disembunyikan dan diganti tombol "Menu".
 

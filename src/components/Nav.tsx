@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile, ui, usableUrl } from '../lib/content'
-import { useActiveSection } from '../lib/hooks'
+import type { Section } from '../pages/routes'
 import { useT } from '../lib/i18n'
 import { useTheme } from '../lib/theme'
 import { MoonIcon, SunIcon } from './ui/Icons'
@@ -12,8 +12,6 @@ const links = [
   { id: 'contact', label: ui.nav.contact },
 ] as const
 
-const sectionIds = links.map((l) => l.id)
-const noSections: string[] = []
 
 /** `EN / ID` in mono; the active one is bright with an amber line under it. */
 export function LanguageToggle() {
@@ -63,18 +61,15 @@ export function Logo({ href = '#top' }: { href?: string }) {
 }
 
 /**
- * On the home page the links scroll to sections. On /work pages they lead back to
- * the home sections, "Work" goes to /work and stays marked as the current page.
+ * Each link opens its own page; the logo opens the home page. The page in `current`
+ * (null on home) is marked with the amber line.
  */
-export function Nav({ page = 'home' }: { page?: 'home' | 'work' }) {
+export function Nav({ current = null }: { current?: Section | null }) {
   const { pick } = useT()
-  const onHome = page === 'home'
-  const hrefOf = (id: string) => (onHome ? `#${id}` : id === 'work' ? '/work' : `/#${id}`)
+  const onHome = current === null
   const [open, setOpen] = useState(false)
   const sheetRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const scrolled = useActiveSection(onHome ? sectionIds : noSections)
-  const active = onHome ? scrolled : 'work'
   const cv = usableUrl(profile.contact.cv)
 
   // Sheet: Escape closes and returns focus; widening to desktop closes; focus moves in on open.
@@ -107,8 +102,8 @@ export function Nav({ page = 'home' }: { page?: 'home' | 'work' }) {
 
         <nav aria-label={pick(ui.nav.label)} className="hidden items-center gap-7 text-sm d:flex">
           {links.map((l) => (
-            <a key={l.id} href={hrefOf(l.id)} className="hit" aria-current={active === l.id ? 'true' : undefined}>
-              <span className="nav-link" data-on={active === l.id}>
+            <a key={l.id} href={`/${l.id}`} className="hit" aria-current={current === l.id ? 'page' : undefined}>
+              <span className="nav-link" data-on={current === l.id}>
                 {pick(l.label)}
               </span>
             </a>
@@ -142,13 +137,13 @@ export function Nav({ page = 'home' }: { page?: 'home' | 'work' }) {
           {links.map((l) => (
             <a
               key={l.id}
-              href={hrefOf(l.id)}
+              href={`/${l.id}`}
               onClick={() => setOpen(false)}
-              aria-current={active === l.id ? 'true' : undefined}
+              aria-current={current === l.id ? 'page' : undefined}
               className="t-h3 flex min-h-14 items-center justify-between border-b border-line last:border-b-0"
             >
               {pick(l.label)}
-              {active === l.id && <span aria-hidden="true" className="h-0.5 w-4 bg-accent" />}
+              {current === l.id && <span aria-hidden="true" className="h-0.5 w-4 bg-accent" />}
             </a>
           ))}
           {cv && (

@@ -4,15 +4,13 @@ import { Reveal } from './ui/Reveal'
 import { SectionHeader } from './ui/SectionHeader'
 
 /** 3x2 grid split by 1px lines, then education rows and one paragraph beyond code. */
-export function Toolkit() {
+export function ToolkitBody() {
   const { pick, real } = useT()
   const groups = skills.groups.filter((g) => real(g.title) && real(g.items))
   const beyond = real(skills.beyondCode)
 
   return (
-    <section id="toolkit" aria-labelledby="toolkit-title" className="container-x pt-28 d:pt-40">
-      <SectionHeader id="toolkit-title" label={pick(ui.sections.toolkit.label)} title={pick(ui.sections.toolkit.title)} />
-
+    <>
       {groups.length > 0 && (
         <Reveal className="mt-14">
           <dl className="m-0 grid grid-cols-1 gap-px overflow-hidden rounded-[18px] border border-line bg-line sm:grid-cols-2 d:grid-cols-3">
@@ -52,6 +50,17 @@ export function Toolkit() {
           </Reveal>
         )}
       </div>
+    </>
+  )
+}
+
+/** Home page section. /toolkit shows the same body under its own page header. */
+export function Toolkit() {
+  const { pick } = useT()
+  return (
+    <section id="toolkit" aria-labelledby="toolkit-title" className="container-x pt-28 d:pt-40">
+      <SectionHeader id="toolkit-title" label={pick(ui.sections.toolkit.label)} title={pick(ui.sections.toolkit.title)} />
+      <ToolkitBody />
     </section>
   )
 }

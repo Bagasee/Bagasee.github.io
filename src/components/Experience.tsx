@@ -113,36 +113,42 @@ function Position({ job, id, latest, open, onToggle }: { job: Job; id: string; l
 }
 
 /** Timeline accordion (DESIGN.md 7.5): one position open at a time, the latest open on load. */
-export function Experience() {
-  const { pick } = useT()
+export function ExperienceTimeline() {
   const listRef = useRef<HTMLOListElement>(null)
   const fillRef = useScrollProgress<HTMLDivElement>(listRef)
   const [open, setOpen] = useState(0)
   const uid = useId()
 
   return (
+    <ol ref={listRef} className="relative m-0 mt-14 flex max-w-[900px] list-none flex-col gap-4 p-0 pl-8 d:pl-11">
+      <div aria-hidden="true" className="absolute top-[30px] bottom-[30px] left-[7px] w-0.5 rounded-full bg-line" />
+      <div
+        ref={fillRef}
+        aria-hidden="true"
+        className="absolute top-[30px] bottom-[30px] left-[7px] w-0.5 origin-top rounded-full"
+        style={{ transform: 'scaleY(0)', background: 'linear-gradient(180deg, var(--grad-1), var(--grad-2), var(--grad-3))' }}
+      />
+      {experience.map((job, i) => (
+        <Position
+          key={`${job.company}-${job.role}`}
+          job={job}
+          id={`${uid}-${i}`}
+          latest={i === 0}
+          open={open === i}
+          onToggle={() => setOpen((current) => (current === i ? -1 : i))}
+        />
+      ))}
+    </ol>
+  )
+}
+
+/** Home page section: header plus the timeline. /experience shows the same timeline under its own page header. */
+export function Experience() {
+  const { pick } = useT()
+  return (
     <section id="experience" aria-labelledby="experience-title" className="container-x pt-28 d:pt-40">
       <SectionHeader id="experience-title" label={pick(ui.sections.experience.label)} title={pick(ui.sections.experience.title)} />
-
-      <ol ref={listRef} className="relative m-0 mt-14 flex max-w-[900px] list-none flex-col gap-4 p-0 pl-8 d:pl-11">
-        <div aria-hidden="true" className="absolute top-[30px] bottom-[30px] left-[7px] w-0.5 rounded-full bg-line" />
-        <div
-          ref={fillRef}
-          aria-hidden="true"
-          className="absolute top-[30px] bottom-[30px] left-[7px] w-0.5 origin-top rounded-full"
-          style={{ transform: 'scaleY(0)', background: 'linear-gradient(180deg, var(--grad-1), var(--grad-2), var(--grad-3))' }}
-        />
-        {experience.map((job, i) => (
-          <Position
-            key={`${job.company}-${job.role}`}
-            job={job}
-            id={`${uid}-${i}`}
-            latest={i === 0}
-            open={open === i}
-            onToggle={() => setOpen((current) => (current === i ? -1 : i))}
-          />
-        ))}
-      </ol>
+      <ExperienceTimeline />
     </section>
   )
 }
