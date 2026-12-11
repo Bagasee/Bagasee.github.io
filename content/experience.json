@@ -54,6 +54,14 @@
       {
         "icon": "mysql",
         "label": "MySQL"
+      },
+      {
+        "icon": "Canva",
+        "label": "Canva"
+      },
+      {
+        "icon": "CapCut",
+        "label": "CapCut"
       }
     ],
     "projects": [
