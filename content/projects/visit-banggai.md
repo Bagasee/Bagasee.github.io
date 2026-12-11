@@ -1,12 +1,12 @@
 ---
 # Facts come from the visitbanggai.com repository (README, package.json, git history 21 Oct to
-# 20 Nov 2026), read on 2026-12-11. Only the owner's part is described: his 9 commits from
-# 11 to 20 Nov (the split from Explore Togean into a theme of its own, the Banggai design, the
-# header and menu, the move to a static Next.js export from webdesk's snapshot, the production
-# CI test step). Not his: the deploy workflows, the sitemap dates and the removal of the copied
-# admin (7 commits by another engineer). The 5 commits under the shared company account
-# (21 to 30 Oct: the start from Explore Togean's admin, the portal theme, the first home page)
-# are not described until the owner confirms which are his.
+# 20 Nov 2026), read on 2026-12-11, and the owner's answers (2026-12-11). The owner built the
+# site from scratch: his 9 commits from 11 to 20 Nov (the split from Explore Togean into a theme
+# of its own, the Banggai design, the header and menu, the move to a static Next.js export from
+# webdesk's snapshot, the production CI test step) and, by his confirmation, the 5 commits under
+# the shared company account from 21 to 30 Oct (the starting admin, the theme for the webdesk
+# portal, the first home page). Not his: the deploy workflows, the sitemap dates and the
+# removal of the copied admin (7 commits by another engineer, deploy and CI).
 # Screenshots were taken from the public site visitbanggai.com on 2026-12-11 at 1440 px.
 
 # ===== Identity =====
@@ -19,14 +19,14 @@ summary:
   en: A travel guide to the Banggai Islands in Central Sulawesi, with islands, places to stay, itineraries, cruises and routes, written in the company's shared CMS and published as a static site.
   id: Panduan wisata Kepulauan Banggai di Sulawesi Tengah, berisi pulau, penginapan, itinerary, cruise, dan rute, yang ditulis di CMS bersama perusahaan lalu diterbitkan sebagai situs statis.
 role:
-  en: "Front-end developer: the design and the static site"
-  id: "Front-end developer: desain dan situs statis"
+  en: "Developer: the site from scratch, and its CMS integrated into webdesk"
+  id: "Developer: situs dari nol, dan CMS-nya diintegrasikan ke webdesk"
 period:
-  en: "Nov 2026"
-  id: "Nov 2026"
+  en: "Oct to Nov 2026"
+  id: "Okt sampai Nov 2026"
 team:
-  en: "2 people: I built the app (front end, admin, API), whygwn handled deploy and CI"
-  id: "2 orang: saya di aplikasi (front end, admin, API), whygwn di deploy dan CI"
+  en: "2 people: I built the site from scratch and integrated its CMS into the company's central CMS (webdesk); whygwn handled deploy and CI"
+  id: "2 orang: saya membangun situs dari nol dan mengintegrasikan CMS-nya ke CMS pusat perusahaan (webdesk); whygwn di deploy dan CI"
 context:
   en: "Company project, PT Canard Money Indonesia"
   id: "Proyek perusahaan, PT Canard Money Indonesia"
@@ -53,8 +53,8 @@ links:
 
 # ===== Case study =====
 context_problem:
-  en: "Visit Banggai is one of the company's travel guide sites, and its content is written in webdesk, the shared CMS where each brand has its own space. The site started as a copy of Explore Togean, so it carried another brand's admin and look. My part was to make it its own brand: a design for Banggai, and pages that are built from what staff publish in webdesk."
-  id: "Visit Banggai adalah salah satu situs panduan wisata milik perusahaan, dan kontennya ditulis di webdesk, CMS bersama tempat setiap brand punya ruang sendiri. Situs ini awalnya salinan Explore Togean, jadi masih membawa admin dan tampilan brand lain. Bagian saya adalah menjadikannya brand sendiri: desain untuk Banggai, dan halaman yang dibangun dari apa yang staf terbitkan di webdesk."
+  en: "Visit Banggai is one of the company's travel guide sites, and its content is written in webdesk, the shared CMS where each brand has its own space. I built the site from scratch: I started it from Explore Togean's admin, wrote its theme for the webdesk portal and its first home page, then made it its own brand with a design for Banggai and pages built from what staff publish in webdesk."
+  id: "Visit Banggai adalah salah satu situs panduan wisata milik perusahaan, dan kontennya ditulis di webdesk, CMS bersama tempat setiap brand punya ruang sendiri. Saya membangun situs ini dari nol: saya memulainya dari admin Explore Togean, menulis temanya untuk portal webdesk dan halaman utama pertamanya, lalu menjadikannya brand sendiri dengan desain untuk Banggai dan halaman yang dibangun dari apa yang staf terbitkan di webdesk."
 features:
   - title:
       en: A design of its own
