@@ -161,6 +161,7 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 - Judul dua warna ("Selected" `--strong`, "Projects" aksen), 64px, tanpa label nomor. Kanan: link ke /work.
 - Tab proyek dalam satu bar kaca radius 16px; di ponsel digeser ke samping. Keyboard: panah kiri/kanan, Home, End.
 - Panel studio radius 32px berisi bingkai browser 16:9 yang melayang pelan (loop kedua yang disetujui pemilik selain Stack rail; diam pada reduced motion). Panah dan titik mengganti screenshot proyek itu: cover lalu galeri. Nama halaman dari `cover_name` dan `gallery[].name`.
+- Desktop: lebar bingkai mengikuti tinggi layar (`--frame`), sehingga judul, tab, dan seluruh preview muat dalam satu layar; info di bawahnya.
 - Info dua kolom: judul + ringkasan; nomor, garis posisi, Peran, Stack (`stack_main` atau lima pertama dari `stack`), Situs, tombol studi kasus dan situs.
 - Ponsel: panah pindah ke baris indikator di bawah bingkai, info menumpuk.
 

@@ -530,6 +530,32 @@
     width: 28px;
     background: #ffffff;
   }
+  @media (min-width: 53.75rem) {
+    .t-work {
+      font-size: clamp(40px, min(4.45vw, 7.2svh), 64px);
+    }
+    /* Title, tabs and the whole preview fit one screen: the frame takes the height that is left
+       (374px = navbar, title, tabs, browser bar, dots and the gaps between them). */
+    .work-stage {
+      --frame: clamp(440px, min(100% - 194px, (100svh - 374px) * 16 / 9), 1006px);
+    }
+    .work-browser {
+      width: var(--frame);
+      margin-inline: auto;
+    }
+    .work-arrow {
+      position: absolute;
+      top: calc(50% - 26px);
+      width: 52px;
+      height: 52px;
+    }
+    .work-arrow-prev {
+      left: calc(50% - var(--frame) / 2 - 76px);
+    }
+    .work-arrow-next {
+      right: calc(50% - var(--frame) / 2 - 76px);
+    }
+  }
   .btn-pill {
     min-height: 46px;
     padding: 12px 18px;

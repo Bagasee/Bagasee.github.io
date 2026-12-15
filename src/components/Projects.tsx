@@ -35,7 +35,7 @@ function Tabs({ active, onSelect }: { active: number; onSelect: (i: number) => v
   }
 
   return (
-    <div className="glass mt-9 w-fit max-w-full overflow-hidden rounded-2xl">
+    <div className="glass mt-9 d:mt-5 w-fit max-w-full overflow-hidden rounded-2xl">
       <div
         ref={bar}
         role="tablist"
@@ -80,10 +80,10 @@ function Stage({ project }: { project: Project }) {
     <div
       role="group"
       aria-label={fmt(ui.sections.work.screens, { title: nameOf(project, pick) })}
-      className="work-stage studio mt-6 px-4 pt-7 pb-4 d:px-[97px] d:pt-[43px] d:pb-5"
+      className="work-stage studio mt-6 px-4 pt-7 pb-4 d:mt-3.5 d:px-0 d:pt-6 d:pb-3"
     >
       <div className="work-browser">
-        <div className="flex h-8 items-center gap-1.5 px-3 d:h-10 d:gap-2 d:px-3.5">
+        <div className="flex h-8 items-center gap-1.5 px-3 d:h-9 d:gap-2 d:px-3.5">
           {['bg-[#ff7a1f]', 'bg-[#5a3527]', 'bg-[#5a3527]'].map((c, i) => (
             <span key={i} aria-hidden="true" className={`size-2 shrink-0 rounded-full d:size-2.5 ${c}`} />
           ))}
@@ -114,9 +114,9 @@ function Stage({ project }: { project: Project }) {
       </div>
 
       {n > 0 && (
-        <div className="mt-5 flex min-h-11 items-center justify-between gap-3 d:mt-[22px] d:min-h-8 d:justify-center">
+        <div className="mt-5 flex min-h-11 items-center justify-between gap-3 d:mt-3 d:min-h-7 d:justify-center">
           {many && (
-            <button type="button" onClick={() => step(-1)} aria-label={pick(ui.sections.work.prev)} className="work-arrow d:absolute d:top-[calc(50%-16px)] d:left-6 d:size-[52px]">
+            <button type="button" onClick={() => step(-1)} aria-label={pick(ui.sections.work.prev)} className="work-arrow work-arrow-prev">
               <ArrowIcon size={18} className="rotate-180" />
             </button>
           )}
@@ -134,7 +134,7 @@ function Stage({ project }: { project: Project }) {
             </p>
           </div>
           {many && (
-            <button type="button" onClick={() => step(1)} aria-label={pick(ui.sections.work.next)} className="work-arrow d:absolute d:top-[calc(50%-16px)] d:right-6 d:size-[52px]">
+            <button type="button" onClick={() => step(1)} aria-label={pick(ui.sections.work.next)} className="work-arrow work-arrow-next">
               <ArrowIcon size={18} />
             </button>
           )}
@@ -212,7 +212,7 @@ export function Projects() {
   const [active, setActive] = useState(0)
   const project = featuredProjects[active]
   return (
-    <section id="work" aria-labelledby="work-title" className="relative overflow-x-clip pt-28 d:pt-[120px]">
+    <section id="work" aria-labelledby="work-title" className="relative overflow-x-clip pt-28 d:scroll-mt-[-16px] d:pt-[120px]">
       <div aria-hidden="true" className="orb orb-work" />
       <div className="container-x">
         <Reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
