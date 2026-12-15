@@ -84,6 +84,14 @@ function Stage({ project }: { project: Project }) {
       aria-label={fmt(ui.sections.work.screens, { title: nameOf(project, pick) })}
       className="work-stage studio mt-6 px-4 pt-7 pb-4 d:mt-3.5 d:px-0 d:pt-6 d:pb-3"
     >
+      {/* The previous and next screens, blurred behind the frame, fill the sides on desktop */}
+      {many &&
+        ([
+          ['prev', shots[(at - 1 + n) % n]],
+          ['next', shots[(at + 1) % n]],
+        ] as const).map(([side, s]) => (
+          <img key={`${side}-${s.image}`} src={s.image} alt="" aria-hidden="true" width={1600} height={900} loading="lazy" decoding="async" className={`work-side work-side-${side}`} />
+        ))}
       <div className="work-browser">
         <BrowserBar address={address} />
         <div className="relative aspect-video">
