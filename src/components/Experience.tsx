@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react'
 import { type Experience as Job, experience, experienceSlug, projectsBySlug, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
+import { useHoldInView } from '../lib/useHoldInView'
 import { useScrollProgress } from '../lib/useScrollProgress'
 import { BrandLogo } from './ui/BrandLogo'
 import { Reveal } from './ui/Reveal'
@@ -67,7 +68,7 @@ export function ProjectChips({ job, labelId, className = '' }: { job: Job; label
   )
 }
 
-function Position({ job, id, latest, open, onToggle }: { job: Job; id: string; latest: boolean; open: boolean; onToggle: () => void }) {
+function Position({ job, id, latest, open, onToggle }: { job: Job; id: string; latest: boolean; open: boolean; onToggle: (button: HTMLElement) => void }) {
   const { pick, real } = useT()
   const note = real(job.companyNote)
   const summary = real(job.summary)
@@ -87,7 +88,7 @@ function Position({ job, id, latest, open, onToggle }: { job: Job; id: string; l
       <span aria-hidden="true" className={`exp-dot${latest ? ' exp-dot-latest' : ''}`} />
       <div className="glass overflow-hidden rounded-[22px]">
         <h3 className="m-0">
-          <button id={buttonId} type="button" className={`exp-head${open ? ' studio studio-deep' : ''}`} aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
+          <button id={buttonId} type="button" className={`exp-head${open ? ' studio studio-deep' : ''}`} aria-expanded={open} aria-controls={panelId} onClick={(e) => onToggle(e.currentTarget)}>
             <span className="min-w-0">
               <span className="exp-role">{job.role}</span>
               <span className="exp-company">
@@ -140,6 +141,7 @@ function Position({ job, id, latest, open, onToggle }: { job: Job; id: string; l
 export function ExperienceTimeline() {
   const listRef = useRef<HTMLOListElement>(null)
   const fillRef = useScrollProgress<HTMLDivElement>(listRef)
+  const hold = useHoldInView()
   const [open, setOpen] = useState(0)
   const uid = useId()
 
@@ -159,7 +161,11 @@ export function ExperienceTimeline() {
           id={`${uid}-${i}`}
           latest={i === 0}
           open={open === i}
-          onToggle={() => setOpen((current) => (current === i ? -1 : i))}
+          onToggle={(button) => {
+            // The card above may close at the same time; the clicked header must not slide away with it
+            hold(listRef.current, button.closest('li'))
+            setOpen((current) => (current === i ? -1 : i))
+          }}
         />
       ))}
     </ol>

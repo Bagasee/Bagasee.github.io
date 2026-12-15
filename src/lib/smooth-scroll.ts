@@ -34,6 +34,12 @@ export function startSmoothScroll(): () => void {
   }
 }
 
+/** Move to a position at once, without Lenis easing towards an older target. */
+export function jumpTo(y: number) {
+  if (lenis) lenis.scrollTo(y, { immediate: true })
+  else window.scrollTo({ top: y, behavior: 'instant' })
+}
+
 export function scrollToElement(target: HTMLElement) {
   const isTop = target.id === 'top'
   if (lenis) {
