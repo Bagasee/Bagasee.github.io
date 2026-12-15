@@ -1,0 +1,195 @@
+/* Preloader and page curtain. Inlined in <head> by vite.config.ts, so both cover the first paint.
+   States live on <html>, set by intro.js:
+     data-cover = intro | open | rise | shut | lift
+     data-hold  = the page below waits; its entrance animations are paused at their first frame */
+@property --hole {
+  syntax: '<percentage>';
+  initial-value: 0%;
+  inherits: false;
+}
+#cover {
+  --cover-bg: linear-gradient(180deg, #1e0705, #a8260c 55%, #f26a16);
+  --cover-ink: #fff;
+  --cover-soft: rgba(255, 255, 255, 0.9);
+  --cover-ring: rgba(255, 255, 255, 0.25);
+  --cover-glow: rgba(255, 178, 92, 0.35);
+  position: fixed;
+  z-index: 100;
+  inset: 0 0 auto;
+  display: none;
+  height: 100lvh;
+  background: var(--cover-bg);
+  color: var(--cover-ink);
+  touch-action: none;
+}
+:root.light #cover {
+  --cover-bg: linear-gradient(180deg, #fbf3ec, #ffc498 55%, #f26a16);
+  --cover-ink: #1a0f0b;
+  --cover-soft: #4a3b33;
+  --cover-ring: rgba(26, 15, 11, 0.16);
+  --cover-glow: rgba(255, 255, 255, 0.55);
+}
+html[data-cover] #cover {
+  display: block;
+}
+#cover > div {
+  position: absolute;
+  inset: 0 0 auto;
+  display: none;
+  height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+html:is([data-cover='intro'], [data-cover='open']) .cover-intro,
+html:is([data-cover='rise'], [data-cover='shut'], [data-cover='lift']) .cover-mono {
+  display: flex !important;
+}
+#cover svg {
+  position: relative;
+  display: block;
+  height: auto;
+  fill: currentColor;
+}
+#cover .slash {
+  fill: var(--logo-slash, #ffcf4a);
+}
+.cover-intro svg {
+  width: min(78vw, 673px);
+  animation: cover-logo 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+.cover-mono svg {
+  width: min(62vw, 346px);
+}
+.cover-role {
+  position: relative;
+  margin: 0 -4px 0 0;
+  color: var(--cover-soft);
+  font: 400 13px/1.4 'IBM Plex Mono', ui-monospace, monospace;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: cover-role 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+.cover-ring {
+  position: absolute;
+  width: min(520px, 92vw);
+  aspect-ratio: 1;
+  border: 1px solid var(--cover-ring);
+  border-radius: 50%;
+  box-shadow: 0 0 120px var(--cover-glow) inset;
+  animation: cover-ring 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* The page shows through a circle that grows from the middle (113% of the half diagonal = circle(80%)) */
+html[data-cover='open'] #cover {
+  -webkit-mask-image: radial-gradient(circle farthest-corner at center, transparent var(--hole), #000 calc(var(--hole) + 0.15%));
+  mask-image: radial-gradient(circle farthest-corner at center, transparent var(--hole), #000 calc(var(--hole) + 0.15%));
+  pointer-events: none;
+  animation: cover-hole 1.1s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+html[data-cover='rise'] #cover {
+  animation: cover-rise 0.48s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+html:is([data-cover='rise'], [data-mono]) .cover-mono svg {
+  animation: cover-mono 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+html[data-cover='lift'] #cover {
+  pointer-events: none;
+  animation: cover-lift 0.55s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+/* A new page fades up behind the lifting curtain. The home hero has its own entrance. */
+html[data-enter] main:not(:has(#hero)) {
+  animation: page-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+html[data-hold] :is(main, .wd, .swap, .hero-zoom, .hero-up-m, .hero-up-d, .hero-word) {
+  animation-play-state: paused !important;
+}
+
+@keyframes cover-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+    filter: blur(12px);
+  }
+}
+@keyframes cover-role {
+  from {
+    opacity: 0;
+    letter-spacing: 12px;
+  }
+}
+@keyframes cover-ring {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes cover-hole {
+  from {
+    --hole: 0%;
+  }
+  to {
+    --hole: 113%;
+  }
+}
+@keyframes cover-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes cover-lift {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes cover-mono {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  40% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* Back and forward cannot be delayed by a script, so the browser keeps the old page on screen
+   while the new one, already under its curtain, slides up over it. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(root) {
+  animation-duration: 0.48s;
+}
+::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: cover-rise 0.48s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root) {
+    animation-duration: 0.15s;
+  }
+  ::view-transition-old(root) {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    animation: cover-fade 0.15s linear both;
+  }
+}
+@keyframes cover-fade {
+  from {
+    opacity: 0;
+  }
+}

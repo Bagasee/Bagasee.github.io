@@ -18,6 +18,7 @@
   --accent-fill: #ff7a1f;
   --accent-2: #d9520f;
   --accent-3: #ffb25c;
+  --logo-slash: #ffcf4a;
   --accent-ink: #1a0a04;
   --ok: #8ee0a8;
   --line: rgba(255, 255, 255, 0.08);
@@ -97,6 +98,7 @@
 }
 
 :root.light {
+  --logo-slash: #e0a800;
   color-scheme: light;
   --bg: #fbf6f1;
   --surface-1: #f4ebe3;
@@ -195,7 +197,6 @@
   --studio-accent: var(--accent-3);
   --studio-deep-end: color-mix(in srgb, var(--studio-3) 35%, var(--studio-2));
   --solid-ink: var(--bg);
-  --logo-slash: #ff8a2e;
   --ok: #8ee0a8;
   --line: rgba(255, 255, 255, 0.18);
   --tint: rgba(255, 255, 255, 0.08);
@@ -226,7 +227,6 @@
   --solid-ink: #ffffff;
   --knob: #1a0f0b;
   --knob-ink: #ffffff;
-  --logo-slash: #a33a0c;
   --ok: #2e9e5b;
   --line: rgba(26, 15, 11, 0.12);
   --tint: rgba(26, 15, 11, 0.05);

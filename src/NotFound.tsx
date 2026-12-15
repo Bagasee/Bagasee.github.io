@@ -8,9 +8,11 @@ import { StudioPanel } from './components/ui/StudioPanel'
 import { TwoTone } from './components/ui/TwoTone'
 import { ui } from './lib/content'
 import { useT } from './lib/i18n'
+import { usePageReady } from './lib/page-shown'
 
 /** 404: the same header as the other pages, then a studio panel with the ways back. */
 export default function NotFound() {
+  usePageReady()
   const { pick } = useT()
   return (
     <div id="top" className="relative isolate flex min-h-screen flex-col">
