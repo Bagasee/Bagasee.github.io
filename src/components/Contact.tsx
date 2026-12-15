@@ -3,6 +3,7 @@ import { isPlaceholder, profile, ui, usableUrl } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { PillLink } from './ui/PillLink'
 import { Reveal } from './ui/Reveal'
+import { StudioPanel } from './ui/StudioPanel'
 import { TwoTone } from './ui/TwoTone'
 import { Whereabouts } from './ui/Whereabouts'
 
@@ -89,15 +90,13 @@ function ContactBox() {
   )
 }
 
-const panel = 'studio contact-panel grid grid-cols-1 items-center gap-10 rounded-[32px] px-6 py-12 sm:px-10 d:grid-cols-[minmax(0,1fr)_440px] d:gap-14 d:px-14'
-
 /** /contact: the heading is in the page header, so the panel says whether I am available and where I am. */
 export function ContactPanel() {
   const { real } = useT()
   const status = real(profile.status)
   return (
     <Reveal className="mt-14 d:mt-16">
-      <section aria-labelledby={status ? 'contact-status' : undefined} className={`${panel} d:py-16`}>
+      <StudioPanel as="section" aria-labelledby={status ? 'contact-status' : undefined} className="d:py-16">
         <div>
           {status && (
             <h2 id="contact-status" className="t-h2-case m-0 max-w-[480px]">
@@ -110,7 +109,7 @@ export function ContactPanel() {
           </div>
         </div>
         <ContactBox />
-      </section>
+      </StudioPanel>
     </Reveal>
   )
 }
@@ -123,7 +122,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="container-x pt-28 pb-20 d:pt-40 d:pb-28">
       <Reveal>
-        <div className={`${panel} d:py-[72px]`}>
+        <StudioPanel className="d:py-[72px]">
           <div>
             <p className="sec-label m-0">{pick(ui.sections.contact.label)}</p>
             {/* The studio's accent is white; the heading takes the light orange instead */}
@@ -133,7 +132,7 @@ export function Contact() {
             {text && <p className="t-body-lg mt-5 mb-0 text-text-2">{text}</p>}
           </div>
           <ContactBox />
-        </div>
+        </StudioPanel>
       </Reveal>
     </section>
   )

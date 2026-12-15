@@ -83,9 +83,9 @@ function useNavZone(onHome: boolean): 'top' | 'hero' | 'page' {
 
 /**
  * Each link opens its own page; the logo opens the home page. The page in `current`
- * (null on home) is marked with the accent line.
+ * (null on home) is marked with the accent line; 'other' is a page without a link, such as the 404.
  */
-export function Nav({ current = null }: { current?: Section | null }) {
+export function Nav({ current = null }: { current?: Section | 'other' | null }) {
   const { pick } = useT()
   const onHome = current === null
   const zone = useNavZone(onHome)

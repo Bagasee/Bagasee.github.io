@@ -172,7 +172,9 @@
   },
   "notFound": {
     "code": { "en": "404 / Page not found", "id": "404 / Halaman tidak ditemukan" },
-    "title": { "en": "This page doesn't exist.", "id": "Halaman ini tidak ada." },
-    "text": { "en": "The link may be broken or the page may have moved. Everything lives on the home page.", "id": "Tautannya mungkin rusak atau halamannya sudah dipindah. Semua isi ada di halaman beranda." }
+    "title": { "en": "This page", "id": "Halaman ini" },
+    "titleAccent": { "en": "doesn't exist.", "id": "tidak ada." },
+    "links": { "en": "Ways back", "id": "Jalan kembali" },
+    "text": { "en": "The link may be broken or the page may have moved. Start again from the home page, or go straight to my work.", "id": "Tautannya mungkin rusak atau halamannya sudah dipindah. Mulai lagi dari beranda, atau langsung lihat karya saya." }
   }
 }

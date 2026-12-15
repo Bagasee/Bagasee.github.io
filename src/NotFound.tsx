@@ -1,32 +1,49 @@
+import { Footer } from './components/Footer'
+import { Nav } from './components/Nav'
+import { Backdrop } from './components/ui/Backdrop'
+import { PageHeader } from './components/ui/PageHeader'
+import { PillLink } from './components/ui/PillLink'
+import { Reveal } from './components/ui/Reveal'
+import { StudioPanel } from './components/ui/StudioPanel'
+import { TwoTone } from './components/ui/TwoTone'
 import { ui } from './lib/content'
 import { useT } from './lib/i18n'
-import { LanguageToggle, Logo, ThemeToggle } from './components/Nav'
-import { Backdrop } from './components/ui/Backdrop'
 
+/** 404: the same header as the other pages, then a studio panel with the ways back. */
 export default function NotFound() {
   const { pick } = useT()
   return (
     <div id="top" className="relative isolate flex min-h-screen flex-col">
       <Backdrop />
-      <header className="container-x sticky top-4 z-30 mt-4">
-        <div className="glass flex items-center justify-between gap-3 rounded-2xl py-1.5 pr-2 pl-4 d:pl-5">
-          <Logo href="/" />
-          <div className="flex items-center gap-1 sm:gap-2">
-            <LanguageToggle />
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-      <main id="main" className="container-x flex flex-1 flex-col justify-center py-24">
-        <p className="sec-label m-0">{pick(ui.notFound.code)}</p>
-        <h1 className="t-display mt-6 mb-0 max-w-[14em]">{pick(ui.notFound.title)}</h1>
-        <p className="t-body-lg mt-6 mb-0 max-w-[36em] text-text-2">{pick(ui.notFound.text)}</p>
-        <div className="mt-9">
-          <a href="/" className="btn btn-primary">
-            {pick(ui.buttons.backHome)}
-          </a>
-        </div>
+      <Nav current="other" />
+      <main id="main" className="container-x flex-1">
+        <PageHeader label={pick(ui.notFound.code)} title={<TwoTone title={ui.notFound.title} accent={ui.notFound.titleAccent} />} intro={pick(ui.notFound.text)} />
+        <Reveal className="mt-14 d:mt-16">
+          <StudioPanel className="d:py-16">
+            <div aria-hidden="true" className="[container-type:inline-size]">
+              <p className="t-404 m-0">404</p>
+            </div>
+            <nav aria-label={pick(ui.notFound.links)} className="glass rounded-[28px] p-4 sm:p-5">
+              <ul className="m-0 grid list-none grid-cols-1 gap-3 sm:grid-cols-2 p-0">
+                <li className="grid sm:col-span-2">
+                  <PillLink href="/" primary>
+                    {pick(ui.buttons.backHome)}
+                  </PillLink>
+                </li>
+                <li className="grid">
+                  <PillLink href="/work">{pick(ui.buttons.viewWork)}</PillLink>
+                </li>
+                <li className="grid">
+                  <PillLink href="/contact">{pick(ui.buttons.contactMe)}</PillLink>
+                </li>
+              </ul>
+            </nav>
+          </StudioPanel>
+        </Reveal>
       </main>
+      <div className="mt-24">
+        <Footer />
+      </div>
     </div>
   )
 }

@@ -188,6 +188,9 @@ Bagian ini mengganti detail 7.5 dan 7.6 yang berbeda; berlaku juga untuk section
 - /contact: `PageHeader` dengan judul dua warna, lalu panel studio radius 32px. Kiri: status ketersediaan, kota, dan jam WIB. Kanan: kotak kaca dengan email dan tombol pil.
 - Beranda: panel yang sama dengan judul di dalamnya; kata aksen memakai `--accent-3` karena aksen studio putih.
 
+### 7.4e Halaman 404 (2026-12-15)
+- Navbar lengkap dan `PageHeader` dua warna seperti halaman lain, lalu `StudioPanel` (dipakai juga oleh Kontak): angka 404 besar di kiri, kotak kaca berisi tombol beranda, karya, dan kontak di kanan.
+
 ### 7.5 Experience
 - Label `02 / Experience`, H2 "Where I've shipped".
 - **Timeline accordion**: garis vertikal 2px (`--line`) dengan garis amber bergradasi di atasnya yang **terisi mengikuti scroll** (ikut menyesuaikan saat kartu dibuka atau ditutup). Titik 16px per posisi, sejajar baris jabatan: posisi terbaru terisi amber, lainnya berbingkai amber.

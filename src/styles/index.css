@@ -186,12 +186,13 @@
   }
 
   /* Type scale, section 4.1. Archivo Expanded for display, mono only for data. */
-  .t-display {
-    font-weight: 800;
+  .t-404 {
+    font-weight: 900;
     font-stretch: 125%;
-    font-size: clamp(44px, 6.1vw, 84px);
-    line-height: 0.98;
-    letter-spacing: -0.036em;
+    /* the three digits are about 2.35em wide, so this fills the column at most */
+    font-size: min(41cqw, 216px);
+    line-height: 0.8;
+    letter-spacing: -0.03em;
   }
   .t-h2 {
     font-weight: 800;
