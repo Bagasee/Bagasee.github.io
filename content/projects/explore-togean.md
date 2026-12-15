@@ -19,6 +19,9 @@ title:
   en: "Explore Togean, a travel guide with its own admin"
   id: "Explore Togean, panduan wisata dengan admin sendiri"
 short_title: Explore Togean
+kind:
+  en: Travel guide + admin
+  id: Panduan wisata + admin
 summary:
   en: A travel guide and encyclopedia of the Togean Islands. I built its admin, API and static publisher, an assistant inside the admin, and day-by-day itineraries that readers can receive as a PDF by email.
   id: Panduan wisata dan ensiklopedia Kepulauan Togean. Saya membangun admin, API, dan publisher statisnya, asisten di dalam admin, serta itinerary harian yang bisa diterima pembaca sebagai PDF lewat email.

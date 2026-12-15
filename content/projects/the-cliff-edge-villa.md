@@ -13,6 +13,9 @@ title:
   en: "The Cliff Edge Villa, a long-stay villa site"
   id: "The Cliff Edge Villa, situs villa sewa bulanan"
 short_title: The Cliff Edge Villa
+kind:
+  en: Long-stay villa site
+  id: Situs villa sewa bulanan
 summary:
   en: A static two-language website for monthly stays at a private villa on Malenge Island in the Togean Islands, where every inquiry goes to WhatsApp with the message already written.
   id: Website statis dua bahasa untuk sewa bulanan sebuah villa pribadi di Pulau Malenge, Kepulauan Togean, tempat setiap pertanyaan dikirim ke WhatsApp dengan pesan yang sudah terisi.

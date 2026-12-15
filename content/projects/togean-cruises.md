@@ -12,6 +12,9 @@ title:
   en: "Togean Cruises: island cruises in seven languages"
   id: "Togean Cruises: cruise kepulauan dalam tujuh bahasa"
 short_title: Togean Cruises
+kind:
+  en: Boat cruise site, 7 languages
+  id: Situs cruise kapal, 7 bahasa
 summary:
   en: The public website of a boat cruise in the Togean Islands, turned from a frozen copy of an older site into static pages built from content in seven languages, where travellers read the trips, work out a charter price and book by WhatsApp or email.
   id: Website publik sebuah cruise kapal di Kepulauan Togean, diubah dari salinan beku situs lama menjadi halaman statis yang dibangun dari konten dalam tujuh bahasa, tempat wisatawan membaca trip, menghitung harga charter, dan memesan lewat WhatsApp atau email.

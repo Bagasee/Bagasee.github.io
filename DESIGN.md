@@ -171,6 +171,10 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 - Hover dan fokus: glow oranye, bagian depan miring ke depan, screenshot naik dan melebar, panah berputar. Reduced motion: hanya glow dan warna.
 - Tema terang: kacanya lebih pekat supaya teks putih tetap terbaca.
 
+### 7.4b Halaman /work dan studi kasus (2026-12-15)
+- /work: judul dua warna, lalu semua proyek sebagai folder yang sama (`ProjectFolder`, varian `compact`), maksimal empat per baris (3 di bawah 1100px, 2 di bawah 860px, 1 sampai 640px). Proyek yang punya situs live berlabel "Live".
+- Studi kasus: cover dalam panel studio + bingkai browser seperti di beranda, tombol pil (`PillLink`), judul `--strong`, dan panel studi kasus berikutnya bergradasi studio dengan panah bulat putih.
+
 ### 7.5 Experience
 - Label `02 / Experience`, H2 "Where I've shipped".
 - **Timeline accordion**: garis vertikal 2px (`--line`) dengan garis amber bergradasi di atasnya yang **terisi mengikuti scroll** (ikut menyesuaikan saat kartu dibuka atau ditutup). Titik 16px per posisi, sejajar baris jabatan: posisi terbaru terisi amber, lainnya berbingkai amber.

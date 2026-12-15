@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
-import { caseStudies, hostOf, isExternal, isPlaceholder, pad2, type Project, statusChip, ui, usableUrl, youtubeId } from '../lib/content'
+import { caseStudies, hostOf, isPlaceholder, pad2, type Project, statusChip, ui, usableUrl, youtubeId } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { Reveal } from '../components/ui/Reveal'
-import { SmartLink } from '../components/ui/SmartLink'
+import { BrowserBar } from '../components/ui/BrowserBar'
+import { ArrowIcon } from '../components/ui/Icons'
+import { PillLink } from '../components/ui/PillLink'
 import { Gallery } from '../components/ui/Gallery'
 import { StatusChip } from '../components/ui/StatusChip'
 import { useActiveId } from '../lib/useActiveId'
@@ -64,22 +66,19 @@ function Cover({ project }: { project: Project }) {
   return (
     <Reveal as="div" className="mt-16">
       <figure className="m-0">
-        <div className="glass cover-glow rounded-3xl p-2.5">
-          {domain && (
-            <div className="t-meta flex h-[34px] items-center gap-2.5 px-2.5 text-text-3">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-              {domain}
-            </div>
-          )}
-          <img
-            src={cover}
-            alt={pick(project.title)}
-            width={1600}
-            height={900}
-            fetchPriority="high"
-            decoding="async"
-            className="block aspect-video w-full rounded-2xl object-cover object-top"
-          />
+        <div className="work-stage work-stage-cover studio px-4 py-6 d:px-0 d:py-10">
+          <div className="work-browser">
+            <BrowserBar address={domain ?? real(project.context)} />
+            <img
+              src={cover}
+              alt={pick(project.title)}
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              decoding="async"
+              className="block aspect-video h-auto w-full object-cover object-top"
+            />
+          </div>
         </div>
         {caption && <figcaption className="t-meta mt-3 text-text-3">{caption}</figcaption>}
       </figure>
@@ -97,7 +96,7 @@ function Video({ project }: { project: Project }) {
   if (!id) return null
   return (
     <Reveal as="div" className="mt-10">
-      <div className="glass rounded-3xl p-2.5">
+      <div className="work-stage studio p-4 d:p-10">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
           title={fmt(ui.work.video, { title: pick(project.title) })}
@@ -282,7 +281,7 @@ export function CaseStudy({ project }: { project: Project }) {
       <p className="wd sec-label mt-7 mb-0" style={at(0.05)}>
         {fmt(ui.work.caseLabel, { n: pad2(number) })}
       </p>
-      <h1 className="wd t-case mt-3.5 mb-0 max-w-[980px]" style={at(0.1)}>
+      <h1 className="wd t-case mt-3.5 mb-0 max-w-[980px] text-strong" style={at(0.1)}>
         {pick(project.title)}
       </h1>
       <p className="wd mt-6 mb-0 max-w-[680px] text-[17px] leading-[1.6] text-text-2 d:text-[19px]" style={at(0.2)}>
@@ -292,26 +291,22 @@ export function CaseStudy({ project }: { project: Project }) {
       <InfoStrip project={project} />
 
       {(live || demo || repo || download) && (
-        <div className="wd mt-5 flex flex-wrap gap-2.5" style={at(0.38)}>
+        <div className="wd mt-6 flex flex-wrap gap-3" style={at(0.38)}>
           {live && (
-            <SmartLink href={live} className="btn btn-primary">
+            <PillLink href={live} primary>
               {pick(ui.buttons.visitSite)}
-            </SmartLink>
+            </PillLink>
           )}
           {demo && (
-            <SmartLink href={demo} className={live ? 'btn btn-secondary glass' : 'btn btn-primary'}>
+            <PillLink href={demo} primary={!live}>
               {pick(ui.buttons.openDemo)}
-            </SmartLink>
+            </PillLink>
           )}
-          {repo && (
-            <SmartLink href={repo} className="btn btn-secondary glass">
-              {pick(ui.buttons.source)}
-            </SmartLink>
-          )}
+          {repo && <PillLink href={repo}>{pick(ui.buttons.source)}</PillLink>}
           {download && (
-            <SmartLink href={download} download={isExternal(download) ? undefined : ''} className="btn btn-secondary glass">
+            <PillLink href={download} download>
               {pick(ui.buttons.download)}
-            </SmartLink>
+            </PillLink>
           )}
         </div>
       )}
@@ -346,7 +341,7 @@ export function CaseStudy({ project }: { project: Project }) {
                 <p className="sec-label m-0">
                   {pad2(i + 1)} / {pick(ui.work.sections[s.key].label)}
                 </p>
-                <h2 className="t-h2-case mt-3 mb-6">{pick(ui.work.sections[s.key].title)}</h2>
+                <h2 className="t-h2-case mt-3 mb-6 text-strong">{pick(ui.work.sections[s.key].title)}</h2>
                 {s.body}
               </Reveal>
             ))}
@@ -356,13 +351,13 @@ export function CaseStudy({ project }: { project: Project }) {
 
       {next && next.slug !== project.slug && (
         <Reveal as="div" className="mt-28 d:mt-[140px]">
-          <a href={`/work/${next.slug}`} className="glass lift flex items-center justify-between gap-6 rounded-3xl px-7 py-8 d:px-9">
+          <a href={`/work/${next.slug}`} className="studio contact-panel next-case flex items-center justify-between gap-6 rounded-[32px] px-6 py-8 d:px-10 d:py-10">
             <span>
-              <span className="t-meta block text-text-3">{pick(ui.work.nextCase)}</span>
+              <span className="t-meta block text-text-2">{pick(ui.work.nextCase)}</span>
               <span className="t-h2-case mt-2 block">{next.short_title || pick(next.title)}</span>
             </span>
-            <span aria-hidden="true" className="text-[28px] font-bold text-accent">
-              →
+            <span aria-hidden="true" className="folder-arrow">
+              <ArrowIcon size={18} />
             </span>
           </a>
         </Reveal>

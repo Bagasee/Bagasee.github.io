@@ -15,6 +15,9 @@ title:
   en: "Visit Banggai, a static travel guide"
   id: "Visit Banggai, panduan wisata statis"
 short_title: Visit Banggai
+kind:
+  en: Static travel guide
+  id: Panduan wisata statis
 summary:
   en: A travel guide to the Banggai Islands in Central Sulawesi, with islands, places to stay, itineraries, cruises and routes, written in the company's shared CMS and published as a static site.
   id: Panduan wisata Kepulauan Banggai di Sulawesi Tengah, berisi pulau, penginapan, itinerary, cruise, dan rute, yang ditulis di CMS bersama perusahaan lalu diterbitkan sebagai situs statis.

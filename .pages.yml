@@ -210,7 +210,7 @@ content:
       - { name: slug, label: Slug, type: string, required: true, description: 'Lowercase words joined by dashes, e.g. `togean-ticket`. Also the file name and the page address /work/<slug>.' }
       - { name: title, label: Title, component: i18nString, required: true }
       - { name: short_title, label: Short title, type: string, description: 'Name in project lists and the breadcrumb, e.g. Ford & Baic + CRM. Falls back to the title.' }
-      - { name: kind, label: Kind (a few words), component: i18nString, description: 'Under the name on the More Projects cards, e.g. Online shoe store + admin.' }
+      - { name: kind, label: Kind (a few words), component: i18nString, description: 'Under the name on the folder cards (home and /work), e.g. Online shoe store + admin.' }
       - { name: summary, label: Summary (one sentence), component: i18nText, required: true }
       - { name: role, label: Role, component: i18nString, description: 'e.g. Full-stack developer, solo.' }
       - { name: period, label: Period, component: i18nString, description: 'e.g. Jan 2025 to now.' }
@@ -218,7 +218,7 @@ content:
       - { name: context, label: Context, component: i18nString, description: 'Company, client, course or personal. Also shown in the home preview bar when there is no live URL.' }
       - { name: stack, label: Stack, type: string, list: true, description: 'One technology per item, written once (not translated).' }
       - { name: stack_main, label: Main stack (home page), type: string, list: true, description: 'Up to five tools shown on the home page. Leave empty to use the first five of Stack.' }
-      - { name: card_images, label: Folder card screenshots (two), type: image, list: { max: 2 }, options: { path: public/uploads/projects }, description: 'For projects that are not featured: the two screens that stick out of the folder on the home page. Leave empty to use the first gallery image and the cover.' }
+      - { name: card_images, label: Folder card screenshots (two), type: image, list: { max: 2 }, options: { path: public/uploads/projects }, description: 'The two screens that stick out of the folder on the home page and on /work. Leave empty to use the first gallery image and the cover.' }
       - { name: cover, label: Cover image (1600×900), type: image, options: { path: public/uploads/projects }, description: 'Save under public/uploads/projects/<slug>/. Also fills the preview on the home page.' }
       - { name: cover_name, label: Cover page name, component: i18nString, description: 'One to three words, e.g. Home / Beranda. Shown under the preview on the home page.' }
       - { name: cover_caption, label: Cover caption, component: i18nString }

@@ -17,6 +17,9 @@ title:
   en: "Komodo Backpackers, liveaboard trips in 14 languages"
   id: "Komodo Backpackers, trip liveaboard dalam 14 bahasa"
 short_title: Komodo Backpackers
+kind:
+  en: Liveaboard trips, 14 languages
+  id: Trip liveaboard, 14 bahasa
 summary:
   en: A guest site for budget liveaboard trips around Komodo, in fourteen languages, with schedules and prices per person or per cabin and every booking started on WhatsApp, plus the admin and read-only API its catalogue first came from.
   id: Situs tamu untuk trip liveaboard hemat di sekitar Komodo, dalam empat belas bahasa, dengan jadwal dan harga per orang atau per kabin dan setiap booking dimulai lewat WhatsApp, ditambah admin dan API baca-saja yang menjadi sumber katalognya di awal.

@@ -59,6 +59,7 @@
       "titleAccent": { "en": "Projects", "id": "Lainnya" },
       "note": { "en": "Company internal & client projects · {n} projects", "id": "Internal perusahaan & proyek klien · {n} proyek" },
       "status": {
+        "live": { "en": "Live", "id": "Live" },
         "demo": { "en": "Live demo", "id": "Demo live" },
         "internal": { "en": "Internal", "id": "Internal" },
         "coming-soon": { "en": "Client · demo soon", "id": "Klien · demo segera" }
@@ -123,7 +124,8 @@
   },
   "work": {
     "label": { "en": "Work", "id": "Karya" },
-    "title": { "en": "All projects", "id": "Semua proyek" },
+    "title": { "en": "All", "id": "Semua" },
+    "titleAccent": { "en": "Projects", "id": "Proyek" },
     "intro": { "en": "Everything I have built, from production systems to coursework. Projects with a case study open on their own page.", "id": "Semua yang pernah saya bangun, dari sistem produksi sampai tugas kuliah. Proyek dengan studi kasus punya halaman sendiri." },
     "readCase": { "en": "Read case study", "id": "Baca studi kasus" },
     "allProjects": { "en": "All projects", "id": "Semua proyek" },

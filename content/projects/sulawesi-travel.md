@@ -14,6 +14,9 @@ title:
   en: "Sulawesi Travel on a shared CMS"
   id: "Sulawesi Travel di atas CMS bersama"
 short_title: Sulawesi Travel
+kind:
+  en: Travel agency site + CMS
+  id: Situs agen perjalanan + CMS
 summary:
   en: The public website of a travel agency for tours, destinations, transfers and stays across Sulawesi, in fourteen languages, plus the brand's own dashboard inside the company's shared CMS, where staff edit the content the site is built from.
   id: Website publik agen perjalanan untuk tur, destinasi, transfer, dan penginapan di seluruh Sulawesi, dalam empat belas bahasa, ditambah dashboard milik brand ini di dalam CMS bersama perusahaan, tempat staf mengubah konten yang menjadi bahan situs.

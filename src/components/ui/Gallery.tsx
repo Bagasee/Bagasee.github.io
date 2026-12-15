@@ -78,16 +78,16 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
               <span className="t-meta mr-auto text-text-3" aria-live="polite">
                 {fmt(ui.work.imageCount, { n: String(current + 1), total: String(items.length) })}
               </span>
-              <button type="button" className="btn btn-secondary glass" onClick={() => step(-1)}>
+              <button type="button" className="btn btn-pill btn-outline" onClick={() => step(-1)}>
                 {pick(ui.work.prevImage)}
               </button>
-              <button type="button" className="btn btn-secondary glass" onClick={() => step(1)}>
+              <button type="button" className="btn btn-pill btn-outline" onClick={() => step(1)}>
                 {pick(ui.work.nextImage)}
               </button>
             </>
           )}
           <form method="dialog">
-            <button type="submit" className="btn btn-secondary glass" autoFocus>
+            <button type="submit" className="btn btn-pill btn-outline" autoFocus>
               {pick(ui.work.closeImage)}
             </button>
           </form>

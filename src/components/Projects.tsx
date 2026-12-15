@@ -3,7 +3,9 @@ import { featuredProjects, hostOf, isPlaceholder, pad2, type Project, ui, usable
 import { useT } from '../lib/i18n'
 import { OtherProjects } from './OtherProjects'
 import { ProjectFallback } from './ProjectMedia'
-import { ArrowIcon, ArrowOutIcon } from './ui/Icons'
+import { BrowserBar } from './ui/BrowserBar'
+import { ArrowIcon } from './ui/Icons'
+import { PillLink } from './ui/PillLink'
 import { Reveal } from './ui/Reveal'
 
 const nameOf = (p: Project, pick: ReturnType<typeof useT>['pick']) => p.short_title || pick(p.title)
@@ -83,14 +85,7 @@ function Stage({ project }: { project: Project }) {
       className="work-stage studio mt-6 px-4 pt-7 pb-4 d:mt-3.5 d:px-0 d:pt-6 d:pb-3"
     >
       <div className="work-browser">
-        <div className="flex h-8 items-center gap-1.5 px-3 d:h-9 d:gap-2 d:px-3.5">
-          {['bg-[#ff7a1f]', 'bg-[#5a3527]', 'bg-[#5a3527]'].map((c, i) => (
-            <span key={i} aria-hidden="true" className={`size-2 shrink-0 rounded-full d:size-2.5 ${c}`} />
-          ))}
-          {address && (
-            <span className="ml-1.5 min-w-0 flex-1 truncate rounded-md bg-white/6 px-3 font-mono text-[11px] leading-5 text-[#c9b8ae] d:ml-3 d:max-w-96 d:text-xs d:leading-6">{address}</span>
-          )}
-        </div>
+        <BrowserBar address={address} />
         <div className="relative aspect-video">
           {n === 0 && <ProjectFallback project={project} />}
           {shots.map(
@@ -182,24 +177,12 @@ function Info({ project, index }: { project: Project; index: number }) {
         </dl>
         <div className="mt-6 flex flex-wrap gap-3">
           {project.case_study && (
-            <a href={`/work/${project.slug}`} className="btn btn-primary btn-pill">
+            <PillLink href={`/work/${project.slug}`} primary>
               {pick(ui.work.readCase)}
-              <ArrowIcon size={15} />
-            </a>
+            </PillLink>
           )}
-          {[
-            { href: live, text: pick(ui.buttons.visitSite) },
-            { href: repo, text: pick(ui.buttons.source) },
-          ].map(
-            (l) =>
-              l.href && (
-                <a key={l.text} href={l.href} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-pill">
-                  {l.text}
-                  <ArrowOutIcon size={15} />
-                  <span className="sr-only">{pick(ui.labels.opensNewTab)}</span>
-                </a>
-              ),
-          )}
+          {live && <PillLink href={live}>{pick(ui.buttons.visitSite)}</PillLink>}
+          {repo && <PillLink href={repo}>{pick(ui.buttons.source)}</PillLink>}
         </div>
       </div>
     </div>

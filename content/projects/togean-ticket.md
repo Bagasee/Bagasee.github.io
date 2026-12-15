@@ -10,6 +10,9 @@ title:
   en: "Togean Ticket: boat tickets to the Togean Islands"
   id: "Togean Ticket: tiket kapal ke Kepulauan Togean"
 short_title: Togean Ticket
+kind:
+  en: Boat ticket booking + staff CMS
+  id: Booking tiket kapal + CMS staf
 summary:
   en: A booking site for boat tickets to the Togean Islands in Central Sulawesi, where travellers search a route, book without an account, pay online or through WhatsApp, and follow the booking with a code.
   id: Situs pemesanan tiket kapal ke Kepulauan Togean, Sulawesi Tengah, tempat wisatawan mencari rute, memesan tanpa akun, membayar online atau lewat WhatsApp, dan memantau booking dengan sebuah kode.
