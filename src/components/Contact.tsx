@@ -125,8 +125,8 @@ export function Contact() {
         <StudioPanel className="d:py-[72px]">
           <div>
             <p className="sec-label m-0">{pick(ui.sections.contact.label)}</p>
-            {/* The studio's accent is white; the heading takes the light orange instead */}
-            <h2 id="contact-title" className="t-contact mt-5 mb-0 [--accent:var(--accent-3)]">
+            {/* The studio's accent is its text colour; the heading takes an orange instead */}
+            <h2 id="contact-title" className="t-contact mt-5 mb-0 [--accent:var(--studio-accent)]">
               <TwoTone title={contact.title} accent={contact.titleAccent} />
             </h2>
             {text && <p className="t-body-lg mt-5 mb-0 text-text-2">{text}</p>}

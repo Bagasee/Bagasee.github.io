@@ -148,7 +148,7 @@ export function Nav({ current = null }: { current?: Section | 'other' | null }) 
             <a
               href={cv}
               aria-label={pick(ui.nav.cvLabel)}
-              className="nav-round hero-pill bg-on text-[12px] leading-[normal] font-extrabold text-bg d:size-[52px] d:text-[13px]"
+              className="nav-round hero-pill bg-on text-[12px] leading-[normal] font-extrabold text-[var(--solid-ink)] d:size-[52px] d:text-[13px]"
             >
               {pick(ui.nav.cv)}
             </a>
@@ -156,7 +156,7 @@ export function Nav({ current = null }: { current?: Section | 'other' | null }) 
           <button
             ref={buttonRef}
             type="button"
-            className={`nav-round border border-[var(--glass-border)] d:hidden ${zone === 'page' ? '' : 'bg-[rgba(30,8,3,.45)]'}`}
+            className={`nav-round border border-[var(--glass-border)] d:hidden ${zone === 'page' ? '' : 'bg-[var(--hero-menu)]'}`}
             aria-label={pick(open ? ui.nav.menuClose : ui.nav.menu)}
             aria-expanded={open}
             aria-controls="mobile-menu"

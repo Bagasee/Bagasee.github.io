@@ -63,8 +63,10 @@ Bukan kepribadian halaman ini: cyberpunk, neon, gradasi ungu-biru, efek glitch, 
 | `--accent` (link, garis, angka) | `#A33A0C` | 6.17:1 |
 | `--accent-fill` (isi tombol) | `#FF7A1F` | teks `--accent-ink` |
 
+Tema terang memakai gradasi krem → peach → oranye, bukan warna gelap. Semua warna per komponen (panggung, bingkai browser, folder, tab, hero) adalah token di `:root`, dengan nilai terangnya di `:root.light`; jangan menulis warna langsung di komponen. Teks putih kecil hanya di atas `#C2410C` atau lebih gelap. Screenshot proyek tidak diberi filter warna.
+
 ### 3.2b Studio (`.studio`)
-Dipakai hero, navbar selama di atas hero, dan panel kontak, sama di kedua tema: gradasi `#1E0705` → `#A8260C` → `#F26A16`, teks putih. Class ini menimpa token di dalamnya, jadi komponen tetap memakai token yang sama. Nilai lengkap: `src/styles/index.css`. Penyebutan "amber" di bagian lain dokumen ini sekarang berarti oranye aksen.
+Dipakai hero, navbar selama di atas hero, dan panel kontak, gelap: gradasi `#1E0705` → `#A8260C` → `#F26A16`, teks putih. Terang: `#FBF3EC` → `#FFC498` → `#F26A16`, teks `#1A0F0B`, tombol bulat hitam. Class ini menimpa token di dalamnya, jadi komponen tetap memakai token yang sama. Nilai lengkap: `src/styles/index.css`. Penyebutan "amber" di bagian lain dokumen ini sekarang berarti oranye aksen.
 
 ### 3.3 Aturan pemakaian
 - Palet aktif: netral + **amber** (dengan dua turunannya untuk gradasi) + hijau status. Tidak ada warna aksen lain.
@@ -143,7 +145,8 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 ## 7. Komposisi per section
 
 ### 7.1 Hero "H6" (2026-12-15, menggantikan hero dengan kartu foto)
-- Latar: `public/uploads/hero/hero-bg-desktop.webp` (cover, center top) dan `hero-bg-mobile.webp` (di bawah 860px, center bottom). Foto menyatu di gambar. Tetap oranye di kedua tema.
+- Latar: `public/uploads/hero/hero-bg-desktop.webp` (cover, center top) dan `hero-bg-mobile.webp` (di bawah 860px, center bottom). Foto menyatu di gambar. Tema terang memakai file berakhiran `-light`; `index.html` hanya preload gambar untuk tema dan ukuran layar yang aktif.
+- Tema terang: teks gelap, tulisan raksasa tetap putih, dan bagian bawah memudar dari oranye ke `--bg` di atas panel Stack. Di lebar 860 sampai 1199px kolom teks diberi alas krem (`.hero-plate`) karena menimpa jas yang gelap.
 - Desktop, tinggi 900px: kiri status, H1 nama, pill peran, kalimat, tombol; kanan data diri (pendidikan, pengalaman, stack utama); baris lokasi + jam WIB dan "FULL STACK | FRONTEND"; tulisan raksasa di bawah.
 - Mobile, tinggi minimal 1080px (bertambah di layar lebih lebar agar kepala tidak menabrak fakta): info di atas, foto di bawah.
 - Tulisan raksasa memakai `cqw` agar selebar kontainer: 13.46cqw (PORTFOLIO), 11.9cqw (PORTOFOLIO). Kalau katanya diganti, `WORD_SIZE` di `Hero.tsx` harus ikut diukur ulang.

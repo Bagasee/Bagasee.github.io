@@ -10,8 +10,6 @@
     <meta name="color-scheme" content="dark light" />
     <link rel="canonical" href="https://bagasee.github.io/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" as="image" href="/uploads/hero/hero-bg-desktop.webp" media="(min-width: 860px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/uploads/hero/hero-bg-mobile.webp" media="(max-width: 859.98px)" fetchpriority="high" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Bagas Setya Nugraha" />
@@ -42,6 +40,13 @@
           if (l !== 'en' && l !== 'id') l = (navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en'
           d.lang = l
         } catch (e) {}
+        // Preload only the hero photo of this theme and screen size (same files as Hero.tsx).
+        var p = document.createElement('link')
+        p.rel = 'preload'
+        p.as = 'image'
+        p.setAttribute('fetchpriority', 'high')
+        p.href = '/uploads/hero/hero-bg-' + (matchMedia('(min-width: 860px)').matches ? 'desktop' : 'mobile') + (d.classList.contains('light') ? '-light' : '') + '.webp'
+        document.head.appendChild(p)
       })()
     </script>
   </head>

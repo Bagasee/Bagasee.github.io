@@ -131,7 +131,7 @@ function Stage({ project }: { project: Project }) {
                 ))}
               </div>
             )}
-            <p aria-live="polite" className="m-0 text-center font-mono text-xs text-white">
+            <p aria-live="polite" className="m-0 text-center font-mono text-xs text-on">
               {real(shots[at]?.name) && `${real(shots[at]?.name)} · `}
               {at + 1} / {n}
             </p>

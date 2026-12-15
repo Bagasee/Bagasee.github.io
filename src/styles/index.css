@@ -36,8 +36,64 @@
   --grad-1: var(--accent-3);
   --grad-2: var(--accent);
   --grad-3: var(--accent-2);
-  /* background light strength; the light theme uses half */
+  /* background light strength; the light theme uses less than half */
   --orb: 1;
+
+  /* text on a solid button, and the round arrow buttons */
+  --solid-ink: var(--bg);
+  --knob: #ffffff;
+  --knob-ink: var(--accent-ink);
+
+  /* Selected projects: tabs, studio stage, browser frame */
+  --tab-on-bg: color-mix(in srgb, var(--strong) 12%, transparent);
+  --tab-on-edge: color-mix(in srgb, var(--strong) 16%, transparent);
+  --stage:
+    radial-gradient(60% 55% at 50% 52%, rgba(255, 150, 80, 0.28), transparent),
+    linear-gradient(180deg, #1e0705, #6a1a0a 36%, #c2410c 76%, #f26a16);
+  --stage-line: rgba(255, 255, 255, 0.07);
+  --browser: #1a0f0b;
+  --browser-edge: rgba(255, 255, 255, 0.12);
+  --browser-dot: #5a3527;
+  --browser-field: rgba(255, 255, 255, 0.06);
+  --browser-text: #c9b8ae;
+  --browser-shadow: 0 0 0 8px rgba(255, 255, 255, 0.045), 0 40px 70px -24px rgba(30, 7, 5, 0.75);
+  --knob-shadow: 0 10px 24px -8px rgba(30, 7, 5, 0.6);
+  --dot: rgba(255, 255, 255, 0.45);
+  --dot-hover: rgba(255, 255, 255, 0.8);
+  --dot-on: #ffffff;
+  --side-filter: blur(4px) brightness(0.72);
+
+  /* Folders: orange glass in both themes */
+  --sheet: rgba(255, 150, 70, 0.42);
+  --sheet-end: rgba(217, 82, 15, 0.28);
+  --sheet-edge: rgba(255, 200, 160, 0.3);
+  --kit: linear-gradient(160deg, var(--surface-1), var(--surface-2));
+  --pane: linear-gradient(160deg, rgba(255, 160, 85, 0.5), rgba(194, 65, 12, 0.42));
+  --pane-lit: linear-gradient(160deg, rgba(255, 178, 92, 0.6), rgba(217, 82, 15, 0.48));
+  --pane-ink: rgba(255, 255, 255, 0.9);
+  --pane-ink-2: rgba(255, 255, 255, 0.88);
+  --pane-chip: rgba(26, 10, 4, 0.45);
+  --pane-chip-edge: rgba(255, 255, 255, 0.18);
+  --pane-chip-ink: #ffffff;
+  --shot-edge: rgba(255, 255, 255, 0.35);
+  --shot-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.7);
+  --folder-glow: 55%;
+  --folder-halo: 70%;
+
+  /* Hero: what is not covered by the .studio values */
+  --hero-bg: #6a1a0a;
+  --hero-fade: linear-gradient(180deg, rgba(14, 9, 7, 0), rgba(14, 9, 7, 0.75) 70%, #0e0907);
+  --hero-tail: none;
+  --hero-foot: rgba(255, 255, 255, 0.85);
+  --hero-plate: transparent;
+  --hero-lead: rgba(255, 255, 255, 0.9);
+  --hero-rule: rgba(255, 255, 255, 0.2);
+  --hero-pill: rgba(30, 8, 3, 0.5);
+  --hero-knob: #ffffff;
+  --hero-knob-ink: var(--accent-2);
+  --hero-menu: rgba(30, 8, 3, 0.45);
+  --hero-word-shadow: none;
+  --pill-shadow: rgba(0, 0, 0, 0.6);
 }
 
 :root.light {
@@ -51,14 +107,14 @@
   --text-3: #6e5e55;
   --accent: #a33a0c;
   --ok: #1f7a45;
-  --line: rgba(26, 15, 11, 0.1);
+  --line: rgba(26, 15, 11, 0.12);
   --guide: rgba(26, 15, 11, 0.05);
 
-  --glass-1: rgba(255, 255, 255, 0.75);
-  --glass-2: rgba(255, 255, 255, 0.45);
-  --glass-border: rgba(26, 15, 11, 0.08);
+  --glass-1: rgba(255, 255, 255, 0.55);
+  --glass-2: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(26, 15, 11, 0.1);
   --glass-highlight: rgba(255, 255, 255, 0.9);
-  --glass-shadow: rgba(90, 40, 15, 0.25);
+  --glass-shadow: rgba(120, 50, 10, 0.12);
   --glass-fallback: rgba(255, 255, 255, 0.92);
   --tint: rgba(26, 15, 11, 0.04);
 
@@ -66,11 +122,64 @@
   --grad-1: color-mix(in srgb, var(--accent) 70%, var(--accent-2));
   --grad-2: var(--accent);
   --grad-3: color-mix(in srgb, var(--accent) 75%, var(--on));
-  --orb: 0.5;
+  --orb: 0.45;
+
+  --solid-ink: #ffffff;
+
+  --tab-on-bg: #ffffff;
+  --tab-on-edge: rgba(26, 15, 11, 0.1);
+  /* cream, peach, orange: the same light as the hero photo */
+  --stage: linear-gradient(180deg, #fbf3ec, #ffc498 52%, #f26a16);
+  --stage-line: rgba(26, 15, 11, 0.045);
+  --browser: #ffffff;
+  --browser-edge: rgba(26, 15, 11, 0.1);
+  --browser-dot: #e3d3c6;
+  --browser-field: #f4ebe3;
+  --browser-text: #6e5e55;
+  --browser-shadow: 0 0 0 8px rgba(255, 255, 255, 0.35), 0 40px 70px -24px rgba(120, 50, 10, 0.4);
+  --knob-shadow: 0 10px 24px -8px rgba(120, 50, 10, 0.45);
+  --dot: rgba(26, 15, 11, 0.35);
+  --dot-hover: rgba(26, 15, 11, 0.65);
+  --dot-on: #1a0f0b;
+  --side-filter: blur(4px);
+
+  /* more body than in the dark theme: white text needs #c2410c or darker behind it, even over a white screenshot */
+  --sheet: rgba(232, 104, 32, 0.75);
+  --sheet-end: rgba(217, 82, 15, 0.65);
+  --sheet-edge: rgba(163, 58, 12, 0.3);
+  --kit: linear-gradient(160deg, #fff0e2, #ffd8b5);
+  --pane: linear-gradient(160deg, rgba(194, 65, 12, 0.96), rgba(164, 50, 8, 0.96));
+  --pane-lit: linear-gradient(160deg, rgba(194, 65, 12, 0.98), rgba(180, 56, 8, 0.97));
+  --pane-ink: #ffffff;
+  --pane-ink-2: #ffffff;
+  --pane-chip: rgba(255, 255, 255, 0.92);
+  --pane-chip-edge: transparent;
+  --pane-chip-ink: #7c2a08;
+  --shot-edge: rgba(26, 15, 11, 0.12);
+  --shot-shadow: 0 14px 30px -16px rgba(120, 50, 10, 0.4);
+  --folder-glow: 24%;
+  --folder-halo: 35%;
+
+  --hero-bg: #ffc498;
+  /* levels the cut of the suit to plain orange; the tail then runs from that orange to the page */
+  --hero-fade: linear-gradient(180deg, rgba(246, 109, 22, 0), #f66d16 54%);
+  --hero-fade-h: 160px;
+  --hero-foot: #1a0f0b;
+  --hero-plate: rgba(255, 246, 238, 0.86);
+  --hero-tail: linear-gradient(180deg, #f66d16, var(--bg));
+  --hero-lead: #4a3b33;
+  --hero-rule: rgba(26, 15, 11, 0.14);
+  --hero-pill: rgba(255, 255, 255, 0.55);
+  --hero-knob: #1a0f0b;
+  --hero-knob-ink: #ff8a2e;
+  --hero-menu: rgba(255, 255, 255, 0.55);
+  --hero-word-shadow: 0 2px 30px rgba(194, 65, 12, 0.35);
+  --pill-shadow: rgba(120, 50, 10, 0.45);
 }
 
-/* The orange studio: hero, the navbar while it is over the hero, and the contact panel.
-   White on orange in both themes, so everything inside reads these instead of the theme's values. */
+/* The orange studio: hero, the navbar while it is over the hero, and the studio panels.
+   Everything inside reads these instead of the theme's values: white on deep orange here,
+   dark on cream and peach in the light theme below. */
 .studio {
   color-scheme: dark;
   --studio-1: #1e0705;
@@ -83,6 +192,9 @@
   --text-3: rgba(255, 255, 255, 0.7);
   --accent: #ffffff;
   --accent-deep: #a33a0c;
+  --studio-accent: var(--accent-3);
+  --studio-deep-end: color-mix(in srgb, var(--studio-3) 35%, var(--studio-2));
+  --solid-ink: var(--bg);
   --logo-slash: #ff8a2e;
   --ok: #8ee0a8;
   --line: rgba(255, 255, 255, 0.18);
@@ -94,6 +206,36 @@
   --glass-shadow: rgba(0, 0, 0, 0.6);
   --glass-fallback: rgba(30, 8, 3, 0.92);
   color: var(--on);
+}
+
+:root.light .studio {
+  color-scheme: light;
+  --studio-1: #fbf3ec;
+  --studio-2: #ffc498;
+  --studio-3: #f26a16;
+  --bg: #fbf6f1;
+  --on: #1a0f0b;
+  --strong: #1a0f0b;
+  --text-2: #4a3b33;
+  --text-3: rgba(26, 15, 11, 0.72);
+  --accent: #1a0f0b;
+  /* on the dark email button */
+  --accent-deep: #ffb25c;
+  --studio-accent: #a33a0c;
+  --studio-deep-end: #ffb27d;
+  --solid-ink: #ffffff;
+  --knob: #1a0f0b;
+  --knob-ink: #ffffff;
+  --logo-slash: #a33a0c;
+  --ok: #2e9e5b;
+  --line: rgba(26, 15, 11, 0.12);
+  --tint: rgba(26, 15, 11, 0.05);
+  --glass-1: rgba(255, 255, 255, 0.55);
+  --glass-2: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(26, 15, 11, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.6);
+  --glass-shadow: rgba(120, 50, 10, 0.12);
+  --glass-fallback: rgba(255, 255, 255, 0.92);
 }
 
 @theme inline {
@@ -308,7 +450,7 @@
   }
   .btn-solid {
     background: var(--on);
-    color: var(--bg);
+    color: var(--solid-ink);
     font-weight: 600;
   }
   .icon-btn {
@@ -416,8 +558,8 @@
     color: var(--strong);
   }
   .work-tab[aria-selected='true'] {
-    border-color: color-mix(in srgb, var(--strong) 16%, transparent);
-    background: color-mix(in srgb, var(--strong) 12%, transparent);
+    border-color: var(--tab-on-edge);
+    background: var(--tab-on-bg);
     color: var(--strong);
     font-weight: 600;
   }
@@ -434,9 +576,7 @@
     isolation: isolate;
     overflow: hidden;
     border-radius: 32px;
-    background:
-      radial-gradient(60% 55% at 50% 52%, rgba(255, 150, 80, 0.28), transparent),
-      linear-gradient(180deg, var(--studio-1), #6a1a0a 36%, #c2410c 76%, var(--studio-3));
+    background: var(--stage);
   }
   /* Faint measuring lines, like the page's guide lines */
   .work-stage::before {
@@ -444,19 +584,17 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: repeating-linear-gradient(90deg, transparent 0 159px, rgba(255, 255, 255, 0.07) 159px 160px);
+    background: repeating-linear-gradient(90deg, transparent 0 159px, var(--stage-line) 159px 160px);
   }
   .work-browser {
     /* under the arrows and dots, so its shadow does not grey them */
     position: relative;
     z-index: -1;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--browser-edge);
     border-radius: 16px;
-    background: #1a0f0b;
-    box-shadow:
-      0 0 0 8px rgba(255, 255, 255, 0.045),
-      0 40px 70px -24px rgba(30, 7, 5, 0.75);
+    background: var(--browser);
+    box-shadow: var(--browser-shadow);
     animation: work-float 7s ease-in-out infinite alternate;
   }
   .work-side {
@@ -496,9 +634,9 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: #ffffff;
-    color: var(--accent-ink);
-    box-shadow: 0 10px 24px -8px rgba(30, 7, 5, 0.6);
+    background: var(--knob);
+    color: var(--knob-ink);
+    box-shadow: var(--knob-shadow);
     transition: scale 250ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .work-arrow:hover {
@@ -515,17 +653,17 @@
     width: 8px;
     height: 8px;
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.45);
+    background: var(--dot);
     transition:
       width 300ms cubic-bezier(0.16, 1, 0.3, 1),
       background-color 300ms;
   }
   .work-dot:hover::before {
-    background: rgba(255, 255, 255, 0.8);
+    background: var(--dot-hover);
   }
   .work-dot[aria-current='true']::before {
     width: 28px;
-    background: #ffffff;
+    background: var(--dot-on);
   }
   @media (min-width: 53.75rem) {
     .t-work {
@@ -563,7 +701,7 @@
       border-radius: 14px;
       object-fit: cover;
       object-position: top;
-      filter: blur(4px) brightness(0.72);
+      filter: var(--side-filter);
       opacity: 0.7;
       animation: work-side-in 500ms cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -622,21 +760,8 @@
     outline: none;
   }
   .folder {
-    --sheet: rgba(255, 150, 70, 0.42);
-    --sheet-end: rgba(217, 82, 15, 0.28);
-    --sheet-edge: rgba(255, 200, 160, 0.3);
-    --pane: linear-gradient(160deg, rgba(255, 160, 85, 0.5), rgba(194, 65, 12, 0.42));
-    --pane-lit: linear-gradient(160deg, rgba(255, 178, 92, 0.6), rgba(217, 82, 15, 0.48));
     position: relative;
     height: 300px;
-  }
-  /* On paper the glass needs more body, or the white text would fade out */
-  :root.light .folder {
-    --sheet: rgba(232, 104, 32, 0.75);
-    --sheet-end: rgba(217, 82, 15, 0.65);
-    --sheet-edge: rgba(163, 58, 12, 0.35);
-    --pane: linear-gradient(160deg, rgba(196, 72, 16, 0.86), rgba(140, 40, 8, 0.9));
-    --pane-lit: linear-gradient(160deg, rgba(206, 80, 18, 0.86), rgba(160, 48, 8, 0.9));
   }
   /* Four in a row on /work */
   @media (min-width: 53.75rem) {
@@ -652,7 +777,7 @@
     /* never wider than the page gutter, so phones do not scroll sideways */
     inset: 10% max(-8%, -20px) -12%;
     border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-fill) 55%, transparent), transparent);
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-fill) var(--folder-glow), transparent), transparent);
     opacity: 0;
     transition: opacity 500ms;
   }
@@ -687,11 +812,11 @@
     width: 60%;
     height: auto;
     aspect-ratio: 16 / 10;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid var(--shot-edge);
     border-radius: 10px;
     object-fit: cover;
     object-position: top;
-    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.7);
+    box-shadow: var(--shot-shadow);
     transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .folder-shot-1 {
@@ -735,8 +860,8 @@
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: #ffffff;
-    color: var(--accent-ink);
+    background: var(--knob);
+    color: var(--knob-ink);
     transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   /* Lit: under the pointer, or focused from the keyboard */
@@ -746,7 +871,7 @@
     }
     .folder-back {
       border-color: rgba(255, 210, 170, 0.6);
-      box-shadow: 0 0 60px -8px color-mix(in srgb, var(--accent-fill) 70%, transparent);
+      box-shadow: 0 0 60px -8px color-mix(in srgb, var(--accent-fill) var(--folder-halo), transparent);
     }
     .folder-front {
       background: var(--pane-lit);
@@ -806,7 +931,15 @@
 
   /* Same light, held darker at the bright end so small white text stays readable everywhere */
   .studio-deep {
-    background: linear-gradient(125deg, var(--studio-1), var(--studio-2) 70%, color-mix(in srgb, var(--studio-3) 35%, var(--studio-2)));
+    background: linear-gradient(125deg, var(--studio-1), var(--studio-2) 70%, var(--studio-deep-end));
+  }
+  /* On cream the gradient must run under the border, or its orange end repeats along the left edge */
+  :root.light .studio {
+    background-origin: border-box;
+  }
+  /* The black hero button would show through the menu's clear glass */
+  :root.light #mobile-menu {
+    background-color: rgba(255, 246, 238, 0.94);
   }
 
   /* Toolkit groups: the folder shape at rest, with a plain front because it is not a link */
@@ -842,7 +975,12 @@
     padding: 22px 24px 26px;
     border: 1px solid var(--line);
     border-radius: 22px;
-    background: linear-gradient(160deg, var(--surface-1), var(--surface-2));
+    background: var(--kit);
+  }
+  /* Grey chips look dirty on peach */
+  :root.light .kit .exp-tag {
+    border-color: rgba(163, 58, 12, 0.16);
+    background: rgba(255, 255, 255, 0.6);
   }
 
   /* Hero (DESIGN.md 7.1). The photo is part of the background image. */
@@ -851,21 +989,35 @@
     overflow: hidden;
     /* Phones: 1080px; wider screens grow so the head stays below the facts */
     min-height: max(1080px, 141vw + 490px);
-    background: #6a1a0a;
+    background: var(--hero-bg);
     line-height: normal;
   }
   .hero-fade {
     position: absolute;
     inset: auto 0 0;
-    height: 110px;
-    background: linear-gradient(180deg, rgba(14, 9, 7, 0), rgba(14, 9, 7, 0.75) 70%, #0e0907);
+    height: var(--hero-fade-h, 110px);
+    background: var(--hero-fade);
+  }
+  /* Light theme: the orange under the hero runs out into the page, in the space above the Stack rail */
+  .hero-tail {
+    background: var(--hero-tail) top / 100% 48px no-repeat;
   }
   .hero-word {
+    color: #ffffff;
+    text-shadow: var(--hero-word-shadow);
     font-weight: 900;
     font-stretch: 125%;
     line-height: 0.72;
     letter-spacing: -0.03em;
     white-space: nowrap;
+  }
+  /* Between 860 and 1200px the columns reach over the dark suit, so the light theme puts paper behind its dark text */
+  @media (min-width: 53.75rem) and (max-width: 74.99rem) {
+    .hero-plate {
+      border-radius: 4px;
+      background: var(--hero-plate);
+      box-shadow: 0 0 0 12px var(--hero-plate);
+    }
   }
   .hero-pill {
     transition:
@@ -874,14 +1026,17 @@
   }
   .hero-pill:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 16px 40px -14px var(--pill-shadow);
   }
   @media (min-width: 53.75rem) {
     .hero {
       min-height: 900px;
     }
     .hero-fade {
-      height: 130px;
+      height: var(--hero-fade-h, 130px);
+    }
+    .hero-tail {
+      background-size: 100% 64px;
     }
   }
 
@@ -1113,8 +1268,8 @@
   }
   .exp-head[aria-expanded='true'] .exp-plus {
     border-color: transparent;
-    background: #ffffff;
-    color: var(--accent-ink);
+    background: var(--knob);
+    color: var(--knob-ink);
     transform: rotate(45deg);
   }
   /* Height animates from 0fr to 1fr, so the open height never has to be measured */
