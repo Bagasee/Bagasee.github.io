@@ -12,6 +12,9 @@ title:
   en: "Togean Cruises: island cruises in seven languages"
   id: "Togean Cruises: cruise kepulauan dalam tujuh bahasa"
 short_title: Togean Cruises
+kind:
+  en: Boat cruise site, 7 languages
+  id: Situs cruise kapal, 7 bahasa
 summary:
   en: The public website of a boat cruise in the Togean Islands, turned from a frozen copy of an older site into static pages built from content in seven languages, where travellers read the trips, work out a charter price and book by WhatsApp or email.
   id: Website publik sebuah cruise kapal di Kepulauan Togean, diubah dari salinan beku situs lama menjadi halaman statis yang dibangun dari konten dalam tujuh bahasa, tempat wisatawan membaca trip, menghitung harga charter, dan memesan lewat WhatsApp atau email.
@@ -36,6 +39,9 @@ stack:
   - Google Analytics 4
   - Cloudflare Pages
 cover: /uploads/projects/togean-cruises/trip.webp
+cover_name:
+  en: Trip
+  id: Trip
 cover_caption:
   en: "A trip page on the new layout, from the local copy at the last commit in October 2026."
   id: "Halaman trip dengan layout baru, dari salinan lokal pada commit terakhir Oktober 2026."
@@ -166,18 +172,30 @@ improvements:
   id: ""
 gallery:
   - image: /uploads/projects/togean-cruises/charter.webp
+    name:
+      en: Charter
+      id: Charter
     caption:
       en: The charter price calculator with the total, the price per person and worked examples
       id: Kalkulator harga charter dengan total, harga per orang, dan contoh hitungan
   - image: /uploads/projects/togean-cruises/departures.webp
+    name:
+      en: Departures
+      id: Keberangkatan
     caption:
       en: The departures page with the four trips; dates are on request while no departure is open
       id: Halaman keberangkatan dengan empat trip; tanggal sesuai permintaan selama belum ada keberangkatan
   - image: /uploads/projects/togean-cruises/guide.webp
+    name:
+      en: Guide
+      id: Panduan
     caption:
       en: The destinations hub on the shared guide layout, with the section pills on top
       id: Hub destinasi dengan layout panduan bersama, dengan pil section di atas
   - image: /uploads/projects/togean-cruises/trip-fr.webp
+    name:
+      en: Trip in French
+      id: Trip bahasa Prancis
     caption:
       en: The same trip page in French, one of the six translated copies
       id: Halaman trip yang sama dalam bahasa Prancis, salah satu dari enam salinan terjemahan

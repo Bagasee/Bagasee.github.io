@@ -17,6 +17,9 @@ title:
   en: "Komodo Backpackers, liveaboard trips in 14 languages"
   id: "Komodo Backpackers, trip liveaboard dalam 14 bahasa"
 short_title: Komodo Backpackers
+kind:
+  en: Liveaboard trips, 14 languages
+  id: Trip liveaboard, 14 bahasa
 summary:
   en: A guest site for budget liveaboard trips around Komodo, in fourteen languages, with schedules and prices per person or per cabin and every booking started on WhatsApp, plus the admin and read-only API its catalogue first came from.
   id: Situs tamu untuk trip liveaboard hemat di sekitar Komodo, dalam empat belas bahasa, dengan jadwal dan harga per orang atau per kabin dan setiap booking dimulai lewat WhatsApp, ditambah admin dan API baca-saja yang menjadi sumber katalognya di awal.
@@ -42,6 +45,9 @@ stack:
   - Vitest
   - Cloudflare Pages
 cover: /uploads/projects/komodo-backpackers/home.webp
+cover_name:
+  en: Home
+  id: Beranda
 cover_caption:
   en: "The home page of komodobackpackers.com, with the trip lengths and the button to dates and prices."
   id: "Halaman utama komodobackpackers.com, dengan pilihan durasi trip dan tombol ke jadwal dan harga."
@@ -125,6 +131,9 @@ improvements:
   id: ""
 gallery:
   - image: /uploads/projects/komodo-backpackers/home-departures.webp
+    name:
+      en: Departures
+      id: Keberangkatan
     group:
       en: "Home page"
       id: "Beranda"
@@ -132,6 +141,9 @@ gallery:
       en: "Next departures on the home page, each with its date, length and route."
       id: "Keberangkatan terdekat di halaman utama, masing-masing dengan tanggal, durasi, dan rutenya."
   - image: /uploads/projects/komodo-backpackers/home-id.webp
+    name:
+      en: Home in Indonesian
+      id: Beranda bahasa Indonesia
     group:
       en: "Home page"
       id: "Beranda"
@@ -139,6 +151,9 @@ gallery:
       en: "The same home page in Indonesian, one of the fourteen languages."
       id: "Halaman utama yang sama dalam bahasa Indonesia, salah satu dari empat belas bahasa."
   - image: /uploads/projects/komodo-backpackers/trips.webp
+    name:
+      en: All trips
+      id: Semua trip
     group:
       en: "Trips & boats"
       id: "Trip & kapal"
@@ -146,6 +161,9 @@ gallery:
       en: "The trips list, filtered by destination, route, boat and length."
       id: "Daftar trip, bisa difilter per destinasi, rute, kapal, dan durasi."
   - image: /uploads/projects/komodo-backpackers/trip.webp
+    name:
+      en: Trip
+      id: Trip
     group:
       en: "Trips & boats"
       id: "Trip & kapal"
@@ -153,6 +171,9 @@ gallery:
       en: "A trip page, opening on the boat's photos."
       id: "Halaman trip, dibuka dengan foto-foto kapalnya."
   - image: /uploads/projects/komodo-backpackers/trip-schedule.webp
+    name:
+      en: Trip facts
+      id: Fakta trip
     group:
       en: "Trips & boats"
       id: "Trip & kapal"
@@ -160,6 +181,9 @@ gallery:
       en: "The trip facts with the WhatsApp and dates buttons, then the route as a row of islands."
       id: "Fakta trip dengan tombol WhatsApp dan jadwal, lalu rutenya sebagai deretan pulau."
   - image: /uploads/projects/komodo-backpackers/routes.webp
+    name:
+      en: Routes
+      id: Rute
     group:
       en: "Trips & boats"
       id: "Trip & kapal"
@@ -167,6 +191,9 @@ gallery:
       en: "Routes, each a fixed loop of islands, filtered by destination and length."
       id: "Rute, masing-masing putaran pulau yang tetap, bisa difilter per destinasi dan durasi."
   - image: /uploads/projects/komodo-backpackers/boats.webp
+    name:
+      en: Boats
+      id: Kapal
     group:
       en: "Trips & boats"
       id: "Trip & kapal"

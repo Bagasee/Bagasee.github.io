@@ -38,43 +38,33 @@ Bukan kepribadian halaman ini: cyberpunk, neon, gradasi ungu-biru, efek glitch, 
 
 ## 3. Warna
 
-### 3.1 Tema gelap (default)
+### 3.1 Tema gelap (default, palet H6 sejak 2026-12-15)
 
-| Token | Nilai | Fungsi | Kontras terukur |
+| Token | Nilai | Fungsi | Kontras terukur vs bg |
 |---|---|---|---|
-| `--bg` | `#0D0B0A` | latar halaman | |
-| `--surface-1` | `#2A1D14` | latar dalam bingkai foto/preview (atas) | |
-| `--surface-2` | `#141110` | latar dalam bingkai (bawah), panel kontak | |
-| `--on` | `#F2ECE6` | teks utama | 16.75:1 |
-| `--text-2` | `#BDB3A9` | paragraf, deskripsi | 9.52:1 |
-| `--text-3` | `#968B80` | meta: nomor, stack, label | 5.89:1 vs bg, 5.25:1 di atas kaca |
-| `--accent` | `#FFA54A` | sinyal amber | 10.04:1 |
-| `--accent-2` | `#E8742E` | ujung gradasi, cahaya latar | |
-| `--accent-3` | `#FFD08A` | ujung terang gradasi, hover link | |
-| `--accent-ink` | `#2B1600` | teks di atas tombol amber | 8.82:1 |
-| `--accent-deep` | `#9A4409` | teks aksen di atas permukaan terang (label "Copy") | 5.59:1 vs `#F2ECE6` |
-| `--ok` | `#7EC89A` | titik status "open to work" | 9.93:1 |
-| `--line` | `rgba(255,255,255,.08)` | garis pemisah, border kaca | |
-| `--guide` | `rgba(255,255,255,.035)` | garis panduan vertikal | |
+| `--bg` | `#0E0907` | latar halaman | |
+| `--surface-1` / `--surface-2` | `#24140E` / `#1A0F0B` | latar bingkai preview, lightbox | |
+| `--on` | `#F2E9E3` | teks utama | 16.53:1 |
+| `--text-2` | `#C9B8AE` | paragraf, deskripsi | 10.32:1 |
+| `--text-3` | `#9A8A80` | meta | 5.96:1 |
+| `--accent` | `#FF7A1F` | sinyal oranye, fokus | 7.59:1 |
+| `--accent-3` / `--accent-2` | `#FFB25C` / `#D9520F` | ujung terang / gelap gradasi | |
+| `--accent-ink` | `#1A0A04` | teks di atas oranye, jangan putih | 7.40:1 vs aksen, 4.74:1 vs ujung gelap |
 
 ### 3.2 Tema terang
 
-| Token | Nilai | Kontras terukur |
+| Token | Nilai | Kontras terukur vs bg |
 |---|---|---|
-| `--bg` | `#F5F1EC` | |
-| `--surface-1` / `--surface-2` | `#EADFD3` / `#F0E9E1` | |
-| `--on` | `#1D1915` | 15.54:1 |
-| `--text-2` | `#564C43` | 7.44:1 |
-| `--text-3` | `#6B6056` | 5.44:1 vs bg, 4.94:1 di atas kaca |
-| `--accent` (teks, garis, angka) | `#9A4409` | 5.83:1 |
-| `--accent-fill` (isi tombol) | `#FFA54A` | teks `--accent-ink` 8.82:1 |
-| `--ok` | `#1F7A45` | 4.75:1 |
-| `--line` | `rgba(29,25,21,.10)` | |
-| `--guide` | `rgba(29,25,21,.05)` | |
+| `--bg` | `#FBF6F1` | |
+| `--surface-1` / `--surface-2` | `#F4EBE3` / `#FFFFFF` | |
+| `--on` | `#1A0F0B` | 17.50:1 |
+| `--text-2` | `#4A3B33` | 9.95:1 |
+| `--text-3` | `#6E5E55` | 5.76:1 |
+| `--accent` (link, garis, angka) | `#A33A0C` | 6.17:1 |
+| `--accent-fill` (isi tombol) | `#FF7A1F` | teks `--accent-ink` |
 
-Kaca di tema terang: `background: linear-gradient(160deg, rgba(255,255,255,.75), rgba(255,255,255,.45))`, border `rgba(29,25,21,.08)`, highlight atas `rgba(255,255,255,.9)`, bayangan `0 30px 80px -40px rgba(80,50,20,.25)`. Cahaya latar memakai amber dengan opacity setengah dari tema gelap.
-
-Semua angka kontras dihitung dengan rumus WCAG 2.x. Pasangan baru di luar tabel wajib dihitung ulang.
+### 3.2b Studio (`.studio`)
+Dipakai hero, navbar selama di atas hero, dan panel kontak, sama di kedua tema: gradasi `#1E0705` → `#A8260C` → `#F26A16`, teks putih. Class ini menimpa token di dalamnya, jadi komponen tetap memakai token yang sama. Nilai lengkap: `src/styles/index.css`. Penyebutan "amber" di bagian lain dokumen ini sekarang berarti oranye aksen.
 
 ### 3.3 Aturan pemakaian
 - Palet aktif: netral + **amber** (dengan dua turunannya untuk gradasi) + hijau status. Tidak ada warna aksen lain.
@@ -152,33 +142,54 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 
 ## 7. Komposisi per section
 
-### 7.1 Hero (direvisi 2026-12-08 atas permintaan pemilik: lebih umum, lebih sederhana, satu layar)
-- **Satu layar penuh**: tinggi minimal `100svh - 72px` (navbar mengambang), konten di tengah secara vertikal. Ukuran H1 (`.t-hero`) mengikuti lebar **dan** tinggi layar: `clamp(30px, min(4.8vw, 8.2svh), 68px)`, cukup kecil agar "Software engineer." muat satu baris di desktop dan ponsel 375px, sehingga tombol tetap terlihat di layar 1280×720 sampai 1920×1080 dan ponsel 375×812.
-- Grid dua kolom: kiri konten, kanan potret lebar 240 sampai 300px, sejajar tengah.
-- Kiri: status (titik hijau statis), H1 umum berbasis peran ("Software engineer. I build, ship and maintain.") dengan frasa kunci bergradasi amber, paragraf intro (siapa, latar belakang, cara kerja), satu baris stack (Plex Mono, `Works with PHP / TypeScript / ...`, dari `profile.stack`), tombol utama + tombol sekunder.
-- Panjang headline EN dan ID sengaja dibuat hampir sama agar jumlah barisnya sama di kedua bahasa.
-- Kanan: **potret sederhana**: foto 4:5 dalam bingkai radius 24px dengan border tipis, tanpa kaca dan tanpa tilt. Di bawahnya: garis amber 24px, nama (Archivo 112%), peran, lalu `Kota · HH:MM WIB` (jam real-time, zona `Asia/Jakarta`).
-- Mobile (< 860px): potret besar disembunyikan; identitas tampil sebagai satu baris ringkas di atas (foto 56px + nama + kota/jam).
-- Foto wajib resolusi minimal 760px tinggi (2x) agar tajam.
+### 7.1 Hero "H6" (2026-12-15, menggantikan hero dengan kartu foto)
+- Latar: `public/uploads/hero/hero-bg-desktop.webp` (cover, center top) dan `hero-bg-mobile.webp` (di bawah 860px, center bottom). Foto menyatu di gambar. Tetap oranye di kedua tema.
+- Desktop, tinggi 900px: kiri status, H1 nama, pill peran, kalimat, tombol; kanan data diri (pendidikan, pengalaman, stack utama); baris lokasi + jam WIB dan "FULL STACK | FRONTEND"; tulisan raksasa di bawah.
+- Mobile, tinggi minimal 1080px (bertambah di layar lebih lebar agar kepala tidak menabrak fakta): info di atas, foto di bawah.
+- Tulisan raksasa memakai `cqw` agar selebar kontainer: 13.46cqw (PORTFOLIO), 11.9cqw (PORTOFOLIO). Kalau katanya diganti, `WORD_SIZE` di `Hero.tsx` harus ikut diukur ulang.
+- Navbar di puncak hero tanpa panel; setelah scroll hanya panel kaca dan bordernya yang muncul, isi navbar tidak bergeser atau mengecil. Di mobile, bahasa dan tema ada di dalam menu.
 
 ### 7.2 Stack rail (menggantikan strip metrik, 2026-12-08)
-- Panel kaca radius 22px, padding vertikal 22px, langsung di bawah hero. Header: "Stack" (Archivo 125%, 800, 20px) + keterangan mono `14 tools I ship with` / `14 tools yang saya pakai`; angkanya dihitung dari jumlah item. Tanpa tombol.
+- Panel kaca radius 22px, padding vertikal 22px, langsung di bawah hero. Header: "Stack" (Archivo 125%, 800, 20px) + keterangan mono `20 tools I ship with` / `20 tools yang saya pakai`; angkanya dihitung dari jumlah item. Tanpa tombol.
 - Dua baris kapsul (`<ul>`/`<li>`): logo Simple Icons 22px (SVG inline, `aria-hidden`) + nama sebagai teks; radius 12px, border `--line`, latar `--tint`, jarak 12px. Item tanpa logo memakai simbol mono `{ }`. Tepi kiri dan kanan memudar dengan mask gradient (8% / 92%).
 - Default monokrom: logo `text-2`, nama `on`. Hover (hanya perangkat dengan pointer): logo, border 45%, dan latar 8% memakai warna merek, naik 2px, transisi 300ms.
 - Tema terang: warna merek diturunkan terangnya ke maksimal OKLCH L 0.52 (fallback: `color-mix` 50% dengan hitam) agar logo saat hover tetap ≥ 3:1 terhadap kapsul. Campuran hitam 30% tidak cukup untuk logo kuning dan hampir putih (JavaScript 2.19, Java 1.96, Linux 2.43).
 - Data: `content/skills.json` → `rail` (`icon`, `label`, `color`, `row`), bisa diedit di Pages CMS. Slug → path SVG di `src/lib/icons.ts`; slug yang tidak dikenal tampil sebagai `{ }`.
 - Metrik lama (3, 2→1, 22.3K) tetap disimpan di `profile.json` tetapi tidak ditampilkan (keputusan pemilik: v2 tidak punya section About).
 
-### 7.3 Selected work (interaktif)
-- Header: label `01 / Selected work`, H2 "Systems in real use", petunjuk kecil "Select a project to preview".
-- Grid 5:7. Kiri: daftar proyek unggulan (nomor, judul, stack mono). Item aktif: nomor dan judul terang, garis amber 28px di kanan. Hover: latar tipis + bergeser 12px ke kanan.
-- Kanan (sticky 110px dari atas): bingkai kaca berisi bilah domain (titik amber + domain dalam mono) dan **screenshot asli**; di bawahnya judul, deskripsi, dan peran (amber).
-- Pergantian proyek: preview melakukan crossfade 300ms (opacity + translateY 8px).
-- Mobile: daftar menjadi kartu bertumpuk, masing-masing dengan screenshot sendiri (tanpa sticky).
-- Selama screenshot belum ada: area preview diisi gradasi gelap dengan cahaya amber di sudut dan teks `Screenshot: <nama proyek>` dalam mono. Tidak boleh ada blok skeleton palsu.
+### 7.3 Selected projects (2026-12-15, menggantikan daftar + preview sticky)
+- Judul dua warna ("Selected" `--strong`, "Projects" aksen), 64px, tanpa label nomor. Kanan: link ke /work.
+- Tab proyek dalam satu bar kaca radius 16px; di ponsel digeser ke samping. Keyboard: panah kiri/kanan, Home, End.
+- Panel studio radius 32px berisi bingkai browser 16:9 yang melayang pelan (loop kedua yang disetujui pemilik selain Stack rail; diam pada reduced motion). Panah dan titik mengganti screenshot proyek itu: cover lalu galeri. Nama halaman dari `cover_name` dan `gallery[].name`.
+- Desktop: lebar bingkai mengikuti tinggi layar (`--frame`), sehingga judul, tab, dan seluruh preview muat dalam satu layar; info di bawahnya.
+- Info dua kolom: judul + ringkasan; nomor, garis posisi, Peran, Stack (`stack_main` atau lima pertama dari `stack`), Situs, tombol studi kasus dan situs.
+- Ponsel: panah pindah ke baris indikator di bawah bingkai, info menumpuk.
 
-### 7.4 Other projects
-Daftar baris (bukan kartu) di bawah Selected work: nomor · nama · satu kalimat · stack. Hover sama dengan daftar proyek unggulan.
+### 7.4 More projects (2026-12-15, menggantikan daftar baris)
+- Grid folder kaca oranye untuk proyek yang tidak featured dan tidak hidden: 3 kolom, 2 kolom sampai 980px, 1 kolom sampai 640px.
+- Folder: tab di kiri atas, dua screenshot menyembul (`card_images`, atau gambar galeri pertama + cover), bagian depan kaca berisi nomor, status singkat, nama, `kind`, dan panah. Di bawahnya ringkasan maksimal tiga baris + stack.
+- Hover dan fokus: glow oranye, bagian depan miring ke depan, screenshot naik dan melebar, panah berputar. Reduced motion: hanya glow dan warna.
+- Tema terang: kacanya lebih pekat supaya teks putih tetap terbaca.
+
+### 7.4b Halaman /work dan studi kasus (2026-12-15)
+- /work: judul dua warna, lalu semua proyek sebagai folder yang sama (`ProjectFolder`, varian `compact`), maksimal empat per baris (3 di bawah 1100px, 2 di bawah 860px, 1 sampai 640px). Proyek yang punya situs live berlabel "Live".
+- Studi kasus: cover dalam panel studio + bingkai browser seperti di beranda, tombol pil (`PillLink`), judul `--strong`, dan panel studi kasus berikutnya bergradasi studio dengan panah bulat putih.
+
+### 7.4c Halaman pengalaman dan toolkit (2026-12-15)
+Bagian ini mengganti detail 7.5 dan 7.6 yang berbeda; berlaku juga untuk section yang sama di beranda.
+- Judul dua warna (`TwoTone`, teks `title` + `titleAccent`).
+- Experience: timeline selebar kontainer, kartu radius 22px. Header posisi yang terbuka memakai `.studio-deep` (oranye gelap, teks putih) dengan tombol bulat putih. Isi dua kolom di desktop: pencapaian di kiri; stack, proyek, dan tombol pil di kanan.
+- Membuka atau menutup posisi: header yang diklik tetap di tempatnya di layar (`useHoldInView`), dan tidak pernah di balik navbar. Scroll manual langsung menghentikannya.
+- Detail pengalaman: fakta satu baris, judul `--strong`, dan panel posisi berikutnya sama dengan studi kasus (`NextCard`).
+- Toolkit: setiap kategori berbentuk folder oranye tanpa efek hover karena bukan tautan. Isinya chip yang dipisah dari teks CMS pada tanda koma; logo diambil dari item Stack rail atau stack posisi kerja dengan nama yang sama, lalu dari `lib/icons.ts`. Kategori terakhir yang sendirian di barisnya melebar penuh.
+- Pendidikan di panel kaca, "Beyond code" di panel `.studio-deep`.
+
+### 7.4d Kontak (2026-12-15)
+- /contact: `PageHeader` dengan judul dua warna, lalu panel studio radius 32px. Kiri: status ketersediaan, kota, dan jam WIB. Kanan: kotak kaca dengan email dan tombol pil.
+- Beranda: panel yang sama dengan judul di dalamnya; kata aksen memakai `--accent-3` karena aksen studio putih.
+
+### 7.4e Halaman 404 (2026-12-15)
+- Navbar lengkap dan `PageHeader` dua warna seperti halaman lain, lalu `StudioPanel` (dipakai juga oleh Kontak): angka 404 besar di kiri, kotak kaca berisi tombol beranda, karya, dan kontak di kanan.
 
 ### 7.5 Experience
 - Label `02 / Experience`, H2 "Where I've shipped".

@@ -1,27 +1,34 @@
 {
   "groups": [
-    { "title": { "en": "Frontend", "id": "Frontend" }, "items": { "en": "HTML, CSS, JavaScript, TypeScript", "id": "HTML, CSS, JavaScript, TypeScript" } },
-    { "title": { "en": "Backend", "id": "Backend" }, "items": { "en": "PHP Native, Java (JSP/Servlet, Hibernate, JSF), RESTful API integration", "id": "PHP Native, Java (JSP/Servlet, Hibernate, JSF), RESTful API integration" } },
-    { "title": { "en": "Database", "id": "Database" }, "items": { "en": "MySQL, TiDB, migration and integration", "id": "MySQL, TiDB, migrasi dan integrasi" } },
-    { "title": { "en": "Infrastructure", "id": "Infrastruktur" }, "items": { "en": "Linux administration, VM setup, VoIP / IP PBX (Issabel, Asterisk)", "id": "Administrasi Linux, setup VM, VoIP / IP PBX (Issabel, Asterisk)" } },
+    { "title": { "en": "Frontend", "id": "Frontend" }, "items": { "en": "Next.js, React, TypeScript, JavaScript, Tailwind CSS, HTML, CSS, next-intl, Chart.js", "id": "Next.js, React, TypeScript, JavaScript, Tailwind CSS, HTML, CSS, next-intl, Chart.js" } },
+    { "title": { "en": "Backend", "id": "Backend" }, "items": { "en": "Node.js, Prisma, PHP Native, Java (JSP/Servlet, Hibernate, JSF), RESTful API integration, Xendit, Nodemailer", "id": "Node.js, Prisma, PHP Native, Java (JSP/Servlet, Hibernate, JSF), RESTful API integration, Xendit, Nodemailer" } },
+    { "title": { "en": "Database", "id": "Database" }, "items": { "en": "PostgreSQL, MySQL, TiDB, migration and integration", "id": "PostgreSQL, MySQL, TiDB, migrasi dan integrasi" } },
+    { "title": { "en": "Infrastructure", "id": "Infrastruktur" }, "items": { "en": "Linux administration, VM setup, VoIP / IP PBX (Issabel, Asterisk), Docker, Cloudflare Pages", "id": "Administrasi Linux, setup VM, VoIP / IP PBX (Issabel, Asterisk), Docker, Cloudflare Pages" } },
     { "title": { "en": "Mobile & CMS", "id": "Mobile & CMS" }, "items": { "en": "Android Studio (Java), WordPress", "id": "Android Studio (Java), WordPress" } },
-    { "title": { "en": "Design", "id": "Design" }, "items": { "en": "Figma, UI/UX, wireframing", "id": "Figma, UI/UX, wireframing" } }
+    { "title": { "en": "Design", "id": "Design" }, "items": { "en": "Figma, UI/UX, wireframing", "id": "Figma, UI/UX, wireframing" } },
+    { "title": { "en": "Testing & analytics", "id": "Testing & analytics" }, "items": { "en": "Playwright, Vitest, PostHog, Google Analytics 4", "id": "Playwright, Vitest, PostHog, Google Analytics 4" } }
   ],
   "rail": [
+    { "icon": "nextdotjs", "label": "Next.js", "color": "#F2ECE6", "row": "1" },
+    { "icon": "react", "label": "React", "color": "#61DAFB", "row": "1" },
+    { "icon": "typescript", "label": "TypeScript", "color": "#5B9BE6", "row": "1" },
+    { "icon": "javascript", "label": "JavaScript", "color": "#F7DF1E", "row": "1" },
+    { "icon": "tailwindcss", "label": "Tailwind CSS", "color": "#38BDF8", "row": "1" },
     { "icon": "html5", "label": "HTML5", "color": "#F06A4A", "row": "1" },
     { "icon": "css", "label": "CSS", "color": "#A274D9", "row": "1" },
-    { "icon": "javascript", "label": "JavaScript", "color": "#F7DF1E", "row": "1" },
-    { "icon": "typescript", "label": "TypeScript", "color": "#5B9BE6", "row": "1" },
-    { "icon": "php", "label": "PHP", "color": "#9DA1D8", "row": "1" },
     { "icon": "openjdk", "label": "Java", "color": "#F2ECE6", "row": "1" },
     { "icon": "hibernate", "label": "Hibernate", "color": "#B9C4C9", "row": "1" },
-    { "icon": "", "label": "REST API", "color": "#FFA54A", "row": "2" },
+    { "icon": "figma", "label": "Figma", "color": "#FF7A52", "row": "1" },
+    { "icon": "nodedotjs", "label": "Node.js", "color": "#6FB85E", "row": "2" },
+    { "icon": "php", "label": "PHP", "color": "#9DA1D8", "row": "2" },
+    { "icon": "postgresql", "label": "PostgreSQL", "color": "#7C9BF5", "row": "2" },
+    { "icon": "prisma", "label": "Prisma", "color": "#9FB0C8", "row": "2" },
     { "icon": "mysql", "label": "MySQL", "color": "#6FA3CC", "row": "2" },
     { "icon": "tidb", "label": "TiDB", "color": "#FF5A4E", "row": "2" },
+    { "icon": "", "label": "REST API", "color": "#FFA54A", "row": "2" },
     { "icon": "linux", "label": "Linux", "color": "#FCC624", "row": "2" },
     { "icon": "wordpress", "label": "WordPress", "color": "#5BA7CC", "row": "2" },
-    { "icon": "androidstudio", "label": "Android Studio", "color": "#3DDC84", "row": "2" },
-    { "icon": "figma", "label": "Figma", "color": "#FF7A52", "row": "2" }
+    { "icon": "androidstudio", "label": "Android Studio", "color": "#3DDC84", "row": "2" }
   ],
   "beyondCode": {
     "en": "Outside of code I was the digital PIC for the Ford and Baic grand opening, and I handle CCTV and NVR across two dealer sites, print and digital design assets, and social media strategy.",

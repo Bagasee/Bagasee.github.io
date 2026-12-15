@@ -10,6 +10,9 @@ title:
   en: "Togean Ticket: boat tickets to the Togean Islands"
   id: "Togean Ticket: tiket kapal ke Kepulauan Togean"
 short_title: Togean Ticket
+kind:
+  en: Boat ticket booking + staff CMS
+  id: Booking tiket kapal + CMS staf
 summary:
   en: A booking site for boat tickets to the Togean Islands in Central Sulawesi, where travellers search a route, book without an account, pay online or through WhatsApp, and follow the booking with a code.
   id: Situs pemesanan tiket kapal ke Kepulauan Togean, Sulawesi Tengah, tempat wisatawan mencari rute, memesan tanpa akun, membayar online atau lewat WhatsApp, dan memantau booking dengan sebuah kode.
@@ -39,7 +42,16 @@ stack:
   - Docker
   - Playwright
   - Vitest
+stack_main:
+  - Next.js
+  - TypeScript
+  - Prisma
+  - PostgreSQL
+  - Xendit
 cover: /uploads/projects/togean-ticket/home.webp
+cover_name:
+  en: Home
+  id: Beranda
 cover_caption:
   en: "Home page with the route search, live site in December 2026."
   id: "Beranda dengan pencarian rute, situs live per Desember 2026."
@@ -146,10 +158,16 @@ improvements:
   id: Memisahkan API, CMS staf, dan situs publik menjadi tiga aplikasi sejak hari pertama. Versi awalnya menggabungkan API dan CMS, lalu baru dipisah belakangan.
 gallery:
   - image: /uploads/projects/togean-ticket/route.webp
+    name:
+      en: Route
+      id: Rute
     caption:
       en: A route page with its operator, weekly schedule, duration and classes
       id: Halaman rute dengan operator, jadwal mingguan, durasi, dan kelas
   - image: /uploads/projects/togean-ticket/search.webp
+    name:
+      en: Search
+      id: Pencarian
     caption:
       en: Search by route and date; no departures were scheduled when this was taken
       id: Pencarian per rute dan tanggal; saat diambil belum ada keberangkatan terjadwal

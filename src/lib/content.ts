@@ -33,11 +33,24 @@ export interface Profile {
   role: Localized
   location: string
   status: Localized
+  hero: {
+    line: Localized
+    /** Separated with "|", e.g. "FULL STACK | FRONTEND". */
+    disciplines: Localized
+    /** Right column on desktop, three columns on phones; phones show the `short` texts. */
+    education: { label: Localized; items: { title: Localized; sub: Localized }[]; short: Localized }
+    experience: { label: Localized; value: Localized; unit: Localized; unitShort: Localized; text: Localized; short: Localized }
+    stack: { label: Localized; text: Localized; short: Localized }
+  }
+  /** Kept as content; not shown since the photo is part of the hero background. */
   photo: string
+  /** Kept as content; not shown in the current hero. */
   headline: { en: Headline; id?: Headline }
+  /** Kept as content; not shown in the current hero. */
   intro: Localized
-  /** Main tools, shown as one line under the hero intro. */
+  /** Kept as content; not shown in the current hero. */
   stack?: string[]
+  /** Kept as content; not shown in the current design. */
   metrics: Metric[]
   /** Kept as content; not shown in the v2 layout. */
   statement: Localized
@@ -46,6 +59,8 @@ export interface Profile {
   facts: Fact[]
   contact: {
     title: Localized
+    /** Last words of the heading, in the accent colour. */
+    titleAccent: Localized
     text: Localized
     email: string
     github: string
@@ -116,6 +131,8 @@ export interface Project {
   title: Localized
   /** Short name for the work list and the breadcrumb, e.g. "Ford & Baic + CRM". Falls back to the title. */
   short_title?: string
+  /** What it is in a few words, shown on the folder cards, e.g. "Online shoe store + admin". */
+  kind?: Localized
   summary: Localized
   role?: Localized
   period?: Localized
@@ -123,7 +140,13 @@ export interface Project {
   /** Company, client, course or personal */
   context?: Localized
   stack: string[]
+  /** The few tools named on the home page; falls back to the first five of `stack`. */
+  stack_main?: string[] | null
+  /** The two screens that stick out of the folder card; falls back to the first gallery image and the cover. */
+  card_images?: string[] | null
   cover?: string
+  /** Short page name of the cover for the home preview, e.g. "Home". */
+  cover_name?: Localized
   cover_caption?: Localized
   featured: boolean
   /** true keeps the project in content but off the site (home, /work, case study page). */
@@ -150,8 +173,9 @@ export interface Project {
   challenges?: { challenge: Localized; solution: Localized }[]
   results?: { value?: string; text: Localized }[]
   improvements?: Localized
-  /** group: optional heading the image is filed under, e.g. "Home page"; images with the same group sit together. */
-  gallery?: { image: string; caption?: Localized; group?: Localized }[]
+  /** name: short page name for the home preview, e.g. "Search".
+   *  group: optional heading the image is filed under, e.g. "Home page"; images with the same group sit together. */
+  gallery?: { image: string; name?: Localized; caption?: Localized; group?: Localized }[]
 }
 
 export interface SkillGroup {

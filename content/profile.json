@@ -7,8 +7,57 @@
   },
   "location": "South Tangerang, Indonesia",
   "status": {
-    "en": "Open to software engineering roles",
+    "en": "Open to software engineer roles",
     "id": "Terbuka untuk posisi software engineer"
+  },
+  "hero": {
+    "line": {
+      "en": "Full stack & frontend at PT Canard Money Indonesia.",
+      "id": "Full stack & frontend di PT Canard Money Indonesia."
+    },
+    "disciplines": {
+      "en": "FULL STACK | FRONTEND",
+      "id": "FULL STACK | FRONTEND"
+    },
+    "education": {
+      "label": { "en": "Education", "id": "Pendidikan" },
+      "items": [
+        {
+          "title": {
+            "en": "Bachelor of Computer Science, Informatics Engineering",
+            "id": "S.Kom Teknik Informatika"
+          },
+          "sub": { "en": "Universitas Trilogi, 2026", "id": "Universitas Trilogi, 2026" }
+        },
+        {
+          "title": { "en": "Software Engineering", "id": "Software Engineering" },
+          "sub": { "en": "CCIT FTUI, Universitas Indonesia", "id": "CCIT FTUI, Universitas Indonesia" }
+        }
+      ],
+      "short": {
+        "en": "S.Kom, Univ. Trilogi · CCIT FTUI",
+        "id": "S.Kom, Univ. Trilogi · CCIT FTUI"
+      }
+    },
+    "experience": {
+      "label": { "en": "Experience", "id": "Pengalaman" },
+      "value": { "en": "2.5+", "id": "2,5+" },
+      "unit": { "en": "years", "id": "tahun" },
+      "unitShort": { "en": "yrs", "id": "thn" },
+      "text": {
+        "en": "across 3 companies: Canard Money, TOM Dealers Group, Infomedia (Telkom Group)",
+        "id": "di 3 perusahaan: Canard Money, TOM Dealers Group, Infomedia (Telkom Group)"
+      },
+      "short": { "en": "3 companies", "id": "3 perusahaan" }
+    },
+    "stack": {
+      "label": { "en": "Main stack", "id": "Stack utama" },
+      "text": {
+        "en": "Next.js · React · TypeScript · Node.js · PHP · PostgreSQL",
+        "id": "Next.js · React · TypeScript · Node.js · PHP · PostgreSQL"
+      },
+      "short": { "en": "Next.js, React, TypeScript, PHP", "id": "Next.js, React, TypeScript, PHP" }
+    }
   },
   "photo": "/uploads/bagas-profile.webp",
   "headline": {
@@ -149,8 +198,12 @@
   ],
   "contact": {
     "title": {
-      "en": "Hiring a software engineer?",
-      "id": "Sedang mencari software engineer?"
+      "en": "Hiring a",
+      "id": "Sedang mencari"
+    },
+    "titleAccent": {
+      "en": "software engineer?",
+      "id": "software engineer?"
     },
     "text": {
       "en": "Email is the fastest way to reach me.",

@@ -3,9 +3,9 @@ import { Reveal } from './Reveal'
 
 interface SectionHeaderProps {
   id: string
-  /** `01 / Selected work`, in mono amber */
+  /** `01 / Selected work`, in mono accent */
   label: string
-  title: string
+  title: ReactNode
   /** Optional small note on the right, e.g. "Select a project to preview" */
   aside?: ReactNode
 }
@@ -15,7 +15,7 @@ export function SectionHeader({ id, label, title, aside }: SectionHeaderProps) {
     <Reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
       <div>
         <p className="sec-label m-0">{label}</p>
-        <h2 id={id} className="t-h2 mt-4 mb-0">
+        <h2 id={id} className="t-h2 mt-4 mb-0 text-strong">
           {title}
         </h2>
       </div>

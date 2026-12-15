@@ -13,6 +13,9 @@ title:
   en: "The Cliff Edge Villa, a long-stay villa site"
   id: "The Cliff Edge Villa, situs villa sewa bulanan"
 short_title: The Cliff Edge Villa
+kind:
+  en: Long-stay villa site
+  id: Situs villa sewa bulanan
 summary:
   en: A static two-language website for monthly stays at a private villa on Malenge Island in the Togean Islands, where every inquiry goes to WhatsApp with the message already written.
   id: Website statis dua bahasa untuk sewa bulanan sebuah villa pribadi di Pulau Malenge, Kepulauan Togean, tempat setiap pertanyaan dikirim ke WhatsApp dengan pesan yang sudah terisi.
@@ -35,6 +38,9 @@ stack:
   - next-intl
   - Cloudflare Pages
 cover: /uploads/projects/the-cliff-edge-villa/home.webp
+cover_name:
+  en: Home
+  id: Beranda
 cover_caption:
   en: "The home page of cliffedgevilla.com in December 2026. The live site has changed since my version: the nightly rates and availability check are not my work."
   id: "Halaman utama cliffedgevilla.com pada Desember 2026. Situs live sudah berubah sejak versi saya: harga per malam dan cek ketersediaan bukan pekerjaan saya."
@@ -102,14 +108,23 @@ improvements:
   id: ""
 gallery:
   - image: /uploads/projects/the-cliff-edge-villa/home-2.webp
+    name:
+      en: The villa on the home page
+      id: Villa di beranda
     caption:
       en: "The villa section of the live home page, then the whole house for one party."
       id: "Bagian villa di halaman utama live, lalu seluruh rumah untuk satu rombongan."
   - image: /uploads/projects/the-cliff-edge-villa/villa.webp
+    name:
+      en: Villa
+      id: Villa
     caption:
       en: "The live villa page, opening on a photo grid."
       id: "Halaman villa live, dibuka dengan grid foto."
   - image: /uploads/projects/the-cliff-edge-villa/villa-2.webp
+    name:
+      en: Villa overview
+      id: Ringkasan villa
     caption:
       en: "The villa overview on the live site, with its facts and highlights."
       id: "Ringkasan villa di situs live, dengan fakta dan sorotannya."

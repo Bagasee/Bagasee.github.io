@@ -7,19 +7,19 @@
 :root,
 :root.dark {
   color-scheme: dark;
-  --bg: #0d0b0a;
-  --surface-1: #2a1d14;
-  --surface-2: #141110;
-  --on: #f2ece6;
-  --text-2: #bdb3a9;
-  --text-3: #968b80;
-  --accent: #ffa54a;
-  --accent-fill: #ffa54a;
-  --accent-2: #e8742e;
-  --accent-3: #ffd08a;
-  --accent-ink: #2b1600;
-  --accent-deep: #9a4409;
-  --ok: #7ec89a;
+  --bg: #0e0907;
+  --surface-1: #24140e;
+  --surface-2: #1a0f0b;
+  --on: #f2e9e3;
+  --strong: #ffffff;
+  --text-2: #c9b8ae;
+  --text-3: #9a8a80;
+  --accent: #ff7a1f;
+  --accent-fill: #ff7a1f;
+  --accent-2: #d9520f;
+  --accent-3: #ffb25c;
+  --accent-ink: #1a0a04;
+  --ok: #8ee0a8;
   --line: rgba(255, 255, 255, 0.08);
   --guide: rgba(255, 255, 255, 0.035);
 
@@ -29,52 +29,71 @@
   --glass-border: rgba(255, 255, 255, 0.09);
   --glass-highlight: rgba(255, 255, 255, 0.08);
   --glass-shadow: rgba(0, 0, 0, 0.8);
-  --glass-fallback: rgba(28, 24, 21, 0.92);
+  --glass-fallback: rgba(26, 15, 11, 0.92);
   --tint: rgba(255, 255, 255, 0.04);
 
-  /* amber gradient for text and lines: must stay readable on --bg */
+  /* orange gradient for lines: must stay readable on --bg */
   --grad-1: var(--accent-3);
   --grad-2: var(--accent);
   --grad-3: var(--accent-2);
   /* background light strength; the light theme uses half */
   --orb: 1;
-  /* "Copy" label on the light email button */
-  --copy-label: var(--accent-deep);
 }
 
 :root.light {
   color-scheme: light;
-  --bg: #f5f1ec;
-  --surface-1: #eadfd3;
-  --surface-2: #f0e9e1;
-  --on: #1d1915;
-  --text-2: #564c43;
-  --text-3: #6b6056;
-  --accent: #9a4409;
-  --accent-fill: #ffa54a;
-  --accent-2: #e8742e;
-  --accent-3: #ffd08a;
-  --accent-ink: #2b1600;
-  --accent-deep: #9a4409;
+  --bg: #fbf6f1;
+  --surface-1: #f4ebe3;
+  --surface-2: #ffffff;
+  --on: #1a0f0b;
+  --strong: #1a0f0b;
+  --text-2: #4a3b33;
+  --text-3: #6e5e55;
+  --accent: #a33a0c;
   --ok: #1f7a45;
-  --line: rgba(29, 25, 21, 0.1);
-  --guide: rgba(29, 25, 21, 0.05);
+  --line: rgba(26, 15, 11, 0.1);
+  --guide: rgba(26, 15, 11, 0.05);
 
   --glass-1: rgba(255, 255, 255, 0.75);
   --glass-2: rgba(255, 255, 255, 0.45);
-  --glass-border: rgba(29, 25, 21, 0.08);
+  --glass-border: rgba(26, 15, 11, 0.08);
   --glass-highlight: rgba(255, 255, 255, 0.9);
-  --glass-shadow: rgba(80, 50, 20, 0.25);
+  --glass-shadow: rgba(90, 40, 15, 0.25);
   --glass-fallback: rgba(255, 255, 255, 0.92);
-  --tint: rgba(29, 25, 21, 0.04);
+  --tint: rgba(26, 15, 11, 0.04);
 
-  /* the light-amber end would vanish on paper: darker amber stops instead */
+  /* the light end would vanish on paper: darker stops instead */
   --grad-1: color-mix(in srgb, var(--accent) 70%, var(--accent-2));
   --grad-2: var(--accent);
   --grad-3: color-mix(in srgb, var(--accent) 75%, var(--on));
   --orb: 0.5;
-  /* the email button is dark in this theme, so the label uses the bright amber */
-  --copy-label: var(--accent-fill);
+}
+
+/* The orange studio: hero, the navbar while it is over the hero, and the contact panel.
+   White on orange in both themes, so everything inside reads these instead of the theme's values. */
+.studio {
+  color-scheme: dark;
+  --studio-1: #1e0705;
+  --studio-2: #a8260c;
+  --studio-3: #f26a16;
+  --bg: #1a0a04;
+  --on: #ffffff;
+  --strong: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.85);
+  --text-3: rgba(255, 255, 255, 0.7);
+  --accent: #ffffff;
+  --accent-deep: #a33a0c;
+  --logo-slash: #ff8a2e;
+  --ok: #8ee0a8;
+  --line: rgba(255, 255, 255, 0.18);
+  --tint: rgba(255, 255, 255, 0.08);
+  --glass-1: rgba(30, 8, 3, 0.78);
+  --glass-2: rgba(30, 8, 3, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.6);
+  --glass-fallback: rgba(30, 8, 3, 0.92);
+  color: var(--on);
 }
 
 @theme inline {
@@ -82,10 +101,12 @@
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
   --color-on: var(--on);
+  --color-strong: var(--strong);
   --color-text-2: var(--text-2);
   --color-text-3: var(--text-3);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-2: var(--accent-2);
   --color-line: var(--line);
   --color-ok: var(--ok);
 
@@ -165,25 +186,13 @@
   }
 
   /* Type scale, section 4.1. Archivo Expanded for display, mono only for data. */
-  .t-display {
-    font-weight: 800;
+  .t-404 {
+    font-weight: 900;
     font-stretch: 125%;
-    font-size: clamp(44px, 6.1vw, 84px);
-    line-height: 0.98;
-    letter-spacing: -0.036em;
-  }
-  /* Hero headline: scales with width AND height so the hero always fits one screen */
-  .t-hero {
-    font-weight: 800;
-    font-stretch: 125%;
-    font-size: clamp(30px, min(4.8vw, 8.2svh), 68px);
-    line-height: 1;
-    letter-spacing: -0.036em;
-    text-wrap: balance;
-  }
-  /* One screen minus the floating navbar (16px offset + 56px bar) */
-  .hero-screen {
-    min-height: calc(100svh - 72px);
+    /* the three digits are about 2.35em wide, so this fills the column at most */
+    font-size: min(41cqw, 216px);
+    line-height: 0.8;
+    letter-spacing: -0.03em;
   }
   .t-h2 {
     font-weight: 800;
@@ -198,14 +207,6 @@
     font-size: clamp(40px, 4.6vw, 64px);
     line-height: 1;
     letter-spacing: -0.04em;
-  }
-  .t-metric {
-    font-weight: 800;
-    font-stretch: 125%;
-    font-size: clamp(40px, 3.8vw, 52px);
-    line-height: 1;
-    letter-spacing: -0.038em;
-    font-variant-numeric: tabular-nums;
   }
   .t-h3 {
     font-weight: 700;
@@ -255,15 +256,7 @@
     color: var(--accent);
   }
 
-  /* One key phrase in the hero headline (approved exception, section 14) */
-  .grad-text {
-    background: linear-gradient(100deg, var(--grad-1), var(--grad-2) 45%, var(--grad-3));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  /* Glass panel, section 5. Only on: navbar, ID card, metric cards, project
+  /* Glass panel, section 5. Only on: navbar, project
      preview, experience cards, the contact action box, secondary buttons. */
   .glass {
     background: linear-gradient(160deg, var(--glass-1), var(--glass-2));
@@ -336,7 +329,18 @@
     transform: translateY(1px);
   }
 
-  /* Nav and footer links: amber marker under the active or hovered item */
+  /* Round navbar buttons: CV and the phone menu */
+  .nav-round {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+
+  /* Nav and footer links: accent marker under the active or hovered item */
   .hit {
     display: inline-flex;
     align-items: center;
@@ -367,32 +371,407 @@
     transform: scaleX(1);
   }
 
-  /* Project and notebook rows: tint + 12px shift on hover */
-  .row {
-    transition: background-color 250ms;
+  /* Selected projects (DESIGN.md 7.3) */
+  .t-work {
+    font-weight: 800;
+    font-stretch: 125%;
+    font-size: clamp(40px, 4.45vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
-  .row:hover {
-    background: var(--tint);
+  .work-tabs {
+    scrollbar-width: none;
   }
-  .row .shift {
-    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  .work-tabs::-webkit-scrollbar {
+    display: none;
   }
-  .row:hover .shift {
-    transform: translateX(12px);
+  .work-tab {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--text-3);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      color 250ms,
+      background-color 250ms,
+      border-color 250ms;
   }
-  .row-tick {
-    height: 2px;
+  .work-tab::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.5;
+  }
+  .work-tab:hover {
+    color: var(--strong);
+  }
+  .work-tab[aria-selected='true'] {
+    border-color: color-mix(in srgb, var(--strong) 16%, transparent);
+    background: color-mix(in srgb, var(--strong) 12%, transparent);
+    color: var(--strong);
+    font-weight: 600;
+  }
+  .work-tab[aria-selected='true']::before {
+    background: var(--accent-fill);
+    opacity: 1;
+  }
+  .work-tab:focus-visible {
+    outline-offset: -2px;
+    border-radius: 10px;
+  }
+  .work-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 32px;
+    background:
+      radial-gradient(60% 55% at 50% 52%, rgba(255, 150, 80, 0.28), transparent),
+      linear-gradient(180deg, var(--studio-1), #6a1a0a 36%, #c2410c 76%, var(--studio-3));
+  }
+  /* Faint measuring lines, like the page's guide lines */
+  .work-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: repeating-linear-gradient(90deg, transparent 0 159px, rgba(255, 255, 255, 0.07) 159px 160px);
+  }
+  .work-browser {
+    /* under the arrows and dots, so its shadow does not grey them */
+    position: relative;
+    z-index: -1;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    background: #1a0f0b;
+    box-shadow:
+      0 0 0 8px rgba(255, 255, 255, 0.045),
+      0 40px 70px -24px rgba(30, 7, 5, 0.75);
+    animation: work-float 7s ease-in-out infinite alternate;
+  }
+  .work-side {
+    display: none;
+  }
+  @keyframes work-side-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes work-float {
+    from {
+      transform: translateY(-4px);
+    }
+    to {
+      transform: translateY(5px);
+    }
+  }
+  .work-shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .work-shot[data-on='true'] {
+    opacity: 1;
+  }
+  .work-arrow {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--accent-ink);
+    box-shadow: 0 10px 24px -8px rgba(30, 7, 5, 0.6);
+    transition: scale 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .work-arrow:hover {
+    scale: 1.06;
+  }
+  .work-dot {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 4px;
+  }
+  .work-dot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.45);
+    transition:
+      width 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 300ms;
+  }
+  .work-dot:hover::before {
+    background: rgba(255, 255, 255, 0.8);
+  }
+  .work-dot[aria-current='true']::before {
     width: 28px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    background: #ffffff;
   }
-  [aria-pressed='true'] > .row-tick {
-    transform: scaleX(1);
+  @media (min-width: 53.75rem) {
+    .t-work {
+      font-size: clamp(40px, min(4.45vw, 7.2svh), 64px);
+    }
+    /* Title, tabs and the whole preview fit one screen: the frame takes the height that is left
+       (374px = navbar, title, tabs, browser bar, dots and the gaps between them). */
+    .work-stage {
+      --frame: clamp(440px, min(100% - 194px, (100svh - 374px) * 16 / 9), 1006px);
+    }
+    /* Case study cover: nothing else shares the screen but the navbar */
+    .work-stage-cover {
+      --frame: clamp(520px, min(100% - 96px, (100svh - 230px) * 16 / 9), 1080px);
+    }
+    .work-browser {
+      width: var(--frame);
+      margin-inline: auto;
+    }
+    .work-arrow {
+      position: absolute;
+      top: calc(50% - 26px);
+      width: 52px;
+      height: 52px;
+    }
+    .work-side {
+      --side: calc(var(--frame) * 0.78);
+      display: block;
+      position: absolute;
+      z-index: -1;
+      top: calc(50% + 26px);
+      width: var(--side);
+      height: auto;
+      aspect-ratio: 16 / 9;
+      translate: 0 -50%;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: top;
+      filter: blur(4px) brightness(0.72);
+      opacity: 0.7;
+      animation: work-side-in 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .work-side-prev {
+      left: calc(50% - var(--frame) / 2 - var(--side) * 0.68);
+    }
+    .work-side-next {
+      right: calc(50% - var(--frame) / 2 - var(--side) * 0.68);
+    }
+    .work-arrow-prev {
+      left: calc(50% - var(--frame) / 2 - 76px);
+    }
+    .work-arrow-next {
+      right: calc(50% - var(--frame) / 2 - 76px);
+    }
+  }
+  .next-case {
+    transition: translate 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .next-case:hover {
+    translate: 0 -4px;
+  }
+  .next-case:is(:hover, :focus-visible) .folder-arrow {
+    transform: rotate(-45deg);
+  }
+  .btn-pill {
+    min-height: 46px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  @media (min-width: 53.75rem) {
+    .btn-pill {
+      padding-inline: 22px;
+    }
+  }
+  .btn-outline {
+    border: 1px solid color-mix(in srgb, var(--strong) 38%, transparent);
+    color: var(--strong);
+  }
+  .btn-outline:hover {
+    border-color: var(--strong);
   }
 
-  /* Glass cards lift on hover and take an amber edge */
+  /* More projects: orange glass folders (DESIGN.md 7.4) */
+  .t-more {
+    font-weight: 800;
+    font-stretch: 125%;
+    font-size: clamp(40px, 3.9vw, 56px);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+  .folder-card {
+    display: block;
+    outline: none;
+  }
+  .folder {
+    --sheet: rgba(255, 150, 70, 0.42);
+    --sheet-end: rgba(217, 82, 15, 0.28);
+    --sheet-edge: rgba(255, 200, 160, 0.3);
+    --pane: linear-gradient(160deg, rgba(255, 160, 85, 0.5), rgba(194, 65, 12, 0.42));
+    --pane-lit: linear-gradient(160deg, rgba(255, 178, 92, 0.6), rgba(217, 82, 15, 0.48));
+    position: relative;
+    height: 300px;
+  }
+  /* On paper the glass needs more body, or the white text would fade out */
+  :root.light .folder {
+    --sheet: rgba(232, 104, 32, 0.75);
+    --sheet-end: rgba(217, 82, 15, 0.65);
+    --sheet-edge: rgba(163, 58, 12, 0.35);
+    --pane: linear-gradient(160deg, rgba(196, 72, 16, 0.86), rgba(140, 40, 8, 0.9));
+    --pane-lit: linear-gradient(160deg, rgba(206, 80, 18, 0.86), rgba(160, 48, 8, 0.9));
+  }
+  /* Four in a row on /work */
+  @media (min-width: 53.75rem) {
+    .folder-compact {
+      height: 264px;
+    }
+    .folder-compact .folder-front {
+      padding: 18px;
+    }
+  }
+  .folder-glow {
+    position: absolute;
+    /* never wider than the page gutter, so phones do not scroll sideways */
+    inset: 10% max(-8%, -20px) -12%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-fill) 55%, transparent), transparent);
+    opacity: 0;
+    transition: opacity 500ms;
+  }
+  @media (min-width: 53.75rem) {
+    .folder-glow {
+      inset-inline: -8%;
+    }
+  }
+  .folder-tab {
+    position: absolute;
+    left: 0;
+    top: 22px;
+    width: 42%;
+    height: 44px;
+    border: 1px solid var(--sheet-edge);
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+    background: var(--sheet);
+  }
+  .folder-back {
+    position: absolute;
+    inset: 44px 0 0;
+    border: 1px solid var(--sheet-edge);
+    border-radius: 22px;
+    background: linear-gradient(180deg, var(--sheet), var(--sheet-end));
+    transition:
+      box-shadow 500ms,
+      border-color 500ms;
+  }
+  .folder-shot {
+    position: absolute;
+    width: 60%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    object-fit: cover;
+    object-position: top;
+    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.7);
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .folder-shot-1 {
+    left: 9%;
+    top: 30px;
+    transform: rotate(-7deg);
+  }
+  .folder-shot-2 {
+    right: 9%;
+    top: 40px;
+    transform: rotate(6deg);
+  }
+  .folder-front {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 72%;
+    padding: 22px 24px;
+    border: 1px solid rgba(255, 225, 200, 0.42);
+    border-radius: 22px;
+    background: var(--pane);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -20px 40px -20px rgba(120, 30, 0, 0.5);
+    color: #ffffff;
+    line-height: normal;
+    transform-origin: 50% 100%;
+    transition:
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+      background 500ms;
+  }
+  .folder-arrow {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--accent-ink);
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Lit: under the pointer, or focused from the keyboard */
+  .folder-card:is(:hover, :focus-visible) {
+    .folder-glow {
+      opacity: 1;
+    }
+    .folder-back {
+      border-color: rgba(255, 210, 170, 0.6);
+      box-shadow: 0 0 60px -8px color-mix(in srgb, var(--accent-fill) 70%, transparent);
+    }
+    .folder-front {
+      background: var(--pane-lit);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .folder-front {
+        transform: perspective(900px) rotateX(-20deg);
+      }
+      .folder-shot-1 {
+        transform: translate(-8px, -40px) rotate(-11deg);
+      }
+      .folder-shot-2 {
+        transform: translate(8px, -34px) rotate(10deg);
+      }
+      .folder-arrow {
+        transform: rotate(-45deg);
+      }
+    }
+  }
+  .folder-card:focus-visible .folder-back {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  /* Glass cards lift on hover and take an accent edge */
   .lift {
     transition:
       transform 350ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -419,13 +798,91 @@
     vector-effect: non-scaling-stroke;
   }
 
-  /* Contact panel: surface-2 with two amber lights */
+  /* Contact panel: the hero's studio light, bright only in the corner behind the glass box */
   .contact-panel {
-    background:
-      radial-gradient(700px circle at 85% 0%, color-mix(in srgb, var(--accent-fill) calc(45% * var(--orb)), transparent), transparent 55%),
-      radial-gradient(600px circle at 0% 100%, color-mix(in srgb, var(--accent-2) calc(30% * var(--orb)), transparent), transparent 55%),
-      var(--surface-2);
+    background: linear-gradient(125deg, var(--studio-1), var(--studio-2) 62%, var(--studio-3));
     border: 1px solid var(--line);
+  }
+
+  /* Same light, held darker at the bright end so small white text stays readable everywhere */
+  .studio-deep {
+    background: linear-gradient(125deg, var(--studio-1), var(--studio-2) 70%, color-mix(in srgb, var(--studio-3) 35%, var(--studio-2)));
+  }
+
+  /* Toolkit groups: the folder shape at rest, with a plain front because it is not a link */
+  .kit {
+    position: relative;
+    display: flex;
+    padding-top: 22px;
+  }
+  .kit::before,
+  .kit-tab {
+    position: absolute;
+    border: 1px solid color-mix(in srgb, var(--accent-3) 45%, transparent);
+    background: linear-gradient(160deg, var(--accent-fill), var(--accent-2));
+  }
+  .kit-tab {
+    top: 0;
+    left: 0;
+    width: min(42%, 160px);
+    height: 44px;
+    border-radius: 16px 16px 0 0;
+  }
+  .kit::before {
+    content: '';
+    inset: 12px 0 auto;
+    height: 60px;
+    border-radius: 20px 20px 0 0;
+    opacity: 0.55;
+  }
+  .kit-front {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding: 22px 24px 26px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: linear-gradient(160deg, var(--surface-1), var(--surface-2));
+  }
+
+  /* Hero (DESIGN.md 7.1). The photo is part of the background image. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    /* Phones: 1080px; wider screens grow so the head stays below the facts */
+    min-height: max(1080px, 141vw + 490px);
+    background: #6a1a0a;
+    line-height: normal;
+  }
+  .hero-fade {
+    position: absolute;
+    inset: auto 0 0;
+    height: 110px;
+    background: linear-gradient(180deg, rgba(14, 9, 7, 0), rgba(14, 9, 7, 0.75) 70%, #0e0907);
+  }
+  .hero-word {
+    font-weight: 900;
+    font-stretch: 125%;
+    line-height: 0.72;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .hero-pill {
+    transition:
+      transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 250ms;
+  }
+  .hero-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.6);
+  }
+  @media (min-width: 53.75rem) {
+    .hero {
+      min-height: 900px;
+    }
+    .hero-fade {
+      height: 130px;
+    }
   }
 
   /* Stack rail under the hero (DESIGN.md 7.2) */
@@ -593,8 +1050,7 @@
     align-items: center;
     padding: 18px 18px 18px 20px;
     border: 0;
-    background: transparent;
-    color: inherit;
+    color: var(--on);
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -602,13 +1058,13 @@
   }
   .exp-head:focus-visible {
     outline-offset: -2px;
-    border-radius: 18px;
+    border-radius: 22px;
   }
   .exp-head[aria-expanded='true']:focus-visible {
-    border-radius: 18px 18px 0 0;
+    border-radius: 22px 22px 0 0;
   }
   @media (hover: hover) {
-    .exp-head:hover {
+    .exp-head:not(.studio):hover {
       background: var(--tint);
     }
   }
@@ -645,17 +1101,20 @@
   }
   .exp-plus {
     display: flex;
-    width: 28px;
-    height: 28px;
+    width: 42px;
+    height: 42px;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border-radius: 8px;
+    border-radius: 50%;
     border: 1px solid color-mix(in srgb, var(--on) 14%, transparent);
     color: var(--accent);
     transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .exp-head[aria-expanded='true'] .exp-plus {
+    border-color: transparent;
+    background: #ffffff;
+    color: var(--accent-ink);
     transform: rotate(45deg);
   }
   /* Height animates from 0fr to 1fr, so the open height never has to be measured */
@@ -672,7 +1131,9 @@
     overflow: hidden;
   }
   .exp-body {
-    padding: 18px 20px 22px;
+    display: grid;
+    gap: 24px;
+    padding: 20px 20px 24px;
     border-top: 1px solid var(--line);
     opacity: 0;
     transform: translateY(6px);
@@ -744,13 +1205,16 @@
   @media (min-width: 53.75rem) {
     .exp-dot {
       left: -44px;
-      top: 26px;
+      top: 32px;
     }
     .exp-head {
       padding: 22px 24px;
     }
+    /* What I did on the left; tools, projects and the link on the right */
     .exp-body {
-      padding: 18px 24px 24px;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 56px;
+      padding: 26px 24px 30px;
     }
     .exp-period-below {
       display: none;
@@ -849,11 +1313,6 @@
     border-color: color-mix(in srgb, var(--accent) 55%, transparent);
     background: color-mix(in srgb, var(--accent-fill) 8%, transparent);
   }
-  .cover-glow {
-    box-shadow:
-      inset 0 1px 0 var(--glass-highlight),
-      0 50px 120px -40px color-mix(in srgb, var(--accent-fill) calc(35% * var(--orb)), transparent);
-  }
   .lightbox {
     margin: auto;
     max-width: min(1100px, 100vw - 32px);
@@ -902,7 +1361,7 @@
   border-right: 1px solid var(--guide);
 }
 
-/* Two amber lights: still, unless the page scrolls (then they drift sideways). */
+/* Two orange lights: still, unless the page scrolls (then they drift sideways). */
 .orbs {
   position: absolute;
   inset: 0;
@@ -925,6 +1384,15 @@
     color-mix(in srgb, var(--accent-2) calc(10% * var(--orb)), transparent) 45%,
     transparent 70%
   );
+}
+.orb-work {
+  left: -100px;
+  top: -120px;
+  width: 760px;
+  height: 760px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-fill) calc(32% * var(--orb)), transparent), transparent 68%);
 }
 .orb-b {
   right: -15%;
@@ -960,6 +1428,14 @@
     filter: none;
   }
 }
+@keyframes reveal-move {
+  from {
+    transform: translateY(48px);
+  }
+  to {
+    transform: none;
+  }
+}
 @keyframes sweep {
   from {
     transform: translateX(-30%);
@@ -979,7 +1455,7 @@
   }
 }
 
-/* Hero load: each word, then status, intro, buttons and the ID card */
+/* Page titles and intros on load */
 .wd {
   animation: word-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -992,12 +1468,68 @@ span.wd {
   animation: swap-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Hero load. Phones: each block on its own (--m). Desktop: whole columns (--d). */
+@keyframes hero-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise));
+    filter: blur(var(--soft));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes hero-zoom {
+  from {
+    opacity: 0;
+    transform: scale(var(--from));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-zoom {
+  --from: 1.05;
+  animation: hero-zoom 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (max-width: 53.7499rem) {
+  .hero-up-m {
+    --rise: 18px;
+    --soft: 6px;
+    animation: hero-up 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--m, 0s) both;
+  }
+}
+@media (min-width: 53.75rem) {
+  .hero-zoom {
+    --from: 1.06;
+    animation-duration: 1.6s;
+  }
+  .hero-up-d {
+    --rise: 24px;
+    --soft: 8px;
+    animation: hero-up 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+  }
+  .hero-word {
+    --rise: 80px;
+    --soft: 0;
+    animation: hero-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+  }
+}
+
 /* Scroll-tied reveal where supported; IntersectionObserver fallback elsewhere */
 @supports (animation-timeline: view()) {
   .rv {
     animation: reveal linear both;
     animation-timeline: view();
     animation-range: entry 0% cover 28%;
+  }
+  /* Glass inside: an animated opacity or filter on the parent would cut its backdrop blur off from
+     the page behind it, so these only move. */
+  .rv-glass {
+    animation-name: reveal-move;
   }
   .orb {
     animation: sweep linear both;

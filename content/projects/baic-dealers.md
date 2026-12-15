@@ -20,6 +20,9 @@ title:
   en: "Baic dealer website with a test-drive CRM"
   id: "Website dealer Baic dengan CRM test drive"
 short_title: Baic Tom Dealers
+kind:
+  en: Dealer website + test-drive CRM
+  id: Website dealer + CRM test drive
 summary:
   en: The Baic website for a dealer group, with model videos, photos that change by colour, specification tables, brochures, and a CRM where test-drive bookings and inquiries arrive for the sales team. Built as an internal project and not yet released to the public.
   id: Website Baic untuk sebuah grup dealer, dengan video model, foto yang berganti sesuai warna, tabel spesifikasi, brosur, dan CRM tempat booking test drive dan inquiry masuk untuk tim sales. Dibangun sebagai proyek internal dan belum dirilis publik.
@@ -42,6 +45,14 @@ stack:
   - CSS
   - CKEditor
   - Swiper
+stack_main:
+  - PHP
+  - MySQL
+  - JavaScript
+  - Swiper
+card_images:
+  - /uploads/projects/baic-dealers/home-hero.webp
+  - /uploads/projects/baic-dealers/video.webp
 cover: /uploads/projects/baic-dealers/home-models.webp
 cover_caption:
   en: "Explore your Baic on the home page, with the BJ40 Plus tab open. Local copy, December 2026."

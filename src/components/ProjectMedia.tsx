@@ -1,23 +1,9 @@
-import { hostOf, isPlaceholder, type Project, ui, usableUrl } from '../lib/content'
+import { type Project, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
 
-/** The screenshot, or an honest placeholder naming what belongs there (DESIGN.md v2 7.3). */
+/** An honest placeholder naming what belongs there (DESIGN.md v2 7.3). */
 function Screen({ project }: { project: Project }) {
   const { fmt, pick } = useT()
-  const image = isPlaceholder(project.cover) ? null : project.cover
-  if (image) {
-    return (
-      <img
-        src={image}
-        alt={fmt(ui.labels.screenshot, { title: pick(project.title) })}
-        width={1600}
-        height={1000}
-        loading="lazy"
-        decoding="async"
-        className="block h-full w-full object-cover object-top"
-      />
-    )
-  }
   return (
     <div className="shot-placeholder t-meta flex h-full w-full items-end p-6">
       {fmt(ui.labels.screenshotPending, { title: pick(project.title) })}
@@ -62,22 +48,7 @@ function MergeDiagram({ project }: { project: Project }) {
   )
 }
 
-/**
- * Glass frame for one project: a bar with an amber dot and the real domain
- * (only when a real URL exists), then the screenshot, diagram or placeholder.
- */
-export function PreviewFrame({ project, className = '' }: { project: Project; className?: string }) {
-  const { real } = useT()
-  const domain = hostOf(usableUrl(project.links?.live))
-  return (
-    <div className={`glass rounded-[20px] p-2.5 ${className}`}>
-      <div className="t-meta-sm flex h-[34px] items-center gap-2.5 px-3 text-text-3">
-        <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-        {domain ?? real(project.context)}
-      </div>
-      <div className="h-[260px] overflow-hidden rounded-xl sm:h-[360px]">
-        {project.panel?.type === 'diagram' ? <MergeDiagram project={project} /> : <Screen project={project} />}
-      </div>
-    </div>
-  )
+/** What fills the browser frame of a project that has no screenshots: its diagram, or the placeholder. */
+export function ProjectFallback({ project }: { project: Project }) {
+  return project.panel?.type === 'diagram' ? <MergeDiagram project={project} /> : <Screen project={project} />
 }

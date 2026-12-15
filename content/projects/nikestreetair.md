@@ -23,6 +23,9 @@ title:
   en: "NikeStreetAir: an online shoe store"
   id: "NikeStreetAir: toko sepatu online"
 short_title: NikeStreetAir
+kind:
+  en: Online shoe store + admin
+  id: Toko sepatu online + admin
 summary:
   en: An online shoe store with sizes and colours tracked by stock, a cart, wishlist, vouchers, checkout, invoices and order tracking, plus an admin panel for products, orders, payments and shipping.
   id: Toko sepatu online dengan ukuran dan warna yang dilacak stoknya, keranjang, wishlist, voucher, checkout, invoice, dan pelacakan pesanan, ditambah panel admin untuk produk, pesanan, pembayaran, dan pengiriman.
@@ -45,6 +48,14 @@ stack:
   - JavaScript
   - CSS
   - Chart.js
+stack_main:
+  - PHP
+  - MySQL
+  - PDO
+  - Chart.js
+card_images:
+  - /uploads/projects/nikestreetair/home-hero.webp
+  - /uploads/projects/nikestreetair/catalog.webp
 cover: /uploads/projects/nikestreetair/catalog-all.webp
 cover_caption:
   en: "The All Products catalogue, with gender, category and price filters beside the shoe grid. Local copy, December 2026. A client project, not affiliated with Nike."

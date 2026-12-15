@@ -1,10 +1,13 @@
 import { useId, useRef, useState } from 'react'
 import { type Experience as Job, experience, experienceSlug, projectsBySlug, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
+import { useHoldInView } from '../lib/useHoldInView'
 import { useScrollProgress } from '../lib/useScrollProgress'
 import { BrandLogo } from './ui/BrandLogo'
 import { Reveal } from './ui/Reveal'
+import { PillLink } from './ui/PillLink'
 import { SectionHeader } from './ui/SectionHeader'
+import { TwoTone } from './ui/TwoTone'
 
 /** The CMS stores a slug; a full path (content/projects/x.md) is accepted too. */
 const slugOf = (value: string) => value.trim().replace(/^.*\//, '').replace(/\.md$/, '')
@@ -65,7 +68,7 @@ export function ProjectChips({ job, labelId, className = '' }: { job: Job; label
   )
 }
 
-function Position({ job, id, latest, open, onToggle }: { job: Job; id: string; latest: boolean; open: boolean; onToggle: () => void }) {
+function Position({ job, id, latest, open, onToggle }: { job: Job; id: string; latest: boolean; open: boolean; onToggle: (button: HTMLElement) => void }) {
   const { pick, real } = useT()
   const note = real(job.companyNote)
   const summary = real(job.summary)
@@ -83,9 +86,9 @@ function Position({ job, id, latest, open, onToggle }: { job: Job; id: string; l
   return (
     <Reveal as="li" className="relative">
       <span aria-hidden="true" className={`exp-dot${latest ? ' exp-dot-latest' : ''}`} />
-      <div className="glass overflow-hidden rounded-[18px]">
+      <div className="glass overflow-hidden rounded-[22px]">
         <h3 className="m-0">
-          <button id={buttonId} type="button" className="exp-head" aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
+          <button id={buttonId} type="button" className={`exp-head${open ? ' studio studio-deep' : ''}`} aria-expanded={open} aria-controls={panelId} onClick={(e) => onToggle(e.currentTarget)}>
             <span className="min-w-0">
               <span className="exp-role">{job.role}</span>
               <span className="exp-company">
@@ -108,22 +111,24 @@ function Position({ job, id, latest, open, onToggle }: { job: Job; id: string; l
         <div id={panelId} role="region" aria-labelledby={buttonId} className="exp-panel" data-open={open || undefined} inert={!open}>
           <div className="exp-clip">
             <div className="exp-body">
-              {summary && <p className="m-0 text-[15px] leading-[1.65] text-on">{summary}</p>}
-              {points.length > 0 && (
-                <ul className="mt-3 mb-0 flex list-disc flex-col gap-1.5 pl-[18px] text-sm leading-[1.7] text-text-2 marker:text-text-3">
-                  {points.map((pt, k) => (
-                    <li key={k}>{pt}</li>
-                  ))}
-                </ul>
-              )}
-              <StackChips job={job} className="mt-4" />
-              <ProjectChips job={job} labelId={projectsId} className="mt-3.5" />
-              <a href={`/experience/${experienceSlug(job)}`} className="hit mt-4 text-sm">
-                <span className="nav-link font-semibold text-on">
+              <div className="min-w-0">
+                {summary && <p className="m-0 text-[15px] leading-[1.65] text-on">{summary}</p>}
+                {points.length > 0 && (
+                  <ul className="mt-3 mb-0 flex list-disc flex-col gap-1.5 pl-[18px] text-sm leading-[1.7] text-text-2 marker:text-text-3">
+                    {points.map((pt, k) => (
+                      <li key={k}>{pt}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <div className="flex min-w-0 flex-col items-start gap-5">
+                <StackChips job={job} />
+                <ProjectChips job={job} labelId={projectsId} />
+                <PillLink href={`/experience/${experienceSlug(job)}`} primary>
                   {pick(ui.pages.experience.viewDetails)}
                   <span className="sr-only">: {job.role}, {job.company}</span>
-                </span>
-              </a>
+                </PillLink>
+              </div>
             </div>
           </div>
         </div>
@@ -136,16 +141,17 @@ function Position({ job, id, latest, open, onToggle }: { job: Job; id: string; l
 export function ExperienceTimeline() {
   const listRef = useRef<HTMLOListElement>(null)
   const fillRef = useScrollProgress<HTMLDivElement>(listRef)
+  const hold = useHoldInView()
   const [open, setOpen] = useState(0)
   const uid = useId()
 
   return (
-    <ol ref={listRef} className="relative m-0 mt-14 flex max-w-[900px] list-none flex-col gap-4 p-0 pl-8 d:pl-11">
-      <div aria-hidden="true" className="absolute top-[30px] bottom-[30px] left-[7px] w-0.5 rounded-full bg-line" />
+    <ol ref={listRef} className="relative m-0 mt-14 flex list-none flex-col gap-4 p-0 pl-8 d:pl-11">
+      <div aria-hidden="true" className="absolute top-[30px] bottom-[30px] d:top-[40px] d:bottom-[40px] left-[7px] w-0.5 rounded-full bg-line" />
       <div
         ref={fillRef}
         aria-hidden="true"
-        className="absolute top-[30px] bottom-[30px] left-[7px] w-0.5 origin-top rounded-full"
+        className="absolute top-[30px] bottom-[30px] d:top-[40px] d:bottom-[40px] left-[7px] w-0.5 origin-top rounded-full"
         style={{ transform: 'scaleY(0)', background: 'linear-gradient(180deg, var(--grad-1), var(--grad-2), var(--grad-3))' }}
       />
       {experience.map((job, i) => (
@@ -155,7 +161,11 @@ export function ExperienceTimeline() {
           id={`${uid}-${i}`}
           latest={i === 0}
           open={open === i}
-          onToggle={() => setOpen((current) => (current === i ? -1 : i))}
+          onToggle={(button) => {
+            // The card above may close at the same time; the clicked header must not slide away with it
+            hold(listRef.current, button.closest('li'))
+            setOpen((current) => (current === i ? -1 : i))
+          }}
         />
       ))}
     </ol>
@@ -167,7 +177,7 @@ export function Experience() {
   const { pick } = useT()
   return (
     <section id="experience" aria-labelledby="experience-title" className="container-x pt-28 d:pt-40">
-      <SectionHeader id="experience-title" label={pick(ui.sections.experience.label)} title={pick(ui.sections.experience.title)} />
+      <SectionHeader id="experience-title" label={pick(ui.sections.experience.label)} title={<TwoTone title={ui.sections.experience.title} accent={ui.sections.experience.titleAccent} />} />
       <ExperienceTimeline />
     </section>
   )

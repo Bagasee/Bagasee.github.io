@@ -39,12 +39,49 @@ content:
       - { name: role, label: Role, component: i18nString }
       - { name: location, label: Location, type: string }
       - { name: status, label: Status line (green dot), component: i18nString }
+      - name: hero
+        label: Hero
+        description: 'The first screen of the home page. The giant word and the button texts are in Interface text (ui.json).'
+        type: object
+        fields:
+          - { name: line, label: Sentence under the role, component: i18nString }
+          - { name: disciplines, label: Disciplines line, component: i18nString, description: 'Separate with a vertical bar, e.g. FULL STACK | FRONTEND.' }
+          - name: education
+            label: Education (right column)
+            type: object
+            fields:
+              - { name: label, label: Small label, component: i18nString }
+              - name: items
+                label: Entries on desktop
+                type: object
+                list: { max: 3 }
+                fields:
+                  - { name: title, label: Title, component: i18nString }
+                  - { name: sub, label: Second line, component: i18nString }
+              - { name: short, label: Text on phones, component: i18nString }
+          - name: experience
+            label: Experience (right column)
+            type: object
+            fields:
+              - { name: label, label: Small label, component: i18nString }
+              - { name: value, label: Large number, component: i18nString, description: 'e.g. 2.5+ in English, 2,5+ in Indonesian.' }
+              - { name: unit, label: Unit on desktop, component: i18nString }
+              - { name: unitShort, label: Unit on phones, component: i18nString }
+              - { name: text, label: Text on desktop, component: i18nString }
+              - { name: short, label: Text on phones, component: i18nString }
+          - name: stack
+            label: Main stack (right column)
+            type: object
+            fields:
+              - { name: label, label: Small label, component: i18nString }
+              - { name: text, label: Text on desktop, component: i18nString }
+              - { name: short, label: Text on phones, component: i18nString }
       - name: photo
-        label: Profile photo
+        label: Profile photo (kept, not shown in the current design)
         type: image
-        description: Portrait photo, shown at 4:5 beside the hero on desktop and as a small square on mobile. Leave empty to show the initials BS. Use a file name without spaces.
+        description: The hero photo is part of the background images in public/uploads/hero.
       - name: headline
-        label: Hero headline
+        label: Headline (kept, not shown in the current design)
         description: 'Before is plain text, highlight is the phrase shown in the accent gradient, after is optional text that follows it. Keep a space at the end of before.'
         type: object
         fields:
@@ -62,10 +99,10 @@ content:
               - { name: before, type: string }
               - { name: highlight, type: string }
               - { name: after, type: string }
-      - { name: intro, label: Intro paragraph, component: i18nText }
-      - { name: stack, label: Hero stack line (keep it to 4 to 6 tools), type: string, list: true }
+      - { name: intro, label: Intro paragraph (kept, not shown in the current design), component: i18nText }
+      - { name: stack, label: Stack line (kept, not shown in the current design), type: string, list: true }
       - name: metrics
-        label: Hero facts
+        label: Metrics (kept, not shown in the current design)
         description: Numbers must come from the CV.
         type: object
         list: { max: 3 }
@@ -91,6 +128,7 @@ content:
         type: object
         fields:
           - { name: title, label: Heading, component: i18nString }
+          - { name: titleAccent, label: Heading (orange words), component: i18nString }
           - { name: text, label: Text, component: i18nText }
           - { name: email, label: Email, type: string }
           - { name: github, label: GitHub URL, type: string }
@@ -173,13 +211,17 @@ content:
       - { name: slug, label: Slug, type: string, required: true, description: 'Lowercase words joined by dashes, e.g. `togean-ticket`. Also the file name and the page address /work/<slug>.' }
       - { name: title, label: Title, component: i18nString, required: true }
       - { name: short_title, label: Short title, type: string, description: 'Name in project lists and the breadcrumb, e.g. Ford & Baic + CRM. Falls back to the title.' }
+      - { name: kind, label: Kind (a few words), component: i18nString, description: 'Under the name on the folder cards (home and /work), e.g. Online shoe store + admin.' }
       - { name: summary, label: Summary (one sentence), component: i18nText, required: true }
       - { name: role, label: Role, component: i18nString, description: 'e.g. Full-stack developer, solo.' }
       - { name: period, label: Period, component: i18nString, description: 'e.g. Jan 2025 to now.' }
       - { name: team, label: Team, component: i18nString, description: 'e.g. Solo, or 2 people.' }
       - { name: context, label: Context, component: i18nString, description: 'Company, client, course or personal. Also shown in the home preview bar when there is no live URL.' }
       - { name: stack, label: Stack, type: string, list: true, description: 'One technology per item, written once (not translated).' }
+      - { name: stack_main, label: Main stack (home page), type: string, list: true, description: 'Up to five tools shown on the home page. Leave empty to use the first five of Stack.' }
+      - { name: card_images, label: Folder card screenshots (two), type: image, list: { max: 2 }, options: { path: public/uploads/projects }, description: 'The two screens that stick out of the folder on the home page and on /work. Leave empty to use the first gallery image and the cover.' }
       - { name: cover, label: Cover image (1600×900), type: image, options: { path: public/uploads/projects }, description: 'Save under public/uploads/projects/<slug>/. Also fills the preview on the home page.' }
+      - { name: cover_name, label: Cover page name, component: i18nString, description: 'One to three words, e.g. Home / Beranda. Shown under the preview on the home page.' }
       - { name: cover_caption, label: Cover caption, component: i18nString }
       # ===== Display =====
       - { name: hidden, label: Hidden from the site, type: boolean, description: 'Keeps the project in the CMS but off the home page, /work and its case study page.' }
@@ -251,6 +293,7 @@ content:
         list: true
         fields:
           - { name: image, label: Image, type: image, options: { path: public/uploads/projects } }
+          - { name: name, label: Page name, component: i18nString, description: 'One to three words, e.g. Search / Pencarian. Shown under the preview on the home page.' }
           - { name: caption, label: Caption, component: i18nString }
           - { name: group, label: Group heading, component: i18nString, description: 'Optional, e.g. "Home page" / "Beranda", "Other pages" / "Halaman lain", "Admin panel" / "Panel admin". Images with the same group are shown together under it.' }
       # ===== Home preview (only the merge engine uses the diagram) =====

@@ -96,7 +96,7 @@ export function metaFor(pathname: string): PageMeta {
     case 'toolkit':
       return { ...base, title: en(ui.pages.toolkit.meta), description: en(ui.pages.toolkit.intro), url: `${SITE}/toolkit` }
     case 'contact':
-      return { ...base, title: en(ui.pages.contact.meta), description: `${en(profile.contact.title)} ${en(profile.contact.text)}`.trim(), url: `${SITE}/contact` }
+      return { ...base, title: en(ui.pages.contact.meta), description: `${en(profile.contact.title)} ${en(profile.contact.titleAccent)} ${en(profile.contact.text)}`.trim(), url: `${SITE}/contact` }
     default:
       return { ...base, title: en(ui.work.metaIndex), description: en(ui.work.intro), url: `${SITE}/work` }
   }

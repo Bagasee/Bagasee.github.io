@@ -23,6 +23,9 @@ title:
   en: "Love MUA: makeup artist booking"
   id: "Love MUA: booking makeup artist"
 short_title: Love MUA
+kind:
+  en: Makeup artist booking
+  id: Booking makeup artist
 summary:
   en: A booking site where clients browse makeup artists and their packages, pick a time that does not clash with the artist's other bookings, pay in a simulated checkout and get an invoice, with an admin panel for artists, packages and payments.
   id: Situs booking tempat klien menelusuri makeup artist beserta paketnya, memilih waktu yang tidak bentrok dengan booking lain milik artist itu, membayar lewat checkout simulasi, dan mendapat invoice, dengan panel admin untuk artist, paket, dan pembayaran.
@@ -44,6 +47,14 @@ stack:
   - JavaScript
   - CSS
   - Chart.js
+stack_main:
+  - PHP
+  - MySQL
+  - JavaScript
+  - Chart.js
+card_images:
+  - /uploads/projects/love-mua/home-hero.webp
+  - /uploads/projects/love-mua/packages.webp
 cover: /uploads/projects/love-mua/packages.webp
 cover_caption:
   en: "The package list with category, artist and price filters. Local copy, December 2026."

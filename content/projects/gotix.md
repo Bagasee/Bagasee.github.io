@@ -20,6 +20,9 @@ title:
   en: "Gotix: train ticket booking"
   id: "Gotix: pemesanan tiket kereta"
 short_title: Gotix
+kind:
+  en: Train tickets + e-ticket
+  id: Tiket kereta + e-ticket
 summary:
   en: A train ticket site where a passenger searches a route and date, books seats that are checked again on the server, pays in a simulated checkout and prints an e-ticket, with an admin panel for trains, routes and schedules.
   id: Situs tiket kereta tempat penumpang mencari rute dan tanggal, memesan kursi yang dicek ulang di server, membayar lewat checkout simulasi, dan mencetak e-ticket, dengan panel admin untuk kereta, rute, dan jadwal.
@@ -40,6 +43,9 @@ stack:
   - MySQL
   - JavaScript
   - CSS
+card_images:
+  - /uploads/projects/gotix/home.webp
+  - /uploads/projects/gotix/schedules.webp
 cover: /uploads/projects/gotix/schedules.webp
 cover_caption:
   en: "Search results for Jakarta to Yogyakarta, two passengers: free seats, the price per person and the total. Local copy, December 2026."

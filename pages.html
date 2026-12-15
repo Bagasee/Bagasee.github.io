@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!--app-head-->
     <meta name="author" content="Bagas Setya Nugraha" />
-    <meta name="theme-color" content="#0D0B0A" />
+    <meta name="theme-color" content="#0E0907" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -16,7 +16,7 @@
         try {
           var t = localStorage.getItem('theme')
           if (t === 'light' || t === 'dark') { d.classList.remove('dark', 'light'); d.classList.add(t) }
-          if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F5F1EC')
+          if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#FBF6F1')
           var l = localStorage.getItem('lang')
           if (l !== 'en' && l !== 'id') l = (navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en'
           d.lang = l

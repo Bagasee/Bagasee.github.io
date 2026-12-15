@@ -1,153 +1,233 @@
-import { useState } from 'react'
-import { featuredProjects, pad2, type Project, ui, usableUrl } from '../lib/content'
+import { useRef, useState, type KeyboardEvent } from 'react'
+import { featuredProjects, hostOf, isPlaceholder, pad2, type Project, ui, usableUrl } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { OtherProjects } from './OtherProjects'
-import { PreviewFrame } from './ProjectMedia'
+import { ProjectFallback } from './ProjectMedia'
+import { BrowserBar } from './ui/BrowserBar'
+import { ArrowIcon } from './ui/Icons'
+import { PillLink } from './ui/PillLink'
 import { Reveal } from './ui/Reveal'
-import { SectionHeader } from './ui/SectionHeader'
-import { SmartLink } from './ui/SmartLink'
 
-/** The list shows the first four technologies; the full stack is on the case study page. */
-const stackLine = (stack: string[]) => (stack.length > 4 ? `${stack.slice(0, 4).join(" · ")} · +${stack.length - 4}` : stack.join(" · "))
+const nameOf = (p: Project, pick: ReturnType<typeof useT>['pick']) => p.short_title || pick(p.title)
 
-function Links({ project }: { project: Project }) {
+/** The cover, then the gallery, each image once. */
+function shotsOf(p: Project) {
+  const all = [{ image: p.cover ?? '', name: p.cover_name, caption: p.cover_caption }, ...(p.gallery ?? [])]
+  return all.filter((s, i) => !isPlaceholder(s.image) && all.findIndex((o) => o.image === s.image) === i)
+}
+
+/** One glass bar of project names. Arrow keys, Home and End move between them; phones swipe it sideways. */
+function Tabs({ active, onSelect }: { active: number; onSelect: (i: number) => void }) {
   const { pick } = useT()
-  const demo = usableUrl(project.links?.live)
-  const repo = usableUrl(project.links?.repo)
-  const caseStudy = project.case_study ? `/work/${project.slug}` : null
-  if (!demo && !repo && !caseStudy) return null
+  const bar = useRef<HTMLDivElement>(null)
+
+  const select = (i: number, focus = false) => {
+    onSelect(i)
+    const tab = bar.current?.children[i] as HTMLElement | undefined
+    if (!bar.current || !tab) return
+    if (focus) tab.focus({ preventScroll: true })
+    bar.current.scrollTo({ left: tab.offsetLeft - (bar.current.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' })
+  }
+  const onKeyDown = (e: KeyboardEvent) => {
+    const n = featuredProjects.length
+    const to = { ArrowRight: (active + 1) % n, ArrowLeft: (active - 1 + n) % n, Home: 0, End: n - 1 }[e.key]
+    if (to === undefined) return
+    e.preventDefault()
+    select(to, true)
+  }
+
   return (
-    <div className="mt-4 flex flex-wrap gap-x-6 text-sm">
-      {caseStudy && (
-        <a href={caseStudy} className="hit">
-          <span className="nav-link font-semibold text-on">{pick(ui.work.readCase)}</span>
-        </a>
-      )}
-      {demo && (
-        <SmartLink href={demo} className="hit">
-          <span className="nav-link text-on">{pick(ui.buttons.visitSite)}</span>
-        </SmartLink>
-      )}
-      {repo && (
-        <SmartLink href={repo} className="hit">
-          <span className="nav-link text-on">{pick(ui.buttons.source)}</span>
-        </SmartLink>
+    <div className="glass mt-9 d:mt-5 w-fit max-w-full overflow-hidden rounded-2xl">
+      <div
+        ref={bar}
+        role="tablist"
+        aria-label={pick(ui.sections.work.listLabel)}
+        onKeyDown={onKeyDown}
+        className="work-tabs relative flex gap-1 overflow-x-auto p-1.5"
+      >
+        {featuredProjects.map((p, i) => (
+          <button
+            key={p.slug}
+            type="button"
+            role="tab"
+            id={`work-tab-${p.slug}`}
+            aria-selected={active === i}
+            aria-controls="work-panel"
+            tabIndex={active === i ? 0 : -1}
+            onClick={() => select(i)}
+            className="work-tab d:min-h-[38px]"
+          >
+            {nameOf(p, pick)}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** Studio panel with a browser frame. The arrows and dots step through this project's own screens. */
+function Stage({ project }: { project: Project }) {
+  const { pick, real, fmt } = useT()
+  const [at, setAt] = useState(0)
+  const shots = shotsOf(project)
+  const n = shots.length
+  const many = n > 1
+  const address = hostOf(usableUrl(project.links?.live)) ?? real(project.context)
+  const label = (i: number) => real(shots[i]?.name) ?? fmt(ui.work.imageCount, { n: i + 1, total: n })
+  const step = (d: number) => setAt((c) => (c + d + n) % n)
+  // The neighbours are in the page too, so the next screen is ready when it is asked for
+  const near = (i: number) => i === at || i === (at + 1) % n || i === (at - 1 + n) % n
+
+  return (
+    <div
+      role="group"
+      aria-label={fmt(ui.sections.work.screens, { title: nameOf(project, pick) })}
+      className="work-stage studio mt-6 px-4 pt-7 pb-4 d:mt-3.5 d:px-0 d:pt-6 d:pb-3"
+    >
+      {/* The previous and next screens, blurred behind the frame, fill the sides on desktop */}
+      {many &&
+        ([
+          ['prev', shots[(at - 1 + n) % n]],
+          ['next', shots[(at + 1) % n]],
+        ] as const).map(([side, s]) => (
+          <img key={`${side}-${s.image}`} src={s.image} alt="" aria-hidden="true" width={1600} height={900} loading="lazy" decoding="async" className={`work-side work-side-${side}`} />
+        ))}
+      <div className="work-browser">
+        <BrowserBar address={address} />
+        <div className="relative aspect-video">
+          {n === 0 && <ProjectFallback project={project} />}
+          {shots.map(
+            (s, i) =>
+              near(i) && (
+                <img
+                  key={s.image}
+                  src={s.image}
+                  alt={i === at ? (real(s.caption) ?? fmt(ui.labels.screenshot, { title: pick(project.title) })) : ''}
+                  aria-hidden={i !== at || undefined}
+                  width={1600}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  data-on={i === at}
+                  className="work-shot"
+                />
+              ),
+          )}
+        </div>
+      </div>
+
+      {n > 0 && (
+        <div className="mt-5 flex min-h-11 items-center justify-between gap-3 d:mt-3 d:min-h-7 d:justify-center">
+          {many && (
+            <button type="button" onClick={() => step(-1)} aria-label={pick(ui.sections.work.prev)} className="work-arrow work-arrow-prev">
+              <ArrowIcon size={18} className="rotate-180" />
+            </button>
+          )}
+          <div className="flex min-w-0 flex-1 flex-col items-center d:flex-none d:flex-row d:gap-2.5">
+            {many && (
+              <div className="flex">
+                {shots.map((s, i) => (
+                  <button key={s.image} type="button" onClick={() => setAt(i)} aria-label={label(i)} aria-current={i === at ? 'true' : undefined} className="work-dot" />
+                ))}
+              </div>
+            )}
+            <p aria-live="polite" className="m-0 text-center font-mono text-xs text-white">
+              {real(shots[at]?.name) && `${real(shots[at]?.name)} · `}
+              {at + 1} / {n}
+            </p>
+          </div>
+          {many && (
+            <button type="button" onClick={() => step(1)} aria-label={pick(ui.sections.work.next)} className="work-arrow work-arrow-next">
+              <ArrowIcon size={18} />
+            </button>
+          )}
+        </div>
       )}
     </div>
   )
 }
 
-/** Title, description and role (amber) under the preview. Placeholder roles stay hidden. */
-function Details({ project, as: H = 'h3' }: { project: Project; as?: 'h3' | 'p' }) {
+function Info({ project, index }: { project: Project; index: number }) {
   const { pick, real } = useT()
-  const role = real(project.role)
+  const live = usableUrl(project.links?.live)
+  const repo = usableUrl(project.links?.repo)
+  const main = project.stack_main?.length ? project.stack_main : project.stack.slice(0, 5)
+  const rows = [
+    { label: pick(ui.work.info.role), value: real(project.role) },
+    { label: pick(ui.work.info.stack), value: main.join(' · ') },
+    { label: pick(ui.sections.work.site), value: hostOf(live) },
+  ].filter((r) => r.value)
+
   return (
-    <div className="mt-5 px-1">
-      <H className="t-h3 m-0">{pick(project.title)}</H>
-      <p className="t-body mt-2.5 mb-0 max-w-[60ch] text-text-2">{pick(project.summary)}</p>
-      {role && <p className="t-meta mt-3 mb-0 text-accent">{role}</p>}
-      <Links project={project} />
+    <div className="swap mt-9 grid grid-cols-1 gap-9 d:mt-11 d:grid-cols-[minmax(0,1fr)_43.1%] d:gap-16">
+      <div>
+        <h3 className="m-0 max-w-[560px] text-[clamp(26px,2.25vw,32px)] leading-[1.14] font-extrabold tracking-[-0.025em] text-strong [font-stretch:125%]">{pick(project.title)}</h3>
+        <p className="mt-5 mb-0 max-w-[560px] text-base leading-[1.7] text-text-2">{pick(project.summary)}</p>
+      </div>
+      <div>
+        <div className="flex items-center gap-3.5">
+          <p className="m-0 font-mono text-[13px] text-text-3">
+            <span className="text-strong">{pad2(index + 1)}</span> / {pad2(featuredProjects.length)}
+          </p>
+          <div aria-hidden="true" className="flex flex-1 gap-1">
+            {featuredProjects.map((p, i) => (
+              <span key={p.slug} className={`h-[3px] flex-1 rounded-full ${i === index ? 'bg-accent' : 'bg-[color-mix(in_srgb,var(--on)_16%,transparent)]'}`} />
+            ))}
+          </div>
+        </div>
+        <dl className="m-0 mt-5 flex flex-col gap-3">
+          {rows.map((r) => (
+            <div key={r.label} className="grid grid-cols-[80px_minmax(0,1fr)] items-baseline">
+              <dt className="font-mono text-xs text-text-3">{r.label}</dt>
+              <dd className="m-0 text-[14.5px] leading-6 text-on [overflow-wrap:anywhere]">{r.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {project.case_study && (
+            <PillLink href={`/work/${project.slug}`} primary>
+              {pick(ui.work.readCase)}
+            </PillLink>
+          )}
+          {live && <PillLink href={live}>{pick(ui.buttons.visitSite)}</PillLink>}
+          {repo && <PillLink href={repo}>{pick(ui.buttons.source)}</PillLink>}
+        </div>
+      </div>
     </div>
   )
 }
 
-/** Desktop: list on the left, sticky preview on the right that follows the selection. */
-function Interactive() {
+/** Title, one bar of project tabs, the studio preview, then the facts of the chosen project. */
+export function Projects() {
   const { pick } = useT()
   const [active, setActive] = useState(0)
   const project = featuredProjects[active]
   return (
-    <div className="mt-14 hidden grid-cols-[5fr_7fr] gap-14 d:grid">
-      <Reveal>
-        <ul aria-label={pick(ui.sections.work.listLabel)} className="m-0 list-none border-t border-line p-0">
-          {featuredProjects.map((p, i) => (
-            <li key={p.slug} className="border-b border-line">
-              <button
-                type="button"
-                aria-pressed={active === i}
-                aria-controls="work-preview"
-                onClick={() => setActive(i)}
-                onMouseEnter={() => setActive(i)}
-                className="row flex w-full items-center gap-5 rounded-lg bg-transparent px-3 py-6 text-left text-inherit"
-              >
-                <span className={`t-meta shift ${active === i ? 'text-accent' : 'text-text-3'}`}>{pad2(i + 1)}</span>
-                <span className="shift min-w-0 flex-1">
-                  <span className={`t-h4 block ${active === i ? 'text-on' : 'text-text-2'}`}>{p.short_title || pick(p.title)}</span>
-                  {p.stack.length > 0 && <span className="t-meta-sm mt-1.5 block text-text-3">{stackLine(p.stack)}</span>}
-                </span>
-                <span aria-hidden="true" className="row-tick shrink-0" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-      <div id="work-preview" aria-live="polite" className="sticky top-[110px] self-start">
-        {project && (
-          <div key={project.slug} className="swap">
-            <PreviewFrame project={project} />
-            <Details project={project} />
-          </div>
-        )}
-      </div>
-    </div>
-  )
-}
-
-/** A single featured project: preview and details side by side on desktop, stacked on mobile. */
-function Single({ project }: { project: Project }) {
-  return (
-    <Reveal as="div" className="mt-10 grid grid-cols-1 d:mt-14 d:grid-cols-[7fr_5fr] d:items-center d:gap-14">
-      <PreviewFrame project={project} />
-      <div>
-        {project.stack.length > 0 && (
-          <p className="t-meta m-0 mt-5 px-1 text-text-3 d:mt-0">
-            <span className="text-accent">01</span> · {stackLine(project.stack)}
-          </p>
-        )}
-        <Details project={project} />
-      </div>
-    </Reveal>
-  )
-}
-
-/** Mobile: one stacked card per project, each with its own preview. */
-function Stacked() {
-  return (
-    <ol className="m-0 mt-10 flex list-none flex-col gap-12 p-0 d:hidden">
-      {featuredProjects.map((p, i) => (
-        <Reveal as="li" key={p.slug}>
-          <p className="t-meta m-0 mb-3 text-text-3">
-            <span className="text-accent">{pad2(i + 1)}</span>
-            {p.stack.length > 0 && ` · ${stackLine(p.stack)}`}
-          </p>
-          <PreviewFrame project={p} />
-          <Details project={p} />
+    <section id="work" aria-labelledby="work-title" className="relative overflow-x-clip pt-28 d:scroll-mt-[-16px] d:pt-[120px]">
+      <div aria-hidden="true" className="orb orb-work" />
+      <div className="container-x">
+        <Reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+          <h2 id="work-title" className="t-work m-0 text-strong">
+            {pick(ui.sections.work.title)} <span className="text-accent">{pick(ui.sections.work.titleAccent)}</span>
+          </h2>
+          <a href="/work" className="hit gap-2.5 d:-mb-3 text-[15px] font-semibold text-strong">
+            <span className="nav-link text-inherit">{pick(ui.sections.work.all)}</span>
+            <span className="font-mono text-[13px] font-normal text-text-3">({featuredProjects.length})</span>
+            <ArrowIcon size={15} className="text-accent" />
+          </a>
         </Reveal>
-      ))}
-    </ol>
-  )
-}
-
-export function Projects() {
-  const { pick } = useT()
-  const single = featuredProjects.length === 1 ? featuredProjects[0] : null
-  return (
-    <section id="work" aria-labelledby="work-title" className="container-x pt-28 d:pt-40">
-      <SectionHeader
-        id="work-title"
-        label={pick(ui.sections.work.label)}
-        title={pick(ui.sections.work.title)}
-        aside={single ? undefined : <span className="hidden d:inline">{pick(ui.sections.work.hint)}</span>}
-      />
-      {single ? (
-        <Single project={single} />
-      ) : (
-        <>
-          <Interactive />
-          <Stacked />
-        </>
-      )}
-      <OtherProjects startIndex={featuredProjects.length} />
+        {project && (
+          <>
+            {featuredProjects.length > 1 && <Tabs active={active} onSelect={setActive} />}
+            <div id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${project.slug}`}>
+              {/* keyed by project: a new project starts again at its first screen */}
+              <Stage key={project.slug} project={project} />
+              <Info key={`${project.slug}-info`} project={project} index={active} />
+            </div>
+          </>
+        )}
+        <OtherProjects startIndex={featuredProjects.length} />
+      </div>
     </section>
   )
 }
