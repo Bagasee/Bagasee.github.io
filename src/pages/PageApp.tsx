@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Footer } from '../components/Footer'
 import { Nav } from '../components/Nav'
 import { Backdrop } from '../components/ui/Backdrop'
+import { usePageReady } from '../lib/page-shown'
 import { startSmoothScroll } from '../lib/smooth-scroll'
 import NotFound from '../NotFound'
 import { CaseStudy } from './CaseStudy'
@@ -13,6 +14,7 @@ import { WorkIndex } from './WorkIndex'
 /** Every page except home. Prerendered to static HTML at build, rendered again in the browser. */
 export function PageApp({ path }: { path: string }) {
   useEffect(() => startSmoothScroll(), [])
+  usePageReady()
   const route = resolveRoute(path)
   if (route.kind === 'missing') return <NotFound />
   return (

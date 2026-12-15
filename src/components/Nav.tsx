@@ -44,6 +44,15 @@ export function ThemeToggle() {
   )
 }
 
+/** The letters of the logo; the slash is yellow everywhere (`--logo-slash`). */
+export function LogoMark() {
+  return (
+    <>
+      BAGAS<span className="text-[var(--logo-slash)]">/</span>SN
+    </>
+  )
+}
+
 /** Text logo `BAGAS/SN`, the one uppercase element (DESIGN.md v2 4.2). */
 export function Logo({ href = '#top' }: { href?: string }) {
   const { pick } = useT()
@@ -51,7 +60,7 @@ export function Logo({ href = '#top' }: { href?: string }) {
     <a href={href} className="hit min-w-11 text-[16px] leading-[normal] font-extrabold [font-stretch:125%] d:text-[18px]">
       <span className="sr-only">{pick(ui.nav.home)}</span>
       <span aria-hidden="true">
-        BAGAS<span style={{ color: 'var(--logo-slash, var(--accent))' }}>/</span>SN
+        <LogoMark />
       </span>
     </a>
   )

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -28,10 +29,29 @@ function pageRoutesInDev(): Plugin {
   }
 }
 
+/** The preloader and page curtain (src/intro) go inline into every HTML page: they cover the first paint, before React and the stylesheet. */
+function introInline(): Plugin {
+  const read = (file: string) => readFileSync(resolve(import.meta.dirname, file), 'utf8')
+  return {
+    name: 'intro-inline',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        const role = (JSON.parse(read('content/profile.json')) as { role: { en: string } }).role.en
+        const text = role.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        const cover = read('src/intro/intro.html').replace('<!--role-->', () => text)
+        return html
+          .replace('</head>', () => `<style>\n${read('src/intro/intro.css')}</style>\n<script>\n${read('src/intro/intro.js')}</script>\n</head>`)
+          .replace('<body>', () => `<body>\n${cover}`)
+      },
+    },
+  }
+}
+
 // User site (bagasee.github.io), so the base is the domain root.
 export default defineConfig({
   base: '/',
-  plugins: [react(), tailwindcss(), projectContent(), pageRoutesInDev()],
+  plugins: [react(), tailwindcss(), projectContent(), pageRoutesInDev(), introInline()],
   build: {
     rollupOptions: {
       input: {

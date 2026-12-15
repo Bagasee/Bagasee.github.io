@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { whenPageShown } from '../../lib/page-shown'
 
 interface RevealProps {
   children: ReactNode
@@ -33,8 +34,11 @@ export function Reveal({ children, className = '', style, as: Tag = 'div', id, .
       },
       { threshold: 0.1 },
     )
-    io.observe(el)
-    return () => io.disconnect()
+    const cancel = whenPageShown(() => io.observe(el))
+    return () => {
+      cancel()
+      io.disconnect()
+    }
   }, [])
 
   return (
