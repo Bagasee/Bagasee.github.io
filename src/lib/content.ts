@@ -129,6 +129,8 @@ export interface Project {
   title: Localized
   /** Short name for the work list and the breadcrumb, e.g. "Ford & Baic + CRM". Falls back to the title. */
   short_title?: string
+  /** What it is in a few words, shown on the folder cards, e.g. "Online shoe store + admin". */
+  kind?: Localized
   summary: Localized
   role?: Localized
   period?: Localized
@@ -138,6 +140,8 @@ export interface Project {
   stack: string[]
   /** The few tools named on the home page; falls back to the first five of `stack`. */
   stack_main?: string[] | null
+  /** The two screens that stick out of the folder card; falls back to the first gallery image and the cover. */
+  card_images?: string[] | null
   cover?: string
   /** Short page name of the cover for the home preview, e.g. "Home". */
   cover_name?: Localized

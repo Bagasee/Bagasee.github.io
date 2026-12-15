@@ -165,8 +165,11 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 - Info dua kolom: judul + ringkasan; nomor, garis posisi, Peran, Stack (`stack_main` atau lima pertama dari `stack`), Situs, tombol studi kasus dan situs.
 - Ponsel: panah pindah ke baris indikator di bawah bingkai, info menumpuk.
 
-### 7.4 Other projects
-Daftar baris (bukan kartu) di bawah Selected work: nomor · nama · satu kalimat · stack. Hover sama dengan daftar proyek unggulan.
+### 7.4 More projects (2026-12-15, menggantikan daftar baris)
+- Grid folder kaca oranye untuk proyek yang tidak featured dan tidak hidden: 3 kolom, 2 kolom sampai 980px, 1 kolom sampai 640px.
+- Folder: tab di kiri atas, dua screenshot menyembul (`card_images`, atau gambar galeri pertama + cover), bagian depan kaca berisi nomor, status singkat, nama, `kind`, dan panah. Di bawahnya ringkasan maksimal tiga baris + stack.
+- Hover dan fokus: glow oranye, bagian depan miring ke depan, screenshot naik dan melebar, panah berputar. Reduced motion: hanya glow dan warna.
+- Tema terang: kacanya lebih pekat supaya teks putih tetap terbaca.
 
 ### 7.5 Experience
 - Label `02 / Experience`, H2 "Where I've shipped".

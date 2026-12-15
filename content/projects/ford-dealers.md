@@ -22,6 +22,9 @@ title:
   en: "Ford dealer website with a test-drive CRM"
   id: "Website dealer Ford dengan CRM test drive"
 short_title: Ford Tom Dealers
+kind:
+  en: Dealer website + test-drive CRM
+  id: Website dealer + CRM test drive
 summary:
   en: The Ford website for a dealer group, with model pages that change photos by colour, full specification tables, brochures, and a CRM where test-drive bookings and inquiries arrive for the sales team. Built as an internal project and not yet released to the public.
   id: Website Ford untuk sebuah grup dealer, dengan halaman model yang mengganti foto sesuai warna, tabel spesifikasi lengkap, brosur, dan CRM tempat booking test drive dan inquiry masuk untuk tim sales. Dibangun sebagai proyek internal dan belum dirilis publik.
@@ -43,6 +46,14 @@ stack:
   - JavaScript
   - CSS
   - CKEditor
+stack_main:
+  - PHP
+  - MySQL
+  - JavaScript
+  - CKEditor
+card_images:
+  - /uploads/projects/ford-dealers/home-hero.webp
+  - /uploads/projects/ford-dealers/page-model.webp
 cover: /uploads/projects/ford-dealers/product.webp
 cover_caption:
   en: "The Ranger Raptor 2.0 page, with Code Orange picked in the colour choices. Local copy, December 2026."

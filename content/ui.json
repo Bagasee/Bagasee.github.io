@@ -54,7 +54,16 @@
       "next": { "en": "Next screen", "id": "Gambar berikutnya" },
       "listLabel": { "en": "Featured projects", "id": "Proyek unggulan" }
     },
-    "more": { "title": { "en": "Other projects", "id": "Proyek lainnya" } },
+    "more": {
+      "title": { "en": "More", "id": "Proyek" },
+      "titleAccent": { "en": "Projects", "id": "Lainnya" },
+      "note": { "en": "Company internal & client projects · {n} projects", "id": "Internal perusahaan & proyek klien · {n} proyek" },
+      "status": {
+        "demo": { "en": "Live demo", "id": "Demo live" },
+        "internal": { "en": "Internal", "id": "Internal" },
+        "coming-soon": { "en": "Client · demo soon", "id": "Klien · demo segera" }
+      }
+    },
     "experience": {
       "label": { "en": "02 / Experience", "id": "02 / Pengalaman" },
       "title": { "en": "Where I've shipped", "id": "Tempat saya berkarya" },
