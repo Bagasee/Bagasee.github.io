@@ -7,6 +7,10 @@
   initial-value: 0%;
   inherits: false;
 }
+/* A new page has no scrollbar until it has content; without this the centred logo jumps sideways */
+html {
+  overflow-y: scroll;
+}
 #cover {
   --cover-bg: linear-gradient(180deg, #1e0705, #a8260c 55%, #f26a16);
   --cover-ink: #fff;
@@ -21,6 +25,7 @@
   background: var(--cover-bg);
   color: var(--cover-ink);
   touch-action: none;
+  will-change: transform;
 }
 :root.light #cover {
   --cover-bg: linear-gradient(180deg, #fbf3ec, #ffc498 55%, #f26a16);
@@ -154,9 +159,10 @@ html[data-hold] :is(main, .wd, .swap, .hero-zoom, .hero-up-m, .hero-up-d, .hero-
     transform: none;
   }
 }
+/* Not fully 0: the browser then draws the page while it is still covered, not during the lift */
 @keyframes page-in {
   from {
-    opacity: 0;
+    opacity: 0.002;
     transform: translateY(24px);
   }
 }

@@ -53,6 +53,21 @@
     }
     after(cap, go)
   }
+  /** Runs fn once frames arrive evenly again, so the cover never moves while the browser is busy drawing the new page. */
+  function whenSmooth(min, max, fn) {
+    var mine = run
+    var start = performance.now()
+    var last = start
+    var even = 0
+    requestAnimationFrame(function tick() {
+      if (mine !== run) return
+      var now = performance.now()
+      even = now - last < 24 ? even + 1 : 0
+      last = now
+      if ((even >= 5 && now - start >= min) || now - start >= max) fn()
+      else requestAnimationFrame(tick)
+    })
+  }
   function shut() {
     run++
     set('shut')
@@ -61,7 +76,7 @@
   }
   function lift() {
     whenReady(1500, function () {
-      after(120, function () {
+      whenSmooth(120, 700, function () {
         set('lift')
         after(230, show)
         after(550, finish)
@@ -74,9 +89,11 @@
     root.setAttribute('data-hold', '')
     after(1600, function () {
       whenReady(1500, function () {
-        set('open')
-        show()
-        after(1100, finish)
+        whenSmooth(0, 500, function () {
+          set('open')
+          show()
+          after(1100, finish)
+        })
       })
     })
   }

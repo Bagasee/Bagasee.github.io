@@ -248,6 +248,7 @@ Implementasi:
 - Kode di `src/intro/` (CSS, JS, markup), disisipkan langsung ke setiap HTML oleh `vite.config.ts` supaya sudah menutup sejak paint pertama. Huruf logo berupa path SVG, jadi tidak menunggu font.
 - **Preloader**: sekali per sesi (`sessionStorage` kunci `intro`), sekitar 2,7 detik. Halaman dirender di bawahnya, lalu tampil lewat lingkaran yang membesar. Hanya preloader yang memakai `mask`.
 - **Tirai**: tiap halaman adalah dokumen sendiri. Halaman lama menaikkan tirai (0,48 detik), halaman baru dimuat dalam keadaan tertutup, lalu mengangkatnya (0,55 detik). Klik selama tirai berjalan diabaikan.
+- **Kehalusan**: tirai baru terangkat setelah 5 frame berturut-turut lancar (maksimal 0,7 detik). Animasi masuk mulai dari opacity 0.002, bukan 0, supaya halaman sudah digambar selagi tertutup. `html` selalu punya scrollbar supaya logo tidak bergeser saat dokumen berganti.
 - **Back/forward**: naiknya tirai memakai View Transition antar dokumen milik browser. Browser yang belum mendukung hanya menampilkan bagian terangkat.
 - Selama `data-hold` ada di `<html>`, animasi masuk dijeda di frame pertama. Animasi masuk baru yang berbasis waktu harus ditambahkan ke daftar selector `data-hold` di `intro.css`.
 - Reduced motion: tanpa preloader, pindah halaman hanya fade 0,15 detik.
