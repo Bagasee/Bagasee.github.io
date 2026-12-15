@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { profile, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { useJakartaClock } from '../lib/useClock'
@@ -30,6 +30,16 @@ function Whereabouts() {
   )
 }
 
+/** One block of the right column: small mono label, content under it, thin line between blocks. */
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="border-l border-white/20 px-3 pt-3.5 pr-2.5 first:border-l-0 first:pl-0 last:pr-0 d:border-b d:border-l-0 d:border-white/18 d:px-0 d:py-[18px] d:first:pt-0 d:last:border-b-0 d:last:pb-0">
+      <dt className="font-mono text-[10px] leading-[normal] text-white/70 d:text-[11px]">{label}</dt>
+      <dd className="m-0 mt-1.5 text-[11px] leading-[1.4] text-white/85 d:mt-2 d:text-[13px] d:leading-normal">{children}</dd>
+    </div>
+  )
+}
+
 /** Orange in both themes. The portrait is part of the background image. */
 export function Hero() {
   const { lang, pick, real } = useT()
@@ -37,6 +47,7 @@ export function Hero() {
   const role = real(profile.role)
   const line = real(profile.hero.line)
   const disciplines = (real(profile.hero.disciplines) ?? '').split('|').map((s) => s.trim()).filter(Boolean)
+  const { education, experience, stack } = profile.hero
   // The last name always takes its own line
   const cut = profile.name.lastIndexOf(' ')
 
@@ -110,18 +121,28 @@ export function Hero() {
             className="hero-up-m hero-up-d m-0 mt-[26px] grid grid-cols-3 border-t border-white/20 d:mt-5 d:block d:w-60 d:border-t-0"
             style={delay({ m: 0.3, d: 0.45 })}
           >
-            {profile.hero.facts.map((f, i) => (
-              <div
-                key={i}
-                className="border-l border-white/20 px-3 pt-3.5 pr-2.5 first:border-l-0 first:pl-0 last:pr-0 d:border-b d:border-l-0 d:border-white/18 d:px-0 d:py-[18px] d:first:pt-0 d:last:border-b-0 d:last:pb-0"
-              >
-                <dt className="text-2xl leading-none font-extrabold [font-stretch:125%] d:text-4xl d:leading-none">{pick(f.value)}</dt>
-                <dd className="m-0 mt-1.5 text-[11px] leading-[1.4] text-white/85 d:text-[13px] d:leading-normal">
-                  <span className="d:hidden">{pick(f.labelShort)}</span>
-                  <span className="hidden d:inline">{pick(f.label)}</span>
-                </dd>
-              </div>
-            ))}
+            <Fact label={pick(education.label)}>
+              <span className="d:hidden">{pick(education.short)}</span>
+              {education.items.map((e, i) => (
+                <span key={i} className="hidden d:block d:not-last:mb-2.5">
+                  <strong className="block text-[15px] leading-[1.35] font-bold text-white">{pick(e.title)}</strong>
+                  {pick(e.sub)}
+                </span>
+              ))}
+            </Fact>
+            <Fact label={pick(experience.label)}>
+              <span className="mb-1 block text-white d:mb-1.5">
+                <span className="text-[22px] leading-none font-extrabold [font-stretch:125%] d:text-4xl d:leading-none">{pick(experience.value)}</span>{' '}
+                <span className="d:hidden">{pick(experience.unitShort)}</span>
+                <span className="hidden text-[15px] d:inline">{pick(experience.unit)}</span>
+              </span>
+              <span className="d:hidden">{pick(experience.short)}</span>
+              <span className="hidden d:inline">{pick(experience.text)}</span>
+            </Fact>
+            <Fact label={pick(stack.label)}>
+              <span className="d:hidden">{pick(stack.short)}</span>
+              <span className="hidden d:inline">{pick(stack.text)}</span>
+            </Fact>
           </dl>
         </div>
 

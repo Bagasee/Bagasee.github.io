@@ -144,7 +144,7 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 
 ### 7.1 Hero "H6" (2026-12-15, menggantikan hero dengan kartu foto)
 - Latar: `public/uploads/hero/hero-bg-desktop.webp` (cover, center top) dan `hero-bg-mobile.webp` (di bawah 860px, center bottom). Foto menyatu di gambar. Tetap oranye di kedua tema.
-- Desktop, tinggi 900px: kiri status, H1 nama, pill peran, kalimat, tombol; kanan tiga fakta; baris lokasi + jam WIB dan "FULL STACK | FRONTEND"; tulisan raksasa di bawah.
+- Desktop, tinggi 900px: kiri status, H1 nama, pill peran, kalimat, tombol; kanan data diri (pendidikan, pengalaman, stack utama); baris lokasi + jam WIB dan "FULL STACK | FRONTEND"; tulisan raksasa di bawah.
 - Mobile, tinggi minimal 1080px (bertambah di layar lebih lebar agar kepala tidak menabrak fakta): info di atas, foto di bawah.
 - Tulisan raksasa memakai `cqw` agar selebar kontainer: 13.46cqw (PORTFOLIO), 11.9cqw (PORTOFOLIO). Kalau katanya diganti, `WORD_SIZE` di `Hero.tsx` harus ikut diukur ulang.
 - Navbar di puncak hero tanpa panel; setelah scroll hanya panel kaca dan bordernya yang muncul, isi navbar tidak bergeser atau mengecil. Di mobile, bahasa dan tema ada di dalam menu.

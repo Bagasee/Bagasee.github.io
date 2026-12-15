@@ -46,15 +46,36 @@ content:
         fields:
           - { name: line, label: Sentence under the role, component: i18nString }
           - { name: disciplines, label: Disciplines line, component: i18nString, description: 'Separate with a vertical bar, e.g. FULL STACK | FRONTEND.' }
-          - name: facts
-            label: Three facts
-            description: Numbers must be real.
+          - name: education
+            label: Education (right column)
             type: object
-            list: { max: 3 }
             fields:
-              - { name: value, label: Value, component: i18nString, description: 'Short, e.g. 7, 14 or Live.' }
-              - { name: label, label: Text on desktop, component: i18nString }
-              - { name: labelShort, label: Text on phones (2 to 5 words), component: i18nString }
+              - { name: label, label: Small label, component: i18nString }
+              - name: items
+                label: Entries on desktop
+                type: object
+                list: { max: 3 }
+                fields:
+                  - { name: title, label: Title, component: i18nString }
+                  - { name: sub, label: Second line, component: i18nString }
+              - { name: short, label: Text on phones, component: i18nString }
+          - name: experience
+            label: Experience (right column)
+            type: object
+            fields:
+              - { name: label, label: Small label, component: i18nString }
+              - { name: value, label: Large number, component: i18nString, description: 'e.g. 2.5+ in English, 2,5+ in Indonesian.' }
+              - { name: unit, label: Unit on desktop, component: i18nString }
+              - { name: unitShort, label: Unit on phones, component: i18nString }
+              - { name: text, label: Text on desktop, component: i18nString }
+              - { name: short, label: Text on phones, component: i18nString }
+          - name: stack
+            label: Main stack (right column)
+            type: object
+            fields:
+              - { name: label, label: Small label, component: i18nString }
+              - { name: text, label: Text on desktop, component: i18nString }
+              - { name: short, label: Text on phones, component: i18nString }
       - name: photo
         label: Profile photo (kept, not shown in the current design)
         type: image

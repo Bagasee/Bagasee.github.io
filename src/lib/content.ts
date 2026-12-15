@@ -27,13 +27,6 @@ export interface Headline {
   after?: string | null
 }
 
-/** One of the three facts in the hero; phones show the short label. */
-export interface HeroFact {
-  value: Localized
-  label: Localized
-  labelShort: Localized
-}
-
 export interface Profile {
   name: string
   shortName: string
@@ -44,7 +37,10 @@ export interface Profile {
     line: Localized
     /** Separated with "|", e.g. "FULL STACK | FRONTEND". */
     disciplines: Localized
-    facts: HeroFact[]
+    /** Right column on desktop, three columns on phones; phones show the `short` texts. */
+    education: { label: Localized; items: { title: Localized; sub: Localized }[]; short: Localized }
+    experience: { label: Localized; value: Localized; unit: Localized; unitShort: Localized; text: Localized; short: Localized }
+    stack: { label: Localized; text: Localized; short: Localized }
   }
   /** Kept as content; not shown since the photo is part of the hero background. */
   photo: string

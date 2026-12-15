@@ -19,29 +19,45 @@
       "en": "FULL STACK | FRONTEND",
       "id": "FULL STACK | FRONTEND"
     },
-    "facts": [
-      {
-        "value": { "en": "7", "id": "7" },
-        "label": {
-          "en": "travel & hospitality brands I build and maintain",
-          "id": "brand travel & hospitality yang saya bangun dan rawat"
+    "education": {
+      "label": { "en": "Education", "id": "Pendidikan" },
+      "items": [
+        {
+          "title": {
+            "en": "Bachelor of Computer Science, Informatics Engineering",
+            "id": "S.Kom Teknik Informatika"
+          },
+          "sub": { "en": "Universitas Trilogi, 2026", "id": "Universitas Trilogi, 2026" }
         },
-        "labelShort": { "en": "travel brands built", "id": "brand travel dibangun" }
-      },
-      {
-        "value": { "en": "14", "id": "14" },
-        "label": { "en": "languages on a single brand site", "id": "bahasa dalam satu situs brand" },
-        "labelShort": { "en": "languages on one site", "id": "bahasa dalam satu situs" }
-      },
-      {
-        "value": { "en": "Live", "id": "Live" },
-        "label": {
-          "en": "Togean Ticket, a boat ticketing platform I built from scratch, live since Oct 2026",
-          "id": "Togean Ticket, platform tiket kapal yang saya bangun dari nol, sejak Okt 2026"
-        },
-        "labelShort": { "en": "Togean Ticket since Oct 2026", "id": "Togean Ticket sejak Okt 2026" }
+        {
+          "title": { "en": "Software Engineering", "id": "Software Engineering" },
+          "sub": { "en": "CCIT FTUI, Universitas Indonesia", "id": "CCIT FTUI, Universitas Indonesia" }
+        }
+      ],
+      "short": {
+        "en": "S.Kom, Univ. Trilogi · CCIT FTUI",
+        "id": "S.Kom, Univ. Trilogi · CCIT FTUI"
       }
-    ]
+    },
+    "experience": {
+      "label": { "en": "Experience", "id": "Pengalaman" },
+      "value": { "en": "2.5+", "id": "2,5+" },
+      "unit": { "en": "years", "id": "tahun" },
+      "unitShort": { "en": "yrs", "id": "thn" },
+      "text": {
+        "en": "across 3 companies: Canard Money, TOM Dealers Group, Infomedia (Telkom Group)",
+        "id": "di 3 perusahaan: Canard Money, TOM Dealers Group, Infomedia (Telkom Group)"
+      },
+      "short": { "en": "3 companies", "id": "3 perusahaan" }
+    },
+    "stack": {
+      "label": { "en": "Main stack", "id": "Stack utama" },
+      "text": {
+        "en": "Next.js · React · TypeScript · Node.js · PHP · PostgreSQL",
+        "id": "Next.js · React · TypeScript · Node.js · PHP · PostgreSQL"
+      },
+      "short": { "en": "Next.js, React, TypeScript, PHP", "id": "Next.js, React, TypeScript, PHP" }
+    }
   },
   "photo": "/uploads/bagas-profile.webp",
   "headline": {
