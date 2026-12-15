@@ -117,12 +117,15 @@ export function Nav({ current = null }: { current?: Section | null }) {
 
   return (
     <header
-      className={`container-x z-30 ${onHome ? 'fixed inset-x-0' : 'sticky mt-4'} ${zone === 'page' ? '' : 'studio'} ${atTop ? 'top-[17px] d:top-[29px]' : 'top-4'} transition-[top] duration-300`}
+      className={`container-x z-30 top-[11px] d:top-[23px] ${onHome ? 'fixed inset-x-0' : 'sticky mt-[11px] d:mt-[23px]'} ${zone === 'page' ? '' : 'studio'}`}
     >
       <a href="#main" className="sr-only-focusable absolute top-2 left-4 z-50 rounded-lg bg-on px-4 py-3 text-sm font-semibold text-bg">
         {pick(ui.meta.skip)}
       </a>
-      <div className={`nav-bar relative flex items-center justify-between gap-3 rounded-full ${atTop ? '-mx-px' : 'glass py-1.5 pr-1.5 pl-4 d:pl-5'}`}>
+      {/* The panel reaches past the container, so the logo and the CV button stay on the page grid.
+          At the top of the hero only the panel is hidden; nothing inside moves or resizes. */}
+      <div className="relative -mx-2.5 flex items-center justify-between gap-3 px-2.5 py-[7px] d:-mx-4 d:px-4">
+        <span aria-hidden="true" className={`glass absolute inset-0 -z-10 rounded-full transition-opacity duration-300 ${atTop ? 'opacity-0' : ''}`} />
         <Logo href={onHome ? '#top' : '/'} />
 
         <nav aria-label={pick(ui.nav.label)} className="hidden items-center gap-[34px] text-[14px] leading-[normal] font-medium d:flex">
@@ -145,7 +148,7 @@ export function Nav({ current = null }: { current?: Section | null }) {
             <a
               href={cv}
               aria-label={pick(ui.nav.cvLabel)}
-              className={`nav-round hero-pill bg-on text-[12px] leading-[normal] font-extrabold text-bg ${atTop ? 'd:size-[52px] d:text-[13px]' : ''}`}
+              className="nav-round hero-pill bg-on text-[12px] leading-[normal] font-extrabold text-bg d:size-[52px] d:text-[13px]"
             >
               {pick(ui.nav.cv)}
             </a>

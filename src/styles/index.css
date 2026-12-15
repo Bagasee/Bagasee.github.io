@@ -324,14 +324,7 @@
     transform: translateY(1px);
   }
 
-  /* Navbar. Over the top of the hero it has no panel and sits where the hero design puts it;
-     after the first scroll it becomes the floating glass bar. */
-  .nav-bar {
-    border: 1px solid transparent;
-    transition:
-      padding 300ms cubic-bezier(0.16, 1, 0.3, 1),
-      background-color 300ms;
-  }
+  /* Round navbar buttons: CV and the phone menu */
   .nav-round {
     display: inline-flex;
     flex-shrink: 0;

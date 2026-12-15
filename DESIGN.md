@@ -147,7 +147,7 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 - Desktop, tinggi 900px: kiri status, H1 nama, pill peran, kalimat, tombol; kanan tiga fakta; baris lokasi + jam WIB dan "FULL STACK | FRONTEND"; tulisan raksasa di bawah.
 - Mobile, tinggi minimal 1080px (bertambah di layar lebih lebar agar kepala tidak menabrak fakta): info di atas, foto di bawah.
 - Tulisan raksasa memakai `cqw` agar selebar kontainer: 13.46cqw (PORTFOLIO), 11.9cqw (PORTOFOLIO). Kalau katanya diganti, `WORD_SIZE` di `Hero.tsx` harus ikut diukur ulang.
-- Navbar di puncak hero tanpa panel; setelah scroll menjadi bilah kaca. Di mobile, bahasa dan tema ada di dalam menu.
+- Navbar di puncak hero tanpa panel; setelah scroll hanya panel kaca dan bordernya yang muncul, isi navbar tidak bergeser atau mengecil. Di mobile, bahasa dan tema ada di dalam menu.
 
 ### 7.2 Stack rail (menggantikan strip metrik, 2026-12-08)
 - Panel kaca radius 22px, padding vertikal 22px, langsung di bawah hero. Header: "Stack" (Archivo 125%, 800, 20px) + keterangan mono `14 tools I ship with` / `14 tools yang saya pakai`; angkanya dihitung dari jumlah item. Tanpa tombol.
