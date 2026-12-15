@@ -1,4 +1,4 @@
-import { education, pad2, skills, ui } from '../lib/content'
+import { education, experience, pad2, skills, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { BrandLogo } from './ui/BrandLogo'
 import { Reveal } from './ui/Reveal'
@@ -8,13 +8,15 @@ import { TwoTone } from './ui/TwoTone'
 /** "A, B (C, D)" becomes ["A", "B (C, D)"]: commas inside brackets do not split. */
 const splitItems = (text: string) => text.split(/,\s*(?![^(]*\))/).map((s) => s.trim()).filter(Boolean)
 
-/** Logo of the Stack rail tool named in an item ("PHP Native" finds PHP, "HTML" finds HTML5); the longest name wins. */
-function railLogo(item: string) {
+/** Every tool that has a logo in the CMS: the Stack rail first, then the stacks of the positions. */
+const logos = [...(skills.rail ?? []), ...experience.flatMap((job) => job.stack ?? [])]
+  .filter((t) => t.label?.trim() && (t.icon || t.image))
+  .sort((a, b) => b.label.length - a.label.length)
+
+/** Logo of the tool named in an item ("PHP Native" finds PHP, "HTML" finds HTML5); the longest name wins. */
+function logoFor(item: string) {
   const words = ` ${item.replace(/\(.*?\)/g, '').trim().toLowerCase()} `
-  return [...(skills.rail ?? [])]
-    .filter((r) => r.icon || r.image)
-    .sort((a, b) => b.label.length - a.label.length)
-    .find((r) => words.includes(` ${r.label.toLowerCase().replace(/\d+$/, '')} `))
+  return logos.find((r) => words.includes(` ${r.label.toLowerCase().replace(/\d+$/, '')} `))
 }
 
 /** Skill groups as folders, then education rows and one paragraph beyond code. */
@@ -37,7 +39,7 @@ export function ToolkitBody() {
                 <h3 className="t-h3 mt-2 mb-0 text-strong">{pick(g.title)}</h3>
                 <ul className="m-0 mt-5 flex list-none flex-wrap gap-2 p-0">
                   {splitItems(pick(g.items)).map((item) => {
-                    const logo = railLogo(item)
+                    const logo = logoFor(item)
                     return (
                       <li key={item} className="exp-tag">
                         {logo && <BrandLogo icon={logo.icon} image={logo.image} size={14} className="exp-tag-logo" />}

@@ -1,8 +1,8 @@
 {
   "groups": [
-    { "title": { "en": "Frontend", "id": "Frontend" }, "items": { "en": "HTML, CSS, JavaScript, TypeScript", "id": "HTML, CSS, JavaScript, TypeScript" } },
-    { "title": { "en": "Backend", "id": "Backend" }, "items": { "en": "PHP Native, Java (JSP/Servlet, Hibernate, JSF), RESTful API integration", "id": "PHP Native, Java (JSP/Servlet, Hibernate, JSF), RESTful API integration" } },
-    { "title": { "en": "Database", "id": "Database" }, "items": { "en": "MySQL, TiDB, migration and integration", "id": "MySQL, TiDB, migrasi dan integrasi" } },
+    { "title": { "en": "Frontend", "id": "Frontend" }, "items": { "en": "Next.js, React, TypeScript, JavaScript, Tailwind CSS, HTML, CSS, next-intl, Chart.js", "id": "Next.js, React, TypeScript, JavaScript, Tailwind CSS, HTML, CSS, next-intl, Chart.js" } },
+    { "title": { "en": "Backend", "id": "Backend" }, "items": { "en": "Node.js, Prisma, PHP Native, Java (JSP/Servlet, Hibernate, JSF), RESTful API integration, Xendit, Nodemailer", "id": "Node.js, Prisma, PHP Native, Java (JSP/Servlet, Hibernate, JSF), RESTful API integration, Xendit, Nodemailer" } },
+    { "title": { "en": "Database", "id": "Database" }, "items": { "en": "PostgreSQL, MySQL, TiDB, migration and integration", "id": "PostgreSQL, MySQL, TiDB, migrasi dan integrasi" } },
     { "title": { "en": "Infrastructure", "id": "Infrastruktur" }, "items": { "en": "Linux administration, VM setup, VoIP / IP PBX (Issabel, Asterisk)", "id": "Administrasi Linux, setup VM, VoIP / IP PBX (Issabel, Asterisk)" } },
     { "title": { "en": "Mobile & CMS", "id": "Mobile & CMS" }, "items": { "en": "Android Studio (Java), WordPress", "id": "Android Studio (Java), WordPress" } },
     { "title": { "en": "Design", "id": "Design" }, "items": { "en": "Figma, UI/UX, wireframing", "id": "Figma, UI/UX, wireframing" } }

@@ -181,7 +181,7 @@ Bagian ini mengganti detail 7.5 dan 7.6 yang berbeda; berlaku juga untuk section
 - Experience: timeline selebar kontainer, kartu radius 22px. Header posisi yang terbuka memakai `.studio-deep` (oranye gelap, teks putih) dengan tombol bulat putih. Isi dua kolom di desktop: pencapaian di kiri; stack, proyek, dan tombol pil di kanan.
 - Membuka atau menutup posisi: header yang diklik tetap di tempatnya di layar (`useHoldInView`), dan tidak pernah di balik navbar. Scroll manual langsung menghentikannya.
 - Detail pengalaman: fakta satu baris, judul `--strong`, dan panel posisi berikutnya sama dengan studi kasus (`NextCard`).
-- Toolkit: setiap kategori berbentuk folder oranye tanpa efek hover karena bukan tautan. Isinya chip yang dipisah dari teks CMS pada tanda koma; logo diambil dari item Stack rail dengan nama yang sama.
+- Toolkit: setiap kategori berbentuk folder oranye tanpa efek hover karena bukan tautan. Isinya chip yang dipisah dari teks CMS pada tanda koma; logo diambil dari item Stack rail atau stack posisi kerja dengan nama yang sama.
 - Pendidikan di panel kaca, "Beyond code" di panel `.studio-deep`.
 
 ### 7.4d Kontak (2026-12-15)
