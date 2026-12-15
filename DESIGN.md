@@ -175,6 +175,14 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 - /work: judul dua warna, lalu semua proyek sebagai folder yang sama (`ProjectFolder`, varian `compact`), maksimal empat per baris (3 di bawah 1100px, 2 di bawah 860px, 1 sampai 640px). Proyek yang punya situs live berlabel "Live".
 - Studi kasus: cover dalam panel studio + bingkai browser seperti di beranda, tombol pil (`PillLink`), judul `--strong`, dan panel studi kasus berikutnya bergradasi studio dengan panah bulat putih.
 
+### 7.4c Halaman pengalaman dan toolkit (2026-12-15)
+Bagian ini mengganti detail 7.5 dan 7.6 yang berbeda; berlaku juga untuk section yang sama di beranda.
+- Judul dua warna (`TwoTone`, teks `title` + `titleAccent`).
+- Experience: timeline selebar kontainer, kartu radius 22px. Header posisi yang terbuka memakai `.studio-deep` (oranye gelap, teks putih) dengan tombol bulat putih. Isi dua kolom di desktop: pencapaian di kiri; stack, proyek, dan tombol pil di kanan.
+- Detail pengalaman: fakta satu baris, judul `--strong`, dan panel posisi berikutnya sama dengan studi kasus (`NextCard`).
+- Toolkit: setiap kategori berbentuk folder oranye tanpa efek hover karena bukan tautan. Isinya chip yang dipisah dari teks CMS pada tanda koma; logo diambil dari item Stack rail dengan nama yang sama.
+- Pendidikan di panel kaca, "Beyond code" di panel `.studio-deep`.
+
 ### 7.5 Experience
 - Label `02 / Experience`, H2 "Where I've shipped".
 - **Timeline accordion**: garis vertikal 2px (`--line`) dengan garis amber bergradasi di atasnya yang **terisi mengikuti scroll** (ikut menyesuaikan saat kartu dibuka atau ditutup). Titik 16px per posisi, sejajar baris jabatan: posisi terbaru terisi amber, lainnya berbingkai amber.

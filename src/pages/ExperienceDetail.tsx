@@ -1,6 +1,7 @@
 import { type ReactNode, useId } from 'react'
 import { ProjectChips, StackChips } from '../components/Experience'
 import { Gallery } from '../components/ui/Gallery'
+import { NextCard } from '../components/ui/NextCard'
 import { Reveal } from '../components/ui/Reveal'
 import { type Experience as Job, experience, experienceSlug, isPlaceholder, pad2, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
@@ -128,7 +129,7 @@ export function ExperienceDetail({ job }: { job: Job }) {
       <p className="wd sec-label mt-7 mb-0" style={at(0.05)}>
         {fmt(text.position, { n: pad2(index + 1) })}
       </p>
-      <h1 className="wd t-case mt-3.5 mb-0 max-w-[980px]" style={at(0.1)}>
+      <h1 className="wd t-case mt-3.5 mb-0 max-w-[980px] text-strong" style={at(0.1)}>
         {job.role}
       </h1>
       {real(job.summary) && (
@@ -139,8 +140,8 @@ export function ExperienceDetail({ job }: { job: Job }) {
 
       <dl
         aria-label={pick(text.info.label)}
-        className="glass wd m-0 mt-10 grid grid-cols-1 rounded-[20px] p-1.5 sm:grid-cols-3"
-        style={at(0.3)}
+        className="glass wd m-0 mt-10 grid grid-cols-1 rounded-[20px] p-1.5 sm:grid-cols-2 d:[grid-template-columns:repeat(var(--n),minmax(0,1fr))]"
+        style={{ ...at(0.3), ['--n' as string]: facts.length }}
       >
         {facts.map((f) => (
           <div key={f.label} className="info-cell px-[18px] py-4">
@@ -172,7 +173,7 @@ export function ExperienceDetail({ job }: { job: Job }) {
                 <p className="sec-label m-0">
                   {pad2(i + 1)} / {pick(text.sections[s.key].label)}
                 </p>
-                <h2 className="t-h2-case mt-3 mb-6">{pick(text.sections[s.key].title)}</h2>
+                <h2 className="t-h2-case mt-3 mb-6 text-strong">{pick(text.sections[s.key].title)}</h2>
                 {s.body}
               </Reveal>
             ))}
@@ -181,18 +182,7 @@ export function ExperienceDetail({ job }: { job: Job }) {
       )}
 
       {next && next !== job && (
-        <Reveal as="div" className="mt-28 d:mt-[140px]">
-          <a href={`/experience/${experienceSlug(next)}`} className="glass lift flex items-center justify-between gap-6 rounded-3xl px-7 py-8 d:px-9">
-            <span>
-              <span className="t-meta block text-text-3">{pick(text.next)}</span>
-              <span className="t-h2-case mt-2 block">{next.role}</span>
-              <span className="t-meta mt-2 block text-text-2">{next.company}</span>
-            </span>
-            <span aria-hidden="true" className="text-[28px] font-bold text-accent">
-              →
-            </span>
-          </a>
-        </Reveal>
+        <NextCard href={`/experience/${experienceSlug(next)}`} label={pick(text.next)} title={next.role} note={next.company} />
       )}
     </main>
   )

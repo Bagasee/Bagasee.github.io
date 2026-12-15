@@ -2,6 +2,7 @@ import { Contact } from '../components/Contact'
 import { ExperienceTimeline } from '../components/Experience'
 import { ToolkitBody } from '../components/Toolkit'
 import { PageHeader } from '../components/ui/PageHeader'
+import { TwoTone } from '../components/ui/TwoTone'
 import { ui } from '../lib/content'
 import { useT } from '../lib/i18n'
 
@@ -10,7 +11,7 @@ export function ExperiencePage() {
   const { pick } = useT()
   return (
     <main id="main" className="container-x">
-      <PageHeader label={pick(ui.pages.experience.label)} title={pick(ui.sections.experience.title)} intro={pick(ui.pages.experience.intro)} />
+      <PageHeader label={pick(ui.pages.experience.label)} title={<TwoTone title={ui.sections.experience.title} accent={ui.sections.experience.titleAccent} />} intro={pick(ui.pages.experience.intro)} />
       <ExperienceTimeline />
     </main>
   )
@@ -21,7 +22,7 @@ export function ToolkitPage() {
   const { pick } = useT()
   return (
     <main id="main" className="container-x">
-      <PageHeader label={pick(ui.pages.toolkit.label)} title={pick(ui.sections.toolkit.title)} intro={pick(ui.pages.toolkit.intro)} />
+      <PageHeader label={pick(ui.pages.toolkit.label)} title={<TwoTone title={ui.sections.toolkit.title} accent={ui.sections.toolkit.titleAccent} />} intro={pick(ui.pages.toolkit.intro)} />
       <ToolkitBody />
     </main>
   )

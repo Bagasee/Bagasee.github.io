@@ -3,7 +3,7 @@ import { caseStudies, hostOf, isPlaceholder, pad2, type Project, statusChip, ui,
 import { useT } from '../lib/i18n'
 import { Reveal } from '../components/ui/Reveal'
 import { BrowserBar } from '../components/ui/BrowserBar'
-import { ArrowIcon } from '../components/ui/Icons'
+import { NextCard } from '../components/ui/NextCard'
 import { PillLink } from '../components/ui/PillLink'
 import { Gallery } from '../components/ui/Gallery'
 import { StatusChip } from '../components/ui/StatusChip'
@@ -350,17 +350,7 @@ export function CaseStudy({ project }: { project: Project }) {
       )}
 
       {next && next.slug !== project.slug && (
-        <Reveal as="div" className="mt-28 d:mt-[140px]">
-          <a href={`/work/${next.slug}`} className="studio contact-panel next-case flex items-center justify-between gap-6 rounded-[32px] px-6 py-8 d:px-10 d:py-10">
-            <span>
-              <span className="t-meta block text-text-2">{pick(ui.work.nextCase)}</span>
-              <span className="t-h2-case mt-2 block">{next.short_title || pick(next.title)}</span>
-            </span>
-            <span aria-hidden="true" className="folder-arrow">
-              <ArrowIcon size={18} />
-            </span>
-          </a>
-        </Reveal>
+        <NextCard href={`/work/${next.slug}`} label={pick(ui.work.nextCase)} title={next.short_title || pick(next.title)} />
       )}
     </main>
   )

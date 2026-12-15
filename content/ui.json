@@ -67,14 +67,16 @@
     },
     "experience": {
       "label": { "en": "02 / Experience", "id": "02 / Pengalaman" },
-      "title": { "en": "Where I've shipped", "id": "Tempat saya berkarya" },
+      "title": { "en": "Where I've", "id": "Tempat saya" },
+      "titleAccent": { "en": "shipped", "id": "berkarya" },
       "projects": { "en": "Projects", "id": "Proyek" },
       "stack": { "en": "Tools used", "id": "Alat yang dipakai" },
       "caseStudy": { "en": "case study", "id": "studi kasus" }
     },
     "toolkit": {
       "label": { "en": "03 / Toolkit", "id": "03 / Toolkit" },
-      "title": { "en": "What I work with", "id": "Yang saya pakai" },
+      "title": { "en": "What I", "id": "Yang saya" },
+      "titleAccent": { "en": "work with", "id": "pakai" },
       "beyond": { "en": "Beyond code", "id": "Di luar kode" }
     },
     "education": { "title": { "en": "Education & certifications", "id": "Pendidikan & sertifikasi" } },
