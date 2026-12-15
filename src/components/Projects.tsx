@@ -1,9 +1,11 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { featuredProjects, hostOf, isPlaceholder, pad2, type Project, ui, usableUrl } from '../lib/content'
 import { useT } from '../lib/i18n'
+import { preloadImage } from '../lib/preload-image'
 import { OtherProjects } from './OtherProjects'
 import { ProjectFallback } from './ProjectMedia'
 import { BrowserBar } from './ui/BrowserBar'
+import { Crossfade } from './ui/Crossfade'
 import { ArrowIcon } from './ui/Icons'
 import { PillLink } from './ui/PillLink'
 import { Reveal } from './ui/Reveal'
@@ -14,6 +16,12 @@ const nameOf = (p: Project, pick: ReturnType<typeof useT>['pick']) => p.short_ti
 function shotsOf(p: Project) {
   const all = [{ image: p.cover ?? '', name: p.cover_name, caption: p.cover_caption }, ...(p.gallery ?? [])]
   return all.filter((s, i) => !isPlaceholder(s.image) && all.findIndex((o) => o.image === s.image) === i)
+}
+
+/** The screens on stage when a project opens: its cover and the two beside it. */
+function preloadProject(p: Project) {
+  const shots = shotsOf(p)
+  new Set([shots[0], shots[1], shots[shots.length - 1]]).forEach((s) => s && void preloadImage(s.image))
 }
 
 /** One glass bar of project names. Arrow keys, Home and End move between them; phones swipe it sideways. */
@@ -55,6 +63,8 @@ function Tabs({ active, onSelect }: { active: number; onSelect: (i: number) => v
             aria-controls="work-panel"
             tabIndex={active === i ? 0 : -1}
             onClick={() => select(i)}
+            onPointerEnter={() => preloadProject(p)}
+            onFocus={() => preloadProject(p)}
             className="work-tab d:min-h-[38px]"
           >
             {nameOf(p, pick)}
@@ -68,18 +78,43 @@ function Tabs({ active, onSelect }: { active: number; onSelect: (i: number) => v
 /** Studio panel with a browser frame. The arrows and dots step through this project's own screens. */
 function Stage({ project }: { project: Project }) {
   const { pick, real, fmt } = useT()
-  const [at, setAt] = useState(0)
+  // Remembered together with the project: another project starts again at its first screen
+  const [view, setView] = useState({ slug: project.slug, at: 0 })
+  const at = view.slug === project.slug ? view.at : 0
+  const setAt = (next: number) => setView({ slug: project.slug, at: next })
+  const stage = useRef<HTMLDivElement>(null)
   const shots = shotsOf(project)
   const n = shots.length
   const many = n > 1
   const address = hostOf(usableUrl(project.links?.live)) ?? real(project.context)
   const label = (i: number) => real(shots[i]?.name) ?? fmt(ui.work.imageCount, { n: i + 1, total: n })
-  const step = (d: number) => setAt((c) => (c + d + n) % n)
-  // The neighbours are in the page too, so the next screen is ready when it is asked for
-  const near = (i: number) => i === at || i === (at + 1) % n || i === (at - 1 + n) % n
+  const step = (d: number) => setAt((at + d + n) % n)
+  const prev = shots[(at - 1 + n) % n]?.image
+  const next = shots[(at + 1) % n]?.image
+
+  const i = featuredProjects.indexOf(project)
+  const coverBefore = featuredProjects[i - 1]?.cover
+  const coverAfter = featuredProjects[i + 1]?.cover
+
+  // The screens beside this one and the covers of the projects beside it are ready before they are asked for
+  useEffect(() => {
+    const el = stage.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return
+        io.disconnect()
+        for (const src of [prev, next, coverBefore, coverAfter]) if (src && !isPlaceholder(src)) void preloadImage(src)
+      },
+      { rootMargin: '200px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [prev, next, coverBefore, coverAfter])
 
   return (
     <div
+      ref={stage}
       role="group"
       aria-label={fmt(ui.sections.work.screens, { title: nameOf(project, pick) })}
       className="work-stage studio mt-6 px-4 pt-7 pb-4 d:mt-3.5 d:px-0 d:pt-6 d:pb-3"
@@ -87,31 +122,20 @@ function Stage({ project }: { project: Project }) {
       {/* The previous and next screens, blurred behind the frame, fill the sides on desktop */}
       {many &&
         ([
-          ['prev', shots[(at - 1 + n) % n]],
-          ['next', shots[(at + 1) % n]],
-        ] as const).map(([side, s]) => (
-          <img key={`${side}-${s.image}`} src={s.image} alt="" aria-hidden="true" width={1600} height={900} loading="lazy" decoding="async" className={`work-side work-side-${side}`} />
+          ['prev', prev],
+          ['next', next],
+        ] as const).map(([side, src]) => (
+          <div key={side} aria-hidden="true" className={`work-side work-side-${side}`}>
+            <Crossfade src={src ?? ''} alt="" />
+          </div>
         ))}
       <div className="work-browser">
         <BrowserBar address={address} />
         <div className="relative aspect-video">
-          {n === 0 && <ProjectFallback project={project} />}
-          {shots.map(
-            (s, i) =>
-              near(i) && (
-                <img
-                  key={s.image}
-                  src={s.image}
-                  alt={i === at ? (real(s.caption) ?? fmt(ui.labels.screenshot, { title: pick(project.title) })) : ''}
-                  aria-hidden={i !== at || undefined}
-                  width={1600}
-                  height={900}
-                  loading="lazy"
-                  decoding="async"
-                  data-on={i === at}
-                  className="work-shot"
-                />
-              ),
+          {shots[at] ? (
+            <Crossfade src={shots[at].image} alt={real(shots[at].caption) ?? fmt(ui.labels.screenshot, { title: pick(project.title) })} />
+          ) : (
+            <ProjectFallback project={project} />
           )}
         </div>
       </div>
@@ -220,8 +244,8 @@ export function Projects() {
           <>
             {featuredProjects.length > 1 && <Tabs active={active} onSelect={setActive} />}
             <div id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${project.slug}`}>
-              {/* keyed by project: a new project starts again at its first screen */}
-              <Stage key={project.slug} project={project} />
+              {/* not keyed: the frame stays and only its picture fades to the next project */}
+              <Stage project={project} />
               <Info key={`${project.slug}-info`} project={project} index={active} />
             </div>
           </>
