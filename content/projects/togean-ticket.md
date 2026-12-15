@@ -39,7 +39,16 @@ stack:
   - Docker
   - Playwright
   - Vitest
+stack_main:
+  - Next.js
+  - TypeScript
+  - Prisma
+  - PostgreSQL
+  - Xendit
 cover: /uploads/projects/togean-ticket/home.webp
+cover_name:
+  en: Home
+  id: Beranda
 cover_caption:
   en: "Home page with the route search, live site in December 2026."
   id: "Beranda dengan pencarian rute, situs live per Desember 2026."
@@ -146,10 +155,16 @@ improvements:
   id: Memisahkan API, CMS staf, dan situs publik menjadi tiga aplikasi sejak hari pertama. Versi awalnya menggabungkan API dan CMS, lalu baru dipisah belakangan.
 gallery:
   - image: /uploads/projects/togean-ticket/route.webp
+    name:
+      en: Route
+      id: Rute
     caption:
       en: A route page with its operator, weekly schedule, duration and classes
       id: Halaman rute dengan operator, jadwal mingguan, durasi, dan kelas
   - image: /uploads/projects/togean-ticket/search.webp
+    name:
+      en: Search
+      id: Pencarian
     caption:
       en: Search by route and date; no departures were scheduled when this was taken
       id: Pencarian per rute dan tanggal; saat diambil belum ada keberangkatan terjadwal

@@ -38,6 +38,9 @@ stack:
   - Biome
   - Cloudflare Pages
 cover: /uploads/projects/visit-banggai/home.webp
+cover_name:
+  en: Home
+  id: Beranda
 cover_caption:
   en: "The home page of visitbanggai.com, with the Banggai hero and the facts strip under it."
   id: "Halaman utama visitbanggai.com, dengan hero Banggai dan strip fakta di bawahnya."
@@ -115,6 +118,9 @@ improvements:
   id: ""
 gallery:
   - image: /uploads/projects/visit-banggai/home-places.webp
+    name:
+      en: Places
+      id: Tempat
     group:
       en: "Home page"
       id: "Beranda"
@@ -122,6 +128,9 @@ gallery:
       en: "Destinations on the home page as polaroid cards, above the Things to do section."
       id: "Destinasi di halaman utama sebagai kartu polaroid, di atas bagian Things to do."
   - image: /uploads/projects/visit-banggai/itineraries.webp
+    name:
+      en: Itineraries
+      id: Itinerary
     group:
       en: "Other pages"
       id: "Halaman lain"
@@ -129,6 +138,9 @@ gallery:
       en: "The Itineraries category, with the islands in this guide in the sidebar."
       id: "Kategori Itineraries, dengan daftar pulau di panduan ini pada sidebar."
   - image: /uploads/projects/visit-banggai/itineraries-compared.webp
+    name:
+      en: Comparison
+      id: Perbandingan
     group:
       en: "Other pages"
       id: "Halaman lain"
@@ -136,6 +148,9 @@ gallery:
       en: "Itineraries compared in a table, then each one day by day, with the getting there steps beside them."
       id: "Perbandingan itinerary dalam tabel, lalu masing-masing per hari, dengan langkah perjalanan di sampingnya."
   - image: /uploads/projects/visit-banggai/where-to-stay.webp
+    name:
+      en: Where to stay
+      id: Penginapan
     group:
       en: "Other pages"
       id: "Halaman lain"

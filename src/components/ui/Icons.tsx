@@ -1,7 +1,7 @@
 import type { SVGProps } from 'react'
 
 /*
- * The only icons on the page (DESIGN.md 8.8): theme toggle, menu, hero arrow, GitHub, LinkedIn.
+ * The only icons on the page (DESIGN.md 8.8): theme toggle, menu, arrows, GitHub, LinkedIn.
  * Inline SVG, one consistent 1.75px stroke, always decorative (aria-hidden);
  * the control around each icon carries the accessible name.
  */
@@ -48,6 +48,15 @@ export function ArrowIcon(props: IconProps) {
   return (
     <Base strokeWidth={2.4} {...props}>
       <path d="M5 12h14M13 6l6 6-6 6" />
+    </Base>
+  )
+}
+
+/** For links that leave the site */
+export function ArrowOutIcon(props: IconProps) {
+  return (
+    <Base strokeWidth={2.2} {...props}>
+      <path d="M7 17 17 7M8 7h9v9" />
     </Base>
   )
 }

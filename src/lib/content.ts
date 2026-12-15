@@ -136,7 +136,11 @@ export interface Project {
   /** Company, client, course or personal */
   context?: Localized
   stack: string[]
+  /** The few tools named on the home page; falls back to the first five of `stack`. */
+  stack_main?: string[] | null
   cover?: string
+  /** Short page name of the cover for the home preview, e.g. "Home". */
+  cover_name?: Localized
   cover_caption?: Localized
   featured: boolean
   /** true keeps the project in content but off the site (home, /work, case study page). */
@@ -163,8 +167,9 @@ export interface Project {
   challenges?: { challenge: Localized; solution: Localized }[]
   results?: { value?: string; text: Localized }[]
   improvements?: Localized
-  /** group: optional heading the image is filed under, e.g. "Home page"; images with the same group sit together. */
-  gallery?: { image: string; caption?: Localized; group?: Localized }[]
+  /** name: short page name for the home preview, e.g. "Search".
+   *  group: optional heading the image is filed under, e.g. "Home page"; images with the same group sit together. */
+  gallery?: { image: string; name?: Localized; caption?: Localized; group?: Localized }[]
 }
 
 export interface SkillGroup {

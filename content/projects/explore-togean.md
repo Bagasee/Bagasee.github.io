@@ -44,6 +44,9 @@ stack:
   - Nodemailer
   - Cloudflare Pages
 cover: /uploads/projects/explore-togean/home.webp
+cover_name:
+  en: Home
+  id: Beranda
 cover_caption:
   en: "The home page of exploretogean.com in December 2026. The live site runs an older design restored by the company, not my version."
   id: "Halaman utama exploretogean.com pada Desember 2026. Situs live memakai desain lama yang dikembalikan oleh perusahaan, bukan versi saya."
@@ -139,6 +142,9 @@ improvements:
   id: ""
 gallery:
   - image: /uploads/projects/explore-togean/home-cruises.webp
+    name:
+      en: Cruises
+      id: Cruise
     group:
       en: "Home page"
       id: "Beranda"
@@ -146,6 +152,9 @@ gallery:
       en: "Cruises on the home page, with the Togean Ticket banner beside them."
       id: "Cruise di halaman utama, dengan banner Togean Ticket di sampingnya."
   - image: /uploads/projects/explore-togean/where-to-stay.webp
+    name:
+      en: Where to stay
+      id: Penginapan
     group:
       en: "Other pages"
       id: "Halaman lain"
@@ -153,6 +162,9 @@ gallery:
       en: "Where to Stay, the bungalows ranked and compared."
       id: "Where to Stay, bungalow yang diperingkat dan dibandingkan."
   - image: /uploads/projects/explore-togean/getting-there.webp
+    name:
+      en: Getting there
+      id: Cara ke sana
     group:
       en: "Other pages"
       id: "Halaman lain"

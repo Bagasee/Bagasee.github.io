@@ -157,13 +157,12 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 - Data: `content/skills.json` → `rail` (`icon`, `label`, `color`, `row`), bisa diedit di Pages CMS. Slug → path SVG di `src/lib/icons.ts`; slug yang tidak dikenal tampil sebagai `{ }`.
 - Metrik lama (3, 2→1, 22.3K) tetap disimpan di `profile.json` tetapi tidak ditampilkan (keputusan pemilik: v2 tidak punya section About).
 
-### 7.3 Selected work (interaktif)
-- Header: label `01 / Selected work`, H2 "Systems in real use", petunjuk kecil "Select a project to preview".
-- Grid 5:7. Kiri: daftar proyek unggulan (nomor, judul, stack mono). Item aktif: nomor dan judul terang, garis amber 28px di kanan. Hover: latar tipis + bergeser 12px ke kanan.
-- Kanan (sticky 110px dari atas): bingkai kaca berisi bilah domain (titik amber + domain dalam mono) dan **screenshot asli**; di bawahnya judul, deskripsi, dan peran (amber).
-- Pergantian proyek: preview melakukan crossfade 300ms (opacity + translateY 8px).
-- Mobile: daftar menjadi kartu bertumpuk, masing-masing dengan screenshot sendiri (tanpa sticky).
-- Selama screenshot belum ada: area preview diisi gradasi gelap dengan cahaya amber di sudut dan teks `Screenshot: <nama proyek>` dalam mono. Tidak boleh ada blok skeleton palsu.
+### 7.3 Selected projects (2026-12-15, menggantikan daftar + preview sticky)
+- Judul dua warna ("Selected" `--strong`, "Projects" aksen), 64px, tanpa label nomor. Kanan: link ke /work.
+- Tab proyek dalam satu bar kaca radius 16px; di ponsel digeser ke samping. Keyboard: panah kiri/kanan, Home, End.
+- Panel studio radius 32px berisi bingkai browser 16:9 yang melayang pelan (loop kedua yang disetujui pemilik selain Stack rail; diam pada reduced motion). Panah dan titik mengganti screenshot proyek itu: cover lalu galeri. Nama halaman dari `cover_name` dan `gallery[].name`.
+- Info dua kolom: judul + ringkasan; nomor, garis posisi, Peran, Stack (`stack_main` atau lima pertama dari `stack`), Situs, tombol studi kasus dan situs.
+- Ponsel: panah pindah ke baris indikator di bawah bingkai, info menumpuk.
 
 ### 7.4 Other projects
 Daftar baris (bukan kartu) di bawah Selected work: nomor · nama · satu kalimat · stack. Hover sama dengan daftar proyek unggulan.

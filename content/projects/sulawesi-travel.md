@@ -41,6 +41,9 @@ stack:
   - Google Analytics 4
   - Cloudflare Pages
 cover: /uploads/projects/sulawesi-travel/home.webp
+cover_name:
+  en: Home
+  id: Beranda
 cover_caption:
   en: "The home page with its search panel, from the local build in November 2026."
   id: "Halaman utama dengan panel pencarian, dari build lokal pada November 2026."
@@ -171,18 +174,30 @@ improvements:
   id: ""
 gallery:
   - image: /uploads/projects/sulawesi-travel/tour.webp
+    name:
+      en: Tour
+      id: Tur
     caption:
       en: A tour page at sea, with price, length, pace and region up front
       id: Halaman tur laut, dengan harga, durasi, ritme, dan wilayah di bagian atas
   - image: /uploads/projects/sulawesi-travel/tours.webp
+    name:
+      en: All tours
+      id: Semua tur
     caption:
       en: The tours index, split into land and sea below the hero
       id: Indeks tur, dipisah menjadi darat dan laut di bawah hero
   - image: /uploads/projects/sulawesi-travel/transport.webp
+    name:
+      en: Transport
+      id: Transportasi
     caption:
       en: Transfers by car or boat, with five vehicle classes
       id: Transfer dengan mobil atau kapal, dengan lima kelas kendaraan
   - image: /uploads/projects/sulawesi-travel/destinations.webp
+    name:
+      en: Destinations
+      id: Destinasi
     caption:
       en: The destinations index, with 25 places in six provinces, each with its own guide
       id: Indeks destinasi, dengan 25 tempat di enam provinsi, masing-masing dengan panduannya sendiri

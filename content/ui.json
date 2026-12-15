@@ -45,9 +45,13 @@
   },
   "sections": {
     "work": {
-      "label": { "en": "01 / Selected work", "id": "01 / Karya pilihan" },
-      "title": { "en": "Systems in real use", "id": "Sistem yang benar-benar dipakai" },
-      "hint": { "en": "Select a project to preview", "id": "Pilih proyek untuk melihat pratinjau" },
+      "title": { "en": "Selected", "id": "Proyek" },
+      "titleAccent": { "en": "Projects", "id": "Pilihan" },
+      "all": { "en": "All work", "id": "Semua karya" },
+      "site": { "en": "Site", "id": "Situs" },
+      "screens": { "en": "Screens of {title}", "id": "Tampilan {title}" },
+      "prev": { "en": "Previous screen", "id": "Gambar sebelumnya" },
+      "next": { "en": "Next screen", "id": "Gambar berikutnya" },
       "listLabel": { "en": "Featured projects", "id": "Proyek unggulan" }
     },
     "more": { "title": { "en": "Other projects", "id": "Proyek lainnya" } },

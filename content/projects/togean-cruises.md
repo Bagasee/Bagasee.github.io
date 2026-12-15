@@ -36,6 +36,9 @@ stack:
   - Google Analytics 4
   - Cloudflare Pages
 cover: /uploads/projects/togean-cruises/trip.webp
+cover_name:
+  en: Trip
+  id: Trip
 cover_caption:
   en: "A trip page on the new layout, from the local copy at the last commit in October 2026."
   id: "Halaman trip dengan layout baru, dari salinan lokal pada commit terakhir Oktober 2026."
@@ -166,18 +169,30 @@ improvements:
   id: ""
 gallery:
   - image: /uploads/projects/togean-cruises/charter.webp
+    name:
+      en: Charter
+      id: Charter
     caption:
       en: The charter price calculator with the total, the price per person and worked examples
       id: Kalkulator harga charter dengan total, harga per orang, dan contoh hitungan
   - image: /uploads/projects/togean-cruises/departures.webp
+    name:
+      en: Departures
+      id: Keberangkatan
     caption:
       en: The departures page with the four trips; dates are on request while no departure is open
       id: Halaman keberangkatan dengan empat trip; tanggal sesuai permintaan selama belum ada keberangkatan
   - image: /uploads/projects/togean-cruises/guide.webp
+    name:
+      en: Guide
+      id: Panduan
     caption:
       en: The destinations hub on the shared guide layout, with the section pills on top
       id: Hub destinasi dengan layout panduan bersama, dengan pil section di atas
   - image: /uploads/projects/togean-cruises/trip-fr.webp
+    name:
+      en: Trip in French
+      id: Trip bahasa Prancis
     caption:
       en: The same trip page in French, one of the six translated copies
       id: Halaman trip yang sama dalam bahasa Prancis, salah satu dari enam salinan terjemahan
