@@ -1,48 +1,23 @@
-import { Fragment, useState, type CSSProperties } from 'react'
-import { isPlaceholder, profile, ui } from '../lib/content'
+import type { CSSProperties } from 'react'
+import { profile, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
 import { useJakartaClock } from '../lib/useClock'
 import { StackRail } from './StackRail'
+import { ArrowIcon } from './ui/Icons'
 
-const at = (seconds: number): CSSProperties => ({ animationDelay: `${seconds}s` })
+/** Load delays in seconds: `m` per block on phones, `d` per column on desktop. */
+const delay = (v: { m?: number; d?: number }) => ({ '--m': `${v.m ?? 0}s`, '--d': `${v.d ?? 0}s` }) as CSSProperties
 
-/** Splits a phrase into words so each can arrive on its own (DESIGN.md section 8). */
-const words = (text: string) => text.split(/\s+/).filter(Boolean)
-
-/** The portrait, or the "BS" initials while no photo exists (DESIGN.md section 11). */
-function Photo({ eager = false }: { eager?: boolean }) {
-  const { pick } = useT()
-  const [failed, setFailed] = useState(false)
-  const photo = isPlaceholder(profile.photo) || failed ? null : profile.photo
-  if (!photo) {
-    return (
-      <div role="img" aria-label={pick(ui.hero.photoAlt)} className="flex h-full items-center justify-center font-extrabold text-text-2 [font-stretch:125%]">
-        BS
-      </div>
-    )
-  }
-  return (
-    <img
-      src={photo}
-      alt={pick(ui.hero.photoAlt)}
-      width={720}
-      height={960}
-      fetchPriority={eager ? 'high' : 'auto'}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-      onError={() => setFailed(true)}
-      className="h-full w-full object-cover object-[center_28%]"
-    />
-  )
-}
+/** Makes the giant word exactly as wide as its container (cqw); each spelling needs its own size. */
+const WORD_SIZE = { en: '13.46cqw', id: '11.9cqw' }
 
 /** City + live WIB time, e.g. "Tangerang Selatan · 16:33 WIB". */
-function Whereabouts({ className = '' }: { className?: string }) {
+function Whereabouts() {
   const { pick, real } = useT()
   const clock = useJakartaClock()
   const city = real(profile.facts.find((f) => f.key === 'location')?.title)
   return (
-    <p className={`t-meta m-0 text-text-3 ${className}`}>
+    <p className="m-0 font-mono whitespace-nowrap">
       {city}
       {city && clock && ' · '}
       {clock && (
@@ -55,127 +30,129 @@ function Whereabouts({ className = '' }: { className?: string }) {
   )
 }
 
-/** Desktop: one framed portrait with a short caption. Nothing else competes with the headline. */
-function Portrait() {
-  const { real } = useT()
-  const role = real(profile.role)
-  return (
-    <figure className="wd m-0 hidden w-full d:block" style={at(0.35)}>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line text-6xl" style={{ background: 'linear-gradient(180deg, var(--surface-1), var(--surface-2))' }}>
-        <Photo eager />
-      </div>
-      <figcaption className="mt-5">
-        <span aria-hidden="true" className="block h-0.5 w-6 bg-accent" />
-        <p className="m-0 mt-3 text-lg font-bold [font-stretch:112%]">{profile.name}</p>
-        {role && <p className="m-0 mt-0.5 text-sm text-text-2">{role}</p>}
-        <Whereabouts className="mt-2" />
-      </figcaption>
-    </figure>
-  )
-}
-
-/** Mobile: the same identity as a compact row, so the hero still fits one screen. */
-function IdentityRow() {
-  return (
-    <div className="wd flex items-center gap-3.5 d:hidden">
-      <div className="size-14 shrink-0 overflow-hidden rounded-2xl border border-line text-lg" style={{ background: 'linear-gradient(180deg, var(--surface-1), var(--surface-2))' }}>
-        <Photo />
-      </div>
-      <div className="min-w-0">
-        <p className="m-0 text-base font-bold [font-stretch:112%]">{profile.name}</p>
-        <Whereabouts className="mt-0.5" />
-      </div>
-    </div>
-  )
-}
-
+/** Orange in both themes. The portrait is part of the background image. */
 export function Hero() {
-  const { pick, real } = useT()
-  const headline = pick(profile.headline)
+  const { lang, pick, real } = useT()
   const status = real(profile.status)
-  const stack = (profile.stack ?? []).filter((s) => !isPlaceholder(s))
-  const email = isPlaceholder(profile.contact.email) ? null : profile.contact.email
-  // Punctuation right after the key phrase ("." or ",") stays on its line instead of wrapping alone
-  // The CMS may save an empty "after" as null
-  const after = headline.after ?? ''
-  const glued = headline.highlight && !/^\s/.test(after) ? (after.match(/^\S+/)?.[0] ?? '') : ''
-  const rest = after.slice(glued.length)
-  let i = 0
-  const step = () => at(0.05 + 0.05 * i++)
+  const role = real(profile.role)
+  const line = real(profile.hero.line)
+  const disciplines = (real(profile.hero.disciplines) ?? '').split('|').map((s) => s.trim()).filter(Boolean)
+  // The last name always takes its own line
+  const cut = profile.name.lastIndexOf(' ')
 
   return (
     <>
-      <section
-        aria-labelledby="hero-title"
-        className="hero-screen container-x grid grid-cols-1 content-center gap-12 py-6 d:grid-cols-[minmax(0,1fr)_minmax(240px,300px)] d:items-center d:gap-16 d:py-12"
-      >
-        <div>
-          <IdentityRow />
-          {status && (
-            <p className="wd t-meta m-0 mt-5 flex items-center gap-3 text-[13px] text-text-2 d:mt-0">
-              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-ok shadow-[0_0_0_4px_color-mix(in_srgb,var(--ok)_15%,transparent)]" />
-              {status}
-            </p>
-          )}
-          <h1 id="hero-title" className="t-hero mt-4 mb-0 d:mt-6">
-            {words(headline.before).map((w, k) => (
-              <Fragment key={`b${k}`}>
-                <span className="wd" style={step()}>
-                  {w}
-                </span>{' '}
-              </Fragment>
-            ))}
-            {headline.highlight && (
-              <span className="wd grad-text" style={step()}>
-                {headline.highlight}
-                {glued}
-              </span>
+      <section id="hero" aria-labelledby="hero-title" className="hero studio">
+        <picture>
+          <source media="(min-width: 860px)" srcSet="/uploads/hero/hero-bg-desktop.webp" width={2160} height={1350} />
+          <img
+            src="/uploads/hero/hero-bg-mobile.webp"
+            alt={pick(ui.hero.photoAlt)}
+            width={975}
+            height={2700}
+            fetchPriority="high"
+            className="hero-zoom absolute inset-0 h-full w-full object-cover object-bottom d:object-top"
+          />
+        </picture>
+        <div aria-hidden="true" className="hero-fade" />
+
+        <div className="container-x relative z-[3] pt-[94px] d:flex d:items-start d:justify-between d:pt-[170px]">
+          <div className="hero-up-d d:w-80" style={delay({ d: 0.3 })}>
+            {status && (
+              <p className="hero-up-m m-0 flex items-center gap-[9px] font-mono text-[11px] text-white/85 d:gap-2.5 d:text-[12px]">
+                <span aria-hidden="true" className="size-[7px] shrink-0 rounded-full bg-ok shadow-[0_0_0_4px_rgba(142,224,168,.18)] d:size-2" />
+                {status}
+              </p>
             )}
-            {/^\s/.test(rest) ? ' ' : ''}
-            {words(rest).map((w, k) => (
-              <Fragment key={`a${k}`}>
-                {k > 0 && ' '}
-                <span className="wd" style={step()}>
-                  {w}
+            <h1
+              id="hero-title"
+              className="hero-up-m m-0 mt-[18px] text-[38px] leading-[1.02] font-extrabold tracking-[-1.2px] [font-stretch:112%] d:mt-[22px] d:text-[40px]"
+              style={delay({ m: 0.06 })}
+            >
+              {profile.name.slice(0, cut)}
+              <br />
+              {profile.name.slice(cut + 1)}
+            </h1>
+            {role && (
+              <p
+                className="hero-up-m m-0 mt-3.5 flex w-fit items-center gap-2.5 rounded-full border border-white/16 bg-[rgba(30,8,3,.5)] p-[5px] pr-4 text-sm leading-[normal] font-semibold d:mt-4 d:gap-3 d:p-1.5 d:pr-[18px] d:text-[15px] d:backdrop-blur-[10px]"
+                style={delay({ m: 0.12 })}
+              >
+                <span aria-hidden="true" className="flex size-[30px] items-center justify-center rounded-full bg-white text-accent-2 d:size-[34px]">
+                  <ArrowIcon className="size-3.5 d:size-4" />
                 </span>
-              </Fragment>
+                {role}
+              </p>
+            )}
+            {line && (
+              <p className="hero-up-m m-0 mt-3.5 text-[15px] leading-[1.55] text-white/90 d:mt-4 d:leading-[1.6]" style={delay({ m: 0.18 })}>
+                {line}
+              </p>
+            )}
+            <div className="hero-up-m mt-5 flex items-center gap-[18px] text-sm leading-[normal] font-bold d:mt-6 d:gap-5" style={delay({ m: 0.24 })}>
+              <a
+                href="#work"
+                className="hero-pill inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-[22px] text-accent-ink d:min-h-0 d:gap-2.5 d:py-3.5"
+              >
+                {pick(ui.buttons.viewWork)}
+                <ArrowIcon className="size-3.5 d:size-[15px]" />
+              </a>
+              <a href="#contact" className="group inline-flex min-h-12 items-center d:min-h-11">
+                <span className="underline decoration-white/50 underline-offset-[5px] transition-colors group-hover:decoration-white d:border-b d:border-white/45 d:pb-[3px] d:no-underline d:group-hover:border-white">
+                  {pick(ui.buttons.contactMe)}
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <dl
+            aria-label={pick(ui.hero.metricsLabel)}
+            className="hero-up-m hero-up-d m-0 mt-[26px] grid grid-cols-3 border-t border-white/20 d:mt-5 d:block d:w-60 d:border-t-0"
+            style={delay({ m: 0.3, d: 0.45 })}
+          >
+            {profile.hero.facts.map((f, i) => (
+              <div
+                key={i}
+                className="border-l border-white/20 px-3 pt-3.5 pr-2.5 first:border-l-0 first:pl-0 last:pr-0 d:border-b d:border-l-0 d:border-white/18 d:px-0 d:py-[18px] d:first:pt-0 d:last:border-b-0 d:last:pb-0"
+              >
+                <dt className="text-2xl leading-none font-extrabold [font-stretch:125%] d:text-4xl d:leading-none">{pick(f.value)}</dt>
+                <dd className="m-0 mt-1.5 text-[11px] leading-[1.4] text-white/85 d:text-[13px] d:leading-normal">
+                  <span className="d:hidden">{pick(f.labelShort)}</span>
+                  <span className="hidden d:inline">{pick(f.label)}</span>
+                </dd>
+              </div>
             ))}
-          </h1>
-          <p className="wd t-body-lg mt-4 mb-0 max-w-[34em] text-text-2 d:mt-6" style={at(0.45)}>
-            {pick(profile.intro)}
-          </p>
-          {stack.length > 0 && (
-            <div className="wd t-meta mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px]" style={at(0.5)}>
-              <span className="text-text-3">{pick(ui.hero.stackLabel)}</span>
-              <ul className="m-0 flex list-none flex-wrap gap-x-2 gap-y-1 p-0 text-text-2">
-                {stack.map((s, k) => (
-                  <li key={s} className="flex gap-2">
-                    {s}
-                    {k < stack.length - 1 && (
-                      <span aria-hidden="true" className="text-text-3">
-                        /
+          </dl>
+        </div>
+
+        <div className="absolute inset-x-0 bottom-[22px] z-[2] d:top-[650px] d:bottom-7">
+          <div className="container-x flex h-full flex-col justify-between [container-type:inline-size]">
+            <div className="hero-up-d mb-2.5 flex items-start justify-between text-[10px] leading-[normal] text-white/85 d:mb-0 d:text-xs d:leading-[normal]" style={delay({ d: 0.55 })}>
+              <Whereabouts />
+              <p className="m-0 font-mono tracking-[2px] whitespace-nowrap max-[389px]:tracking-[0.5px] d:font-sans d:tracking-[3px]">
+                {disciplines.map((d, i) => (
+                  <span key={d}>
+                    {i > 0 && (
+                      <span aria-hidden="true">
+                        {' '}
+                        <span className="hidden d:inline">{'\u00a0'}</span>|<span className="hidden d:inline">{'\u00a0'}</span>{' '}
                       </span>
                     )}
-                  </li>
+                    {d}
+                  </span>
                 ))}
-              </ul>
+              </p>
             </div>
-          )}
-          <div className="wd mt-6 flex flex-wrap gap-3 d:mt-8" style={at(0.6)}>
-            <a href="#work" className="btn btn-primary">
-              {pick(ui.buttons.viewWork)}
-            </a>
-            {email && (
-              <a href={`mailto:${email}`} className="btn btn-secondary glass">
-                {pick(ui.buttons.emailMe)}
-              </a>
-            )}
+            <div aria-hidden="true" className="hero-word" style={{ fontSize: WORD_SIZE[lang] }}>
+              {pick(ui.hero.wordmark)}
+            </div>
           </div>
         </div>
-        <Portrait />
       </section>
 
-      <StackRail />
+      <div className="pt-12 d:pt-16">
+        <StackRail />
+      </div>
     </>
   )
 }

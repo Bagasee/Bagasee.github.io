@@ -7,8 +7,41 @@
   },
   "location": "South Tangerang, Indonesia",
   "status": {
-    "en": "Open to software engineering roles",
+    "en": "Open to software engineer roles",
     "id": "Terbuka untuk posisi software engineer"
+  },
+  "hero": {
+    "line": {
+      "en": "Full stack & frontend at PT Canard Money Indonesia.",
+      "id": "Full stack & frontend di PT Canard Money Indonesia."
+    },
+    "disciplines": {
+      "en": "FULL STACK | FRONTEND",
+      "id": "FULL STACK | FRONTEND"
+    },
+    "facts": [
+      {
+        "value": { "en": "7", "id": "7" },
+        "label": {
+          "en": "travel & hospitality brands I build and maintain",
+          "id": "brand travel & hospitality yang saya bangun dan rawat"
+        },
+        "labelShort": { "en": "travel brands built", "id": "brand travel dibangun" }
+      },
+      {
+        "value": { "en": "14", "id": "14" },
+        "label": { "en": "languages on a single brand site", "id": "bahasa dalam satu situs brand" },
+        "labelShort": { "en": "languages on one site", "id": "bahasa dalam satu situs" }
+      },
+      {
+        "value": { "en": "Live", "id": "Live" },
+        "label": {
+          "en": "Togean Ticket, a boat ticketing platform I built from scratch, live since Oct 2026",
+          "id": "Togean Ticket, platform tiket kapal yang saya bangun dari nol, sejak Okt 2026"
+        },
+        "labelShort": { "en": "Togean Ticket since Oct 2026", "id": "Togean Ticket sejak Okt 2026" }
+      }
+    ]
   },
   "photo": "/uploads/bagas-profile.webp",
   "headline": {

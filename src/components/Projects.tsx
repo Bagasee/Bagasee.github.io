@@ -37,7 +37,7 @@ function Links({ project }: { project: Project }) {
   )
 }
 
-/** Title, description and role (amber) under the preview. Placeholder roles stay hidden. */
+/** Title, description and role (accent) under the preview. Placeholder roles stay hidden. */
 function Details({ project, as: H = 'h3' }: { project: Project; as?: 'h3' | 'p' }) {
   const { pick, real } = useT()
   const role = real(project.role)

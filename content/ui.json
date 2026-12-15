@@ -9,16 +9,18 @@
     "toolkit": { "en": "Toolkit", "id": "Toolkit" },
     "contact": { "en": "Contact", "id": "Kontak" },
     "resume": { "en": "Resume", "id": "CV" },
+    "cv": { "en": "CV", "id": "CV" },
+    "cvLabel": { "en": "Download CV", "id": "Unduh CV" },
     "home": { "en": "Bagas Setya Nugraha, home", "id": "Bagas Setya Nugraha, beranda" },
     "language": { "en": "Language", "id": "Bahasa" },
     "themeToLight": { "en": "Switch to light mode", "id": "Ganti ke mode terang" },
     "themeToDark": { "en": "Switch to dark mode", "id": "Ganti ke mode gelap" },
-    "menu": { "en": "Menu", "id": "Menu" },
-    "menuClose": { "en": "Close", "id": "Tutup" }
+    "menu": { "en": "Open menu", "id": "Buka menu" },
+    "menuClose": { "en": "Close menu", "id": "Tutup menu" }
   },
   "buttons": {
-    "viewWork": { "en": "See my work", "id": "Lihat karya saya" },
-    "emailMe": { "en": "Get in touch", "id": "Hubungi saya" },
+    "viewWork": { "en": "See my work", "id": "Lihat karya" },
+    "contactMe": { "en": "Contact me", "id": "Hubungi saya" },
     "github": { "en": "GitHub", "id": "GitHub" },
     "linkedin": { "en": "LinkedIn", "id": "LinkedIn" },
     "visitSite": { "en": "Visit site", "id": "Kunjungi situs" },
@@ -37,7 +39,7 @@
     "metricsLabel": { "en": "Highlights", "id": "Sorotan" },
     "railTitle": { "en": "Stack", "id": "Stack" },
     "railCount": { "en": "{n} tools I ship with", "id": "{n} tools yang saya pakai" },
-    "stackLabel": { "en": "Works with", "id": "Bekerja dengan" },
+    "wordmark": { "en": "PORTFOLIO", "id": "PORTOFOLIO" },
     "clockLabel": { "en": "Local time in South Tangerang", "id": "Waktu setempat di Tangerang Selatan" },
     "timezone": { "en": "WIB", "id": "WIB" }
   },

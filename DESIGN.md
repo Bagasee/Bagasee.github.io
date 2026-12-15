@@ -38,43 +38,33 @@ Bukan kepribadian halaman ini: cyberpunk, neon, gradasi ungu-biru, efek glitch, 
 
 ## 3. Warna
 
-### 3.1 Tema gelap (default)
+### 3.1 Tema gelap (default, palet H6 sejak 2026-12-15)
 
-| Token | Nilai | Fungsi | Kontras terukur |
+| Token | Nilai | Fungsi | Kontras terukur vs bg |
 |---|---|---|---|
-| `--bg` | `#0D0B0A` | latar halaman | |
-| `--surface-1` | `#2A1D14` | latar dalam bingkai foto/preview (atas) | |
-| `--surface-2` | `#141110` | latar dalam bingkai (bawah), panel kontak | |
-| `--on` | `#F2ECE6` | teks utama | 16.75:1 |
-| `--text-2` | `#BDB3A9` | paragraf, deskripsi | 9.52:1 |
-| `--text-3` | `#968B80` | meta: nomor, stack, label | 5.89:1 vs bg, 5.25:1 di atas kaca |
-| `--accent` | `#FFA54A` | sinyal amber | 10.04:1 |
-| `--accent-2` | `#E8742E` | ujung gradasi, cahaya latar | |
-| `--accent-3` | `#FFD08A` | ujung terang gradasi, hover link | |
-| `--accent-ink` | `#2B1600` | teks di atas tombol amber | 8.82:1 |
-| `--accent-deep` | `#9A4409` | teks aksen di atas permukaan terang (label "Copy") | 5.59:1 vs `#F2ECE6` |
-| `--ok` | `#7EC89A` | titik status "open to work" | 9.93:1 |
-| `--line` | `rgba(255,255,255,.08)` | garis pemisah, border kaca | |
-| `--guide` | `rgba(255,255,255,.035)` | garis panduan vertikal | |
+| `--bg` | `#0E0907` | latar halaman | |
+| `--surface-1` / `--surface-2` | `#24140E` / `#1A0F0B` | latar bingkai preview, lightbox | |
+| `--on` | `#F2E9E3` | teks utama | 16.53:1 |
+| `--text-2` | `#C9B8AE` | paragraf, deskripsi | 10.32:1 |
+| `--text-3` | `#9A8A80` | meta | 5.96:1 |
+| `--accent` | `#FF7A1F` | sinyal oranye, fokus | 7.59:1 |
+| `--accent-3` / `--accent-2` | `#FFB25C` / `#D9520F` | ujung terang / gelap gradasi | |
+| `--accent-ink` | `#1A0A04` | teks di atas oranye, jangan putih | 7.40:1 vs aksen, 4.74:1 vs ujung gelap |
 
 ### 3.2 Tema terang
 
-| Token | Nilai | Kontras terukur |
+| Token | Nilai | Kontras terukur vs bg |
 |---|---|---|
-| `--bg` | `#F5F1EC` | |
-| `--surface-1` / `--surface-2` | `#EADFD3` / `#F0E9E1` | |
-| `--on` | `#1D1915` | 15.54:1 |
-| `--text-2` | `#564C43` | 7.44:1 |
-| `--text-3` | `#6B6056` | 5.44:1 vs bg, 4.94:1 di atas kaca |
-| `--accent` (teks, garis, angka) | `#9A4409` | 5.83:1 |
-| `--accent-fill` (isi tombol) | `#FFA54A` | teks `--accent-ink` 8.82:1 |
-| `--ok` | `#1F7A45` | 4.75:1 |
-| `--line` | `rgba(29,25,21,.10)` | |
-| `--guide` | `rgba(29,25,21,.05)` | |
+| `--bg` | `#FBF6F1` | |
+| `--surface-1` / `--surface-2` | `#F4EBE3` / `#FFFFFF` | |
+| `--on` | `#1A0F0B` | 17.50:1 |
+| `--text-2` | `#4A3B33` | 9.95:1 |
+| `--text-3` | `#6E5E55` | 5.76:1 |
+| `--accent` (link, garis, angka) | `#A33A0C` | 6.17:1 |
+| `--accent-fill` (isi tombol) | `#FF7A1F` | teks `--accent-ink` |
 
-Kaca di tema terang: `background: linear-gradient(160deg, rgba(255,255,255,.75), rgba(255,255,255,.45))`, border `rgba(29,25,21,.08)`, highlight atas `rgba(255,255,255,.9)`, bayangan `0 30px 80px -40px rgba(80,50,20,.25)`. Cahaya latar memakai amber dengan opacity setengah dari tema gelap.
-
-Semua angka kontras dihitung dengan rumus WCAG 2.x. Pasangan baru di luar tabel wajib dihitung ulang.
+### 3.2b Studio (`.studio`)
+Dipakai hero, navbar selama di atas hero, dan panel kontak, sama di kedua tema: gradasi `#1E0705` → `#A8260C` → `#F26A16`, teks putih. Class ini menimpa token di dalamnya, jadi komponen tetap memakai token yang sama. Nilai lengkap: `src/styles/index.css`. Penyebutan "amber" di bagian lain dokumen ini sekarang berarti oranye aksen.
 
 ### 3.3 Aturan pemakaian
 - Palet aktif: netral + **amber** (dengan dua turunannya untuk gradasi) + hijau status. Tidak ada warna aksen lain.
@@ -152,14 +142,12 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 
 ## 7. Komposisi per section
 
-### 7.1 Hero (direvisi 2026-12-08 atas permintaan pemilik: lebih umum, lebih sederhana, satu layar)
-- **Satu layar penuh**: tinggi minimal `100svh - 72px` (navbar mengambang), konten di tengah secara vertikal. Ukuran H1 (`.t-hero`) mengikuti lebar **dan** tinggi layar: `clamp(30px, min(4.8vw, 8.2svh), 68px)`, cukup kecil agar "Software engineer." muat satu baris di desktop dan ponsel 375px, sehingga tombol tetap terlihat di layar 1280×720 sampai 1920×1080 dan ponsel 375×812.
-- Grid dua kolom: kiri konten, kanan potret lebar 240 sampai 300px, sejajar tengah.
-- Kiri: status (titik hijau statis), H1 umum berbasis peran ("Software engineer. I build, ship and maintain.") dengan frasa kunci bergradasi amber, paragraf intro (siapa, latar belakang, cara kerja), satu baris stack (Plex Mono, `Works with PHP / TypeScript / ...`, dari `profile.stack`), tombol utama + tombol sekunder.
-- Panjang headline EN dan ID sengaja dibuat hampir sama agar jumlah barisnya sama di kedua bahasa.
-- Kanan: **potret sederhana**: foto 4:5 dalam bingkai radius 24px dengan border tipis, tanpa kaca dan tanpa tilt. Di bawahnya: garis amber 24px, nama (Archivo 112%), peran, lalu `Kota · HH:MM WIB` (jam real-time, zona `Asia/Jakarta`).
-- Mobile (< 860px): potret besar disembunyikan; identitas tampil sebagai satu baris ringkas di atas (foto 56px + nama + kota/jam).
-- Foto wajib resolusi minimal 760px tinggi (2x) agar tajam.
+### 7.1 Hero "H6" (2026-12-15, menggantikan hero dengan kartu foto)
+- Latar: `public/uploads/hero/hero-bg-desktop.webp` (cover, center top) dan `hero-bg-mobile.webp` (di bawah 860px, center bottom). Foto menyatu di gambar. Tetap oranye di kedua tema.
+- Desktop, tinggi 900px: kiri status, H1 nama, pill peran, kalimat, tombol; kanan tiga fakta; baris lokasi + jam WIB dan "FULL STACK | FRONTEND"; tulisan raksasa di bawah.
+- Mobile, tinggi minimal 1080px (bertambah di layar lebih lebar agar kepala tidak menabrak fakta): info di atas, foto di bawah.
+- Tulisan raksasa memakai `cqw` agar selebar kontainer: 13.46cqw (PORTFOLIO), 11.9cqw (PORTOFOLIO). Kalau katanya diganti, `WORD_SIZE` di `Hero.tsx` harus ikut diukur ulang.
+- Navbar di puncak hero tanpa panel; setelah scroll menjadi bilah kaca. Di mobile, bahasa dan tema ada di dalam menu.
 
 ### 7.2 Stack rail (menggantikan strip metrik, 2026-12-08)
 - Panel kaca radius 22px, padding vertikal 22px, langsung di bawah hero. Header: "Stack" (Archivo 125%, 800, 20px) + keterangan mono `14 tools I ship with` / `14 tools yang saya pakai`; angkanya dihitung dari jumlah item. Tanpa tombol.

@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { profile, ui, usableUrl } from '../lib/content'
 import type { Section } from '../pages/routes'
 import { useT } from '../lib/i18n'
 import { useTheme } from '../lib/theme'
-import { MoonIcon, SunIcon } from './ui/Icons'
+import { MenuIcon, MoonIcon, SunIcon } from './ui/Icons'
 
 const links = [
   { id: 'work', label: ui.nav.work },
@@ -12,23 +12,20 @@ const links = [
   { id: 'contact', label: ui.nav.contact },
 ] as const
 
-
-/** `EN / ID` in mono; the active one is bright with an amber line under it. */
+/** `EN / ID` in mono; the active one is bold and bright. */
 export function LanguageToggle() {
   const { lang, setLang, pick } = useT()
   return (
-    <div role="group" aria-label={pick(ui.nav.language)} className="t-meta flex items-center">
+    <div role="group" aria-label={pick(ui.nav.language)} className="t-meta flex items-center text-text-3">
       {(['en', 'id'] as const).map((code, i) => (
         <span key={code} className="flex items-center">
           {i > 0 && (
-            <span aria-hidden="true" className="text-text-3">
+            <span aria-hidden="true">
               /
             </span>
           )}
-          <button type="button" lang={code} aria-pressed={lang === code} onClick={() => setLang(code)} className="hit min-w-9 justify-center px-1 sm:min-w-10">
-            <span className={`nav-link ${lang === code ? '' : 'text-text-3'}`} data-on={lang === code}>
-              {code.toUpperCase()}
-            </span>
+          <button type="button" lang={code} aria-pressed={lang === code} onClick={() => setLang(code)} className={`hit px-[7px] leading-[normal] hover:text-on ${lang === code ? 'font-bold text-on' : ''}`}>
+            {code.toUpperCase()}
           </button>
         </span>
       ))}
@@ -51,22 +48,48 @@ export function ThemeToggle() {
 export function Logo({ href = '#top' }: { href?: string }) {
   const { pick } = useT()
   return (
-    <a href={href} className="hit min-w-11 text-[17px] font-extrabold tracking-[-0.3px] [font-stretch:125%]">
+    <a href={href} className="hit min-w-11 text-[16px] leading-[normal] font-extrabold [font-stretch:125%] d:text-[18px]">
       <span className="sr-only">{pick(ui.nav.home)}</span>
       <span aria-hidden="true">
-        BAGAS<span className="text-accent">/</span>SN
+        BAGAS<span style={{ color: 'var(--logo-slash, var(--accent))' }}>/</span>SN
       </span>
     </a>
   )
 }
 
 /**
+ * Where the navbar is on the home page: `top` = at the top of the hero, `hero` = scrolled but
+ * still over it, `page` = past it. Other pages have no hero and are always `page`.
+ */
+function useNavZone(onHome: boolean): 'top' | 'hero' | 'page' {
+  return useSyncExternalStore(
+    (cb) => {
+      window.addEventListener('scroll', cb, { passive: true })
+      window.addEventListener('resize', cb)
+      return () => {
+        window.removeEventListener('scroll', cb)
+        window.removeEventListener('resize', cb)
+      }
+    },
+    () => {
+      if (!onHome) return 'page'
+      if (window.scrollY < 16) return 'top'
+      const hero = document.getElementById('hero')
+      return hero && hero.getBoundingClientRect().bottom > 48 ? 'hero' : 'page'
+    },
+    () => (onHome ? 'top' : 'page'),
+  )
+}
+
+/**
  * Each link opens its own page; the logo opens the home page. The page in `current`
- * (null on home) is marked with the amber line.
+ * (null on home) is marked with the accent line.
  */
 export function Nav({ current = null }: { current?: Section | null }) {
   const { pick } = useT()
   const onHome = current === null
+  const zone = useNavZone(onHome)
+  const atTop = zone === 'top'
   const [open, setOpen] = useState(false)
   const sheetRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -93,14 +116,16 @@ export function Nav({ current = null }: { current?: Section | null }) {
   }, [open])
 
   return (
-    <header className="container-x sticky top-4 z-30 mt-4">
+    <header
+      className={`container-x z-30 ${onHome ? 'fixed inset-x-0' : 'sticky mt-4'} ${zone === 'page' ? '' : 'studio'} ${atTop ? 'top-[17px] d:top-[29px]' : 'top-4'} transition-[top] duration-300`}
+    >
       <a href="#main" className="sr-only-focusable absolute top-2 left-4 z-50 rounded-lg bg-on px-4 py-3 text-sm font-semibold text-bg">
         {pick(ui.meta.skip)}
       </a>
-      <div className="glass relative flex items-center justify-between gap-3 rounded-2xl py-1.5 pr-1.5 pl-4 d:pr-2 d:pl-5">
+      <div className={`nav-bar relative flex items-center justify-between gap-3 rounded-full ${atTop ? '-mx-px' : 'glass py-1.5 pr-1.5 pl-4 d:pl-5'}`}>
         <Logo href={onHome ? '#top' : '/'} />
 
-        <nav aria-label={pick(ui.nav.label)} className="hidden items-center gap-7 text-sm d:flex">
+        <nav aria-label={pick(ui.nav.label)} className="hidden items-center gap-[34px] text-[14px] leading-[normal] font-medium d:flex">
           {links.map((l) => (
             <a key={l.id} href={`/${l.id}`} className="hit" aria-current={current === l.id ? 'page' : undefined}>
               <span className="nav-link" data-on={current === l.id}>
@@ -110,26 +135,33 @@ export function Nav({ current = null }: { current?: Section | null }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-0.5 sm:gap-2">
-          <LanguageToggle />
-          <ThemeToggle />
+        <div className="flex items-center gap-2.5 d:gap-[7px]">
+          {/* the negative margin keeps the links centred as if the theme button were not there */}
+          <div className="hidden items-center d:-ml-11 d:flex">
+            <ThemeToggle />
+            <LanguageToggle />
+          </div>
           {cv && (
-            <a href={cv} className="btn btn-solid hidden min-h-11 rounded-[10px] px-4 py-2 text-sm sm:inline-flex">
-              {pick(ui.nav.resume)}
+            <a
+              href={cv}
+              aria-label={pick(ui.nav.cvLabel)}
+              className={`nav-round hero-pill bg-on text-[12px] leading-[normal] font-extrabold text-bg ${atTop ? 'd:size-[52px] d:text-[13px]' : ''}`}
+            >
+              {pick(ui.nav.cv)}
             </a>
           )}
           <button
             ref={buttonRef}
             type="button"
-            className="btn btn-secondary min-h-11 rounded-[10px] px-3 py-2 text-sm d:hidden"
+            className={`nav-round border border-[var(--glass-border)] d:hidden ${zone === 'page' ? '' : 'bg-[rgba(30,8,3,.45)]'}`}
+            aria-label={pick(open ? ui.nav.menuClose : ui.nav.menu)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
           >
-            {pick(open ? ui.nav.menuClose : ui.nav.menu)}
+            <MenuIcon open={open} />
           </button>
         </div>
-
       </div>
 
       <div id="mobile-menu" ref={sheetRef} hidden={!open} className="glass absolute inset-x-0 top-[calc(100%+8px)] rounded-2xl px-4 py-2 d:hidden">
@@ -140,18 +172,17 @@ export function Nav({ current = null }: { current?: Section | null }) {
               href={`/${l.id}`}
               onClick={() => setOpen(false)}
               aria-current={current === l.id ? 'page' : undefined}
-              className="t-h3 flex min-h-14 items-center justify-between border-b border-line last:border-b-0"
+              className="t-h3 flex min-h-14 items-center justify-between border-b border-line"
             >
               {pick(l.label)}
               {current === l.id && <span aria-hidden="true" className="h-0.5 w-4 bg-accent" />}
             </a>
           ))}
-          {cv && (
-            <a href={cv} onClick={() => setOpen(false)} className="btn btn-solid my-3 sm:hidden">
-              {pick(ui.nav.resume)}
-            </a>
-          )}
         </nav>
+        <div className="-mx-[7px] flex items-center justify-between py-1.5">
+          <LanguageToggle />
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   )

@@ -1,4 +1,4 @@
-/** Four faint guide lines that follow the grid, and two amber lights that drift with scroll. */
+/** Four faint guide lines that follow the grid, and two orange lights that drift with scroll. */
 export function Backdrop({ orbs = true }: { orbs?: boolean }) {
   return (
     <>

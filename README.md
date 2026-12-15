@@ -21,7 +21,7 @@ npm run typecheck  # tsc --noEmit
 
 ```
 content/          all site content, also edited through Pages CMS
-  profile.json      hero, ID card facts, metrics, contact (statement and about are kept but not shown)
+  profile.json      hero, location, contact (photo, headline, intro, stack, metrics, statement and about are kept but not shown)
   experience.json   timeline
   projects/<slug>.md  one file per project (YAML frontmatter only), incl. its case study
   skills.json       toolkit rows, "beyond code" paragraph
@@ -57,7 +57,7 @@ CASESTUDY.md      case study page spec and content schema
 3. Open the repository. Profile, Experience, Projects, Skills and Education each have a form. Interface text opens as raw JSON.
 4. Save. Each save is a commit to `master`, and the deploy workflow publishes it automatically in about a minute.
 
-Images (profile photo, project screenshots) are uploaded to `public/uploads/`. Set a project's **Screenshot** field and it fills the browser or phone frame. Use file names without spaces.
+Images (hero backgrounds, project screenshots) are uploaded to `public/uploads/`. Set a project's **Screenshot** field and it fills the browser or phone frame. Use file names without spaces.
 
 Projects are a collection: **Add project** creates `content/projects/<slug>.md`. Tick **Has a case study page** to publish `/work/<slug>`; any case study section left empty is hidden and the numbering follows.
 

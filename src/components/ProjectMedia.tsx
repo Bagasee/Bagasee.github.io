@@ -63,7 +63,7 @@ function MergeDiagram({ project }: { project: Project }) {
 }
 
 /**
- * Glass frame for one project: a bar with an amber dot and the real domain
+ * Glass frame for one project: a bar with an accent dot and the real domain
  * (only when a real URL exists), then the screenshot, diagram or placeholder.
  */
 export function PreviewFrame({ project, className = '' }: { project: Project; className?: string }) {

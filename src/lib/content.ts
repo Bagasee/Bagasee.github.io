@@ -27,17 +27,34 @@ export interface Headline {
   after?: string | null
 }
 
+/** One of the three facts in the hero; phones show the short label. */
+export interface HeroFact {
+  value: Localized
+  label: Localized
+  labelShort: Localized
+}
+
 export interface Profile {
   name: string
   shortName: string
   role: Localized
   location: string
   status: Localized
+  hero: {
+    line: Localized
+    /** Separated with "|", e.g. "FULL STACK | FRONTEND". */
+    disciplines: Localized
+    facts: HeroFact[]
+  }
+  /** Kept as content; not shown since the photo is part of the hero background. */
   photo: string
+  /** Kept as content; not shown in the current hero. */
   headline: { en: Headline; id?: Headline }
+  /** Kept as content; not shown in the current hero. */
   intro: Localized
-  /** Main tools, shown as one line under the hero intro. */
+  /** Kept as content; not shown in the current hero. */
   stack?: string[]
+  /** Kept as content; not shown in the current design. */
   metrics: Metric[]
   /** Kept as content; not shown in the v2 layout. */
   statement: Localized

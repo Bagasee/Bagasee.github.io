@@ -26,7 +26,7 @@ async function copyText(text: string): Promise<boolean> {
 type CopyState = 'idle' | 'copied' | 'failed'
 
 /**
- * Dark panel with two amber lights; a glass box holds the email (click to copy) and the links.
+ * Studio gradient like the hero, in both themes; a glass box holds the email (click to copy) and the links.
  * On /contact the panel is the page itself, so its title becomes the h1.
  */
 export function Contact({ asPage = false }: { asPage?: boolean }) {
@@ -60,7 +60,7 @@ export function Contact({ asPage = false }: { asPage?: boolean }) {
       className={asPage ? 'container-x pt-16 d:pt-[72px]' : 'container-x pt-28 pb-20 d:pt-40 d:pb-28'}
     >
       <Reveal>
-        <div className="contact-panel grid grid-cols-1 items-center gap-10 rounded-[28px] px-6 py-12 sm:px-10 d:grid-cols-[minmax(0,1fr)_440px] d:gap-14 d:px-14 d:py-[72px]">
+        <div className="studio contact-panel grid grid-cols-1 items-center gap-10 rounded-[28px] px-6 py-12 sm:px-10 d:grid-cols-[minmax(0,1fr)_440px] d:gap-14 d:px-14 d:py-[72px]">
           <div>
             <p className="sec-label m-0">{pick(asPage ? ui.pages.contact.label : ui.sections.contact.label)}</p>
             <Heading id="contact-title" className="t-contact mt-5 mb-0">
@@ -83,7 +83,7 @@ export function Contact({ asPage = false }: { asPage?: boolean }) {
                       {email.split('@')[0]}
                       <wbr />@{email.split('@').slice(1).join('@')}
                     </span>
-                    <span aria-hidden="true" className="t-meta shrink-0" style={{ color: 'var(--copy-label)' }}>
+                    <span aria-hidden="true" className="t-meta shrink-0" style={{ color: 'var(--accent-deep)' }}>
                       {state === 'copied' ? pick(ui.buttons.copied) : pick(ui.buttons.copy)}
                     </span>
                   </button>

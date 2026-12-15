@@ -39,12 +39,28 @@ content:
       - { name: role, label: Role, component: i18nString }
       - { name: location, label: Location, type: string }
       - { name: status, label: Status line (green dot), component: i18nString }
+      - name: hero
+        label: Hero
+        description: 'The first screen of the home page. The giant word and the button texts are in Interface text (ui.json).'
+        type: object
+        fields:
+          - { name: line, label: Sentence under the role, component: i18nString }
+          - { name: disciplines, label: Disciplines line, component: i18nString, description: 'Separate with a vertical bar, e.g. FULL STACK | FRONTEND.' }
+          - name: facts
+            label: Three facts
+            description: Numbers must be real.
+            type: object
+            list: { max: 3 }
+            fields:
+              - { name: value, label: Value, component: i18nString, description: 'Short, e.g. 7, 14 or Live.' }
+              - { name: label, label: Text on desktop, component: i18nString }
+              - { name: labelShort, label: Text on phones (2 to 5 words), component: i18nString }
       - name: photo
-        label: Profile photo
+        label: Profile photo (kept, not shown in the current design)
         type: image
-        description: Portrait photo, shown at 4:5 beside the hero on desktop and as a small square on mobile. Leave empty to show the initials BS. Use a file name without spaces.
+        description: The hero photo is part of the background images in public/uploads/hero.
       - name: headline
-        label: Hero headline
+        label: Headline (kept, not shown in the current design)
         description: 'Before is plain text, highlight is the phrase shown in the accent gradient, after is optional text that follows it. Keep a space at the end of before.'
         type: object
         fields:
@@ -62,10 +78,10 @@ content:
               - { name: before, type: string }
               - { name: highlight, type: string }
               - { name: after, type: string }
-      - { name: intro, label: Intro paragraph, component: i18nText }
-      - { name: stack, label: Hero stack line (keep it to 4 to 6 tools), type: string, list: true }
+      - { name: intro, label: Intro paragraph (kept, not shown in the current design), component: i18nText }
+      - { name: stack, label: Stack line (kept, not shown in the current design), type: string, list: true }
       - name: metrics
-        label: Hero facts
+        label: Metrics (kept, not shown in the current design)
         description: Numbers must come from the CV.
         type: object
         list: { max: 3 }

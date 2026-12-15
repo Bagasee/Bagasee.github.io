@@ -3,7 +3,7 @@ import { Reveal } from './Reveal'
 
 interface SectionHeaderProps {
   id: string
-  /** `01 / Selected work`, in mono amber */
+  /** `01 / Selected work`, in mono accent */
   label: string
   title: string
   /** Optional small note on the right, e.g. "Select a project to preview" */

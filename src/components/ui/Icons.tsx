@@ -1,7 +1,7 @@
 import type { SVGProps } from 'react'
 
 /*
- * The only icons on the page (DESIGN.md 8.8): theme toggle, GitHub, LinkedIn.
+ * The only icons on the page (DESIGN.md 8.8): theme toggle, menu, hero arrow, GitHub, LinkedIn.
  * Inline SVG, one consistent 1.75px stroke, always decorative (aria-hidden);
  * the control around each icon carries the accessible name.
  */
@@ -40,6 +40,22 @@ export function MoonIcon(props: IconProps) {
   return (
     <Base {...props}>
       <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+    </Base>
+  )
+}
+
+export function ArrowIcon(props: IconProps) {
+  return (
+    <Base strokeWidth={2.4} {...props}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </Base>
+  )
+}
+
+export function MenuIcon({ open, ...props }: IconProps & { open: boolean }) {
+  return (
+    <Base size={18} strokeWidth={2} {...props}>
+      <path d={open ? 'M6 6l12 12M18 6 6 18' : 'M4 8h16M4 16h16'} />
     </Base>
   )
 }
