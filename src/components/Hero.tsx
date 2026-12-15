@@ -125,7 +125,7 @@ export function Hero() {
           </dl>
         </div>
 
-        <div className="absolute inset-x-0 bottom-[22px] z-[2] d:top-[650px] d:bottom-7">
+        <div className="absolute inset-x-0 bottom-3 z-[2] d:top-[650px] d:bottom-3">
           <div className="container-x flex h-full flex-col justify-between [container-type:inline-size]">
             <div className="hero-up-d mb-2.5 flex items-start justify-between text-[10px] leading-[normal] text-white/85 d:mb-0 d:text-xs d:leading-[normal]" style={delay({ d: 0.55 })}>
               <Whereabouts />
