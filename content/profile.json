@@ -198,8 +198,12 @@
   ],
   "contact": {
     "title": {
-      "en": "Hiring a software engineer?",
-      "id": "Sedang mencari software engineer?"
+      "en": "Hiring a",
+      "id": "Sedang mencari"
+    },
+    "titleAccent": {
+      "en": "software engineer?",
+      "id": "software engineer?"
     },
     "text": {
       "en": "Email is the fastest way to reach me.",

@@ -184,6 +184,10 @@ Bagian ini mengganti detail 7.5 dan 7.6 yang berbeda; berlaku juga untuk section
 - Toolkit: setiap kategori berbentuk folder oranye tanpa efek hover karena bukan tautan. Isinya chip yang dipisah dari teks CMS pada tanda koma; logo diambil dari item Stack rail dengan nama yang sama.
 - Pendidikan di panel kaca, "Beyond code" di panel `.studio-deep`.
 
+### 7.4d Kontak (2026-12-15)
+- /contact: `PageHeader` dengan judul dua warna, lalu panel studio radius 32px. Kiri: status ketersediaan, kota, dan jam WIB. Kanan: kotak kaca dengan email dan tombol pil.
+- Beranda: panel yang sama dengan judul di dalamnya; kata aksen memakai `--accent-3` karena aksen studio putih.
+
 ### 7.5 Experience
 - Label `02 / Experience`, H2 "Where I've shipped".
 - **Timeline accordion**: garis vertikal 2px (`--line`) dengan garis amber bergradasi di atasnya yang **terisi mengikuti scroll** (ikut menyesuaikan saat kartu dibuka atau ditutup). Titik 16px per posisi, sejajar baris jabatan: posisi terbaru terisi amber, lainnya berbingkai amber.

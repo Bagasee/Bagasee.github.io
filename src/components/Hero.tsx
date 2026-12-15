@@ -1,34 +1,15 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { profile, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
-import { useJakartaClock } from '../lib/useClock'
 import { StackRail } from './StackRail'
 import { ArrowIcon } from './ui/Icons'
+import { Whereabouts } from './ui/Whereabouts'
 
 /** Load delays in seconds: `m` per block on phones, `d` per column on desktop. */
 const delay = (v: { m?: number; d?: number }) => ({ '--m': `${v.m ?? 0}s`, '--d': `${v.d ?? 0}s` }) as CSSProperties
 
 /** Makes the giant word exactly as wide as its container (cqw); each spelling needs its own size. */
 const WORD_SIZE = { en: '13.46cqw', id: '11.9cqw' }
-
-/** City + live WIB time, e.g. "Tangerang Selatan · 16:33 WIB". */
-function Whereabouts() {
-  const { pick, real } = useT()
-  const clock = useJakartaClock()
-  const city = real(profile.facts.find((f) => f.key === 'location')?.title)
-  return (
-    <p className="m-0 font-mono whitespace-nowrap">
-      {city}
-      {city && clock && ' · '}
-      {clock && (
-        <>
-          <span className="sr-only">{pick(ui.hero.clockLabel)}: </span>
-          {clock} {pick(ui.hero.timezone)}
-        </>
-      )}
-    </p>
-  )
-}
 
 /** One block of the right column: small mono label, content under it, thin line between blocks. */
 function Fact({ label, children }: { label: string; children: ReactNode }) {

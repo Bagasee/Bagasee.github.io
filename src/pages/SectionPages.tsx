@@ -1,9 +1,9 @@
-import { Contact } from '../components/Contact'
+import { ContactPanel } from '../components/Contact'
 import { ExperienceTimeline } from '../components/Experience'
 import { ToolkitBody } from '../components/Toolkit'
 import { PageHeader } from '../components/ui/PageHeader'
 import { TwoTone } from '../components/ui/TwoTone'
-import { ui } from '../lib/content'
+import { profile, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
 
 /** /experience: every position on the same timeline as the home page. */
@@ -28,11 +28,14 @@ export function ToolkitPage() {
   )
 }
 
-/** /contact: the contact panel is the whole page. */
+/** /contact: page header, then the studio panel with availability and the ways to get in touch. */
 export function ContactPage() {
+  const { pick, real } = useT()
+  const { contact } = profile
   return (
-    <main id="main">
-      <Contact asPage />
+    <main id="main" className="container-x">
+      <PageHeader label={pick(ui.pages.contact.label)} title={<TwoTone title={contact.title} accent={contact.titleAccent} />} intro={real(contact.text)} />
+      <ContactPanel />
     </main>
   )
 }

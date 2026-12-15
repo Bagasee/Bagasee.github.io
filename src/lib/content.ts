@@ -59,6 +59,8 @@ export interface Profile {
   facts: Fact[]
   contact: {
     title: Localized
+    /** Last words of the heading, in the accent colour. */
+    titleAccent: Localized
     text: Localized
     email: string
     github: string
