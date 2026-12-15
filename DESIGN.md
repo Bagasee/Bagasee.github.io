@@ -150,7 +150,7 @@ Fallback: kalau `backdrop-filter` tidak didukung, pakai latar solid `rgba(28,24,
 - Navbar di puncak hero tanpa panel; setelah scroll hanya panel kaca dan bordernya yang muncul, isi navbar tidak bergeser atau mengecil. Di mobile, bahasa dan tema ada di dalam menu.
 
 ### 7.2 Stack rail (menggantikan strip metrik, 2026-12-08)
-- Panel kaca radius 22px, padding vertikal 22px, langsung di bawah hero. Header: "Stack" (Archivo 125%, 800, 20px) + keterangan mono `14 tools I ship with` / `14 tools yang saya pakai`; angkanya dihitung dari jumlah item. Tanpa tombol.
+- Panel kaca radius 22px, padding vertikal 22px, langsung di bawah hero. Header: "Stack" (Archivo 125%, 800, 20px) + keterangan mono `20 tools I ship with` / `20 tools yang saya pakai`; angkanya dihitung dari jumlah item. Tanpa tombol.
 - Dua baris kapsul (`<ul>`/`<li>`): logo Simple Icons 22px (SVG inline, `aria-hidden`) + nama sebagai teks; radius 12px, border `--line`, latar `--tint`, jarak 12px. Item tanpa logo memakai simbol mono `{ }`. Tepi kiri dan kanan memudar dengan mask gradient (8% / 92%).
 - Default monokrom: logo `text-2`, nama `on`. Hover (hanya perangkat dengan pointer): logo, border 45%, dan latar 8% memakai warna merek, naik 2px, transisi 300ms.
 - Tema terang: warna merek diturunkan terangnya ke maksimal OKLCH L 0.52 (fallback: `color-mix` 50% dengan hitam) agar logo saat hover tetap ≥ 3:1 terhadap kapsul. Campuran hitam 30% tidak cukup untuk logo kuning dan hampir putih (JavaScript 2.19, Java 1.96, Linux 2.43).
@@ -181,7 +181,7 @@ Bagian ini mengganti detail 7.5 dan 7.6 yang berbeda; berlaku juga untuk section
 - Experience: timeline selebar kontainer, kartu radius 22px. Header posisi yang terbuka memakai `.studio-deep` (oranye gelap, teks putih) dengan tombol bulat putih. Isi dua kolom di desktop: pencapaian di kiri; stack, proyek, dan tombol pil di kanan.
 - Membuka atau menutup posisi: header yang diklik tetap di tempatnya di layar (`useHoldInView`), dan tidak pernah di balik navbar. Scroll manual langsung menghentikannya.
 - Detail pengalaman: fakta satu baris, judul `--strong`, dan panel posisi berikutnya sama dengan studi kasus (`NextCard`).
-- Toolkit: setiap kategori berbentuk folder oranye tanpa efek hover karena bukan tautan. Isinya chip yang dipisah dari teks CMS pada tanda koma; logo diambil dari item Stack rail atau stack posisi kerja dengan nama yang sama.
+- Toolkit: setiap kategori berbentuk folder oranye tanpa efek hover karena bukan tautan. Isinya chip yang dipisah dari teks CMS pada tanda koma; logo diambil dari item Stack rail atau stack posisi kerja dengan nama yang sama, lalu dari `lib/icons.ts`. Kategori terakhir yang sendirian di barisnya melebar penuh.
 - Pendidikan di panel kaca, "Beyond code" di panel `.studio-deep`.
 
 ### 7.4d Kontak (2026-12-15)

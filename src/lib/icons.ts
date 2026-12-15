@@ -1,6 +1,9 @@
 import {
   siAndroidstudio,
+  siChartdotjs,
+  siCloudflarepages,
   siCss,
+  siDocker,
   siFigma,
   siGoogleanalytics,
   siHibernate,
@@ -19,6 +22,7 @@ import {
   siTailwindcss,
   siTidb,
   siTypescript,
+  siVitest,
   siWordpress,
   siXendit,
 } from 'simple-icons'
@@ -30,7 +34,10 @@ import {
  */
 export const iconPaths: Record<string, string> = {
   androidstudio: siAndroidstudio.path,
+  chartdotjs: siChartdotjs.path,
+  cloudflarepages: siCloudflarepages.path,
   css: siCss.path,
+  docker: siDocker.path,
   figma: siFigma.path,
   googleanalytics: siGoogleanalytics.path,
   hibernate: siHibernate.path,
@@ -49,6 +56,7 @@ export const iconPaths: Record<string, string> = {
   tailwindcss: siTailwindcss.path,
   tidb: siTidb.path,
   typescript: siTypescript.path,
+  vitest: siVitest.path,
   wordpress: siWordpress.path,
   xendit: siXendit.path,
 }

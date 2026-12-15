@@ -823,7 +823,7 @@
   .kit-tab {
     top: 0;
     left: 0;
-    width: 42%;
+    width: min(42%, 160px);
     height: 44px;
     border-radius: 16px 16px 0 0;
   }

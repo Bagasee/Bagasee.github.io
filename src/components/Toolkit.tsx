@@ -1,5 +1,6 @@
 import { education, experience, pad2, skills, ui } from '../lib/content'
 import { useT } from '../lib/i18n'
+import { iconPaths } from '../lib/icons'
 import { BrandLogo } from './ui/BrandLogo'
 import { Reveal } from './ui/Reveal'
 import { SectionHeader } from './ui/SectionHeader'
@@ -13,10 +14,14 @@ const logos = [...(skills.rail ?? []), ...experience.flatMap((job) => job.stack 
   .filter((t) => t.label?.trim() && (t.icon || t.image))
   .sort((a, b) => b.label.length - a.label.length)
 
-/** Logo of the tool named in an item ("PHP Native" finds PHP, "HTML" finds HTML5); the longest name wins. */
-function logoFor(item: string) {
+/** Logo of the tool named in an item ("PHP Native" finds PHP, "HTML" finds HTML5); the longest name wins.
+ *  Otherwise the Simple Icons slug made from the name ("Chart.js" is chartdotjs), if that icon is in lib/icons.ts. */
+function logoFor(item: string): { icon?: string; image?: string | null } | undefined {
   const words = ` ${item.replace(/\(.*?\)/g, '').trim().toLowerCase()} `
-  return logos.find((r) => words.includes(` ${r.label.toLowerCase().replace(/\d+$/, '')} `))
+  const known = logos.find((r) => words.includes(` ${r.label.toLowerCase().replace(/\d+$/, '')} `))
+  if (known) return known
+  const slug = words.replaceAll('.', 'dot').replace(/[^a-z0-9]/g, '')
+  return iconPaths[slug] ? { icon: slug } : undefined
 }
 
 /** Skill groups as folders, then education rows and one paragraph beyond code. */
@@ -30,7 +35,7 @@ export function ToolkitBody() {
       {groups.length > 0 && (
         <ul className="m-0 mt-14 grid list-none grid-cols-1 gap-x-7 gap-y-9 p-0 sm:grid-cols-2 d:grid-cols-3">
           {groups.map((g, i) => (
-            <Reveal as="li" key={i} className="kit">
+            <Reveal as="li" key={i} className="kit sm:max-d:last:odd:col-span-2 d:last:nth-[3n+1]:col-span-3">
               <span aria-hidden="true" className="kit-tab" />
               <div className="kit-front">
                 <span aria-hidden="true" className="t-meta-sm text-accent">
