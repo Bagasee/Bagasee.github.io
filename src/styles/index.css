@@ -369,7 +369,6 @@
     transform: scaleX(1);
   }
 
-  /* Project and notebook rows: tint + 12px shift on hover */
   /* Selected projects (DESIGN.md 7.3) */
   .t-work {
     font-weight: 800;
