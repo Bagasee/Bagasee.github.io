@@ -67,6 +67,7 @@
   --sheet: rgba(255, 150, 70, 0.42);
   --sheet-end: rgba(217, 82, 15, 0.28);
   --sheet-edge: rgba(255, 200, 160, 0.3);
+  --kit: linear-gradient(160deg, var(--surface-1), var(--surface-2));
   --pane: linear-gradient(160deg, rgba(255, 160, 85, 0.5), rgba(194, 65, 12, 0.42));
   --pane-lit: linear-gradient(160deg, rgba(255, 178, 92, 0.6), rgba(217, 82, 15, 0.48));
   --pane-ink: rgba(255, 255, 255, 0.9);
@@ -146,6 +147,7 @@
   --sheet: rgba(232, 104, 32, 0.75);
   --sheet-end: rgba(217, 82, 15, 0.65);
   --sheet-edge: rgba(163, 58, 12, 0.3);
+  --kit: linear-gradient(160deg, #fff0e2, #ffd8b5);
   --pane: linear-gradient(160deg, rgba(194, 65, 12, 0.96), rgba(164, 50, 8, 0.96));
   --pane-lit: linear-gradient(160deg, rgba(194, 65, 12, 0.98), rgba(180, 56, 8, 0.97));
   --pane-ink: #ffffff;
@@ -973,7 +975,12 @@
     padding: 22px 24px 26px;
     border: 1px solid var(--line);
     border-radius: 22px;
-    background: linear-gradient(160deg, var(--surface-1), var(--surface-2));
+    background: var(--kit);
+  }
+  /* Grey chips look dirty on peach */
+  :root.light .kit .exp-tag {
+    border-color: rgba(163, 58, 12, 0.16);
+    background: rgba(255, 255, 255, 0.6);
   }
 
   /* Hero (DESIGN.md 7.1). The photo is part of the background image. */
