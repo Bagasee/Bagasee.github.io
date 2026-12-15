@@ -33,15 +33,15 @@ export function ProjectFolder({ project, number, compact = false, as: Heading = 
         ))}
         <div className="folder-front">
           <div className="flex items-center justify-between font-mono">
-            <span className="text-[12px] text-white/90">{pad2(number)}</span>
+            <span className="text-[12px] text-[var(--pane-ink)]">{pad2(number)}</span>
             {status && (
-              <span className="rounded-full border border-white/18 bg-[rgba(26,10,4,.45)] px-2.5 py-[5px] text-[11px]">{pick(ui.sections.more.status[status])}</span>
+              <span className="rounded-full border border-[var(--pane-chip-edge)] bg-[var(--pane-chip)] px-2.5 py-[5px] text-[11px] text-[var(--pane-chip-ink)]">{pick(ui.sections.more.status[status])}</span>
             )}
           </div>
           <div className="flex items-end justify-between gap-3">
             <div className="min-w-0">
               <Heading className={`m-0 text-2xl leading-[1.1] font-extrabold [font-stretch:112%] ${compact ? 'd:text-[19px]' : ''}`}>{name}</Heading>
-              {kind && <p className="m-0 mt-1.5 text-[13px] text-white/88">{kind}</p>}
+              {kind && <p className="m-0 mt-1.5 text-[13px] text-[var(--pane-ink-2)]">{kind}</p>}
             </div>
             {href && (
               <span aria-hidden="true" className="folder-arrow">
