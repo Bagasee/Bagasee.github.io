@@ -97,6 +97,17 @@
       })
     })
   }
+  /** Chrome may load the page ahead of time or in a background tab: the preloader waits until someone can see it. */
+  function introWhenSeen() {
+    if (document.prerendering || document.visibilityState === 'hidden') {
+      set('wait')
+      root.setAttribute('data-hold', '')
+      document.addEventListener(document.prerendering ? 'prerenderingchange' : 'visibilitychange', introWhenSeen, { once: true })
+      return
+    }
+    if (store) store.setItem('intro', '1')
+    intro()
+  }
   function fade() {
     root.animate([{ opacity: 0 }, { opacity: 1 }], 150)
   }
@@ -115,7 +126,7 @@
     raised = Date.now() - Number(store.getItem('curtain') || 0) < 15000
     store.removeItem('curtain')
     first = !store.getItem('intro')
-    store.setItem('intro', '1')
+    if (!first || raised || traverse || reduce.matches) store.setItem('intro', '1')
   }
   var slides = 'onpagereveal' in window
   if (reduce.matches) {
@@ -124,7 +135,7 @@
     shut()
     if (!slides) lift()
   } else if (first) {
-    intro()
+    introWhenSeen()
   }
 
   if (slides) {

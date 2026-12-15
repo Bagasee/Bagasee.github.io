@@ -1,6 +1,6 @@
 /* Preloader and page curtain. Inlined in <head> by vite.config.ts, so both cover the first paint.
    States live on <html>, set by intro.js:
-     data-cover = intro | open | rise | shut | lift
+     data-cover = wait | intro | open | rise | shut | lift
      data-hold  = the page below waits; its entrance animations are paused at their first frame */
 @property --hole {
   syntax: '<percentage>';
